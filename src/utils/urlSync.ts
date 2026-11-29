@@ -42,7 +42,7 @@ export function getDefaultTripQuery(
   };
 }
 
-function resolvePlaceFromUrlParams(
+export function resolvePlaceFromUrlParams(
   nameParam: string | null,
   latParam: string | null,
   lngParam: string | null,

@@ -14,11 +14,12 @@ import {
   saveCarProfile,
   saveHomePlace,
 } from './utils/storage';
-import { DEFAULT_HOME_PLACE } from './utils/placeSearch';
+import { DEFAULT_HOME_PLACE, inferIslandGroupFromPrefecture } from './utils/placeSearch';
 import {
   AppTab,
   getDefaultTripQuery,
   parseInitialStateFromUrl,
+  resolvePlaceFromUrlParams,
 } from './utils/urlSync';
 import { Header } from './components/Header';
 import { EventContextBanner } from './components/EventContextBanner';
@@ -221,10 +222,117 @@ export function App() {
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
+    // OUTDOOR RACE HUB等の同一オリジンサイトから「既に開いているタブ」へのリアルタイム連携を受信
+    const handleSyncPayload = (payload: any) => {
+      if (!payload || payload.type !== 'TRAVEL_ROUTE_SYNC') return;
+
+      const baseDefaults = getDefaultTripQuery(
+        homePlace,
+        carProfile,
+        destinationHistory[0] ?? null
+      );
+
+      let newQuery: TripQuery | null = null;
+      let newTab: AppTab = 'planner';
+
+      if (payload.url) {
+        try {
+          const parsedUrl = new URL(payload.url, window.location.href);
+          const parsed = parseInitialStateFromUrl(parsedUrl.search, baseDefaults);
+          newQuery = parsed.query;
+          newTab = parsed.tab;
+        } catch {
+          // fallback
+        }
+      }
+
+      if (!newQuery && payload.to) {
+        const toPref = payload.toPref || '日本';
+        const toPlace = resolvePlaceFromUrlParams(
+          payload.to,
+          payload.toLat ? String(payload.toLat) : null,
+          payload.toLng ? String(payload.toLng) : null,
+          toPref
+        ) || {
+          id: `sync:${payload.to}`,
+          name: payload.to,
+          prefecture: toPref,
+          subtitle: toPref || '目的地',
+          lat: Number(payload.toLat) || 0,
+          lng: Number(payload.toLng) || 0,
+          islandGroup: inferIslandGroupFromPrefecture(toPref),
+          kind: 'spot',
+        };
+
+        newQuery = {
+          ...baseDefaults,
+          toPlace,
+          departDate: payload.date || baseDefaults.departDate,
+          eventName: payload.event || null,
+        };
+      }
+
+      if (newQuery) {
+        setQuery(newQuery);
+        setActiveTab(newTab);
+        if (newQuery.toPlace) {
+          setDestinationHistory((prev) => pushDestinationHistory(newQuery!.toPlace, prev));
+        }
+
+        // URLバーも最新条件に書き換えて同期
+        try {
+          const currentUrl = new URL(window.location.href);
+          if (newQuery.toPlace.name) currentUrl.searchParams.set('to', newQuery.toPlace.name);
+          if (newQuery.toPlace.lat && newQuery.toPlace.lng) {
+            currentUrl.searchParams.set('toLat', String(newQuery.toPlace.lat));
+            currentUrl.searchParams.set('toLng', String(newQuery.toPlace.lng));
+          }
+          if (newQuery.toPlace.prefecture) currentUrl.searchParams.set('toPref', newQuery.toPlace.prefecture);
+          if (newQuery.departDate) currentUrl.searchParams.set('date', newQuery.departDate);
+          if (newQuery.eventName) currentUrl.searchParams.set('event', newQuery.eventName);
+          window.history.replaceState(null, '', currentUrl.pathname + currentUrl.search + currentUrl.hash);
+        } catch {
+          // ignore
+        }
+
+        try {
+          window.focus();
+        } catch {
+          // ignore
+        }
+      }
+    };
+
+    let bc: BroadcastChannel | null = null;
+    try {
+      if (typeof BroadcastChannel !== 'undefined') {
+        bc = new BroadcastChannel('travel_route_sync_channel');
+        bc.onmessage = (event) => {
+          handleSyncPayload(event.data);
+        };
+      }
+    } catch {
+      // ignore
+    }
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'travel_route_sync_payload' && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          handleSyncPayload(parsed);
+        } catch {
+          // ignore
+        }
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+
     return () => {
       window.removeEventListener('popstate', syncFromUrl);
       window.removeEventListener('focus', syncFromUrl);
       document.removeEventListener('visibilitychange', handleVisibility);
+      if (bc) bc.close();
+      window.removeEventListener('storage', handleStorage);
     };
   }, [homePlace, carProfile, destinationHistory]);
 
