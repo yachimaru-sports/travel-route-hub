@@ -1,6 +1,7 @@
 import React from 'react';
 import { Compass, HelpCircle, Tag } from 'lucide-react';
 import { AppTab } from '../utils/urlSync';
+import { AccessCounter } from './AccessCounter';
 
 interface HeaderProps {
   activeTab: AppTab;
@@ -42,13 +43,13 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0B2545]/95 text-white backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         {/* ブランドロゴ */}
-        <div className="flex shrink-0 items-center justify-between">
+        <div className="flex shrink-0 items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => onChangeTab('planner')}
-            className="group flex items-center gap-3 text-left"
+            className="group flex min-w-0 items-center gap-2.5 text-left sm:gap-3"
           >
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0062E3] text-white shadow-md ring-1 ring-white/25 transition-transform group-hover:scale-[1.03]">
+            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0062E3] text-white shadow-md ring-1 ring-white/25 transition-transform group-hover:scale-[1.03] sm:h-10 sm:w-10">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -65,24 +66,27 @@ export const Header: React.FC<HeaderProps> = ({
                 <circle cx="19.5" cy="11.5" r="2.2" fill="#FFFFFF" />
               </svg>
             </span>
-            <div>
-              <span className="block whitespace-nowrap text-base font-extrabold tracking-tight text-white sm:text-lg">
+            <div className="min-w-0">
+              <span className="block truncate whitespace-nowrap text-base font-extrabold tracking-tight text-white sm:text-lg">
                 TRAVEL ROUTE HUB
               </span>
-              <span className="block whitespace-nowrap text-xs font-medium tracking-wide text-sky-200/90">
+              <span className="block truncate whitespace-nowrap text-[11px] font-medium tracking-wide text-sky-200/90 sm:text-xs">
                 国内の移動比較とセール自動通知
               </span>
             </div>
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenHelp}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-sky-100 hover:bg-white/20 lg:hidden"
-            aria-label="使い方"
-          >
-            <HelpCircle className="h-4 w-4" />
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+            <AccessCounter variant="compact" />
+            <button
+              type="button"
+              onClick={onOpenHelp}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-sky-100 hover:bg-white/20"
+              aria-label="使い方"
+            >
+              <HelpCircle className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* セグメントナビゲーション */}
@@ -128,7 +132,7 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* 更新ステータス & ヘルプ */}
+        {/* 更新ステータス & カウンター & ヘルプ */}
         <div className="hidden shrink-0 items-center gap-2.5 whitespace-nowrap lg:flex">
           <div className="hidden shrink-0 text-right xl:block">
             <span className="inline-flex items-center justify-end gap-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider text-sky-200/85">
@@ -139,6 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
               {lastSyncedJst}
             </span>
           </div>
+          <AccessCounter variant="compact" />
           <button
             type="button"
             onClick={onOpenHelp}

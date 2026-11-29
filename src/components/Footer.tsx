@@ -1,5 +1,6 @@
 import React from 'react';
 import { CalendarPlus, Rss } from 'lucide-react';
+import { AccessCounter } from './AccessCounter';
 
 interface FooterProps {
   lastSyncedJst: string;
@@ -10,7 +11,7 @@ export const Footer: React.FC<FooterProps> = ({ lastSyncedJst, onOpenLegal }) =>
   return (
     <footer className="mt-16 bg-white">
       <div className="h-1 w-full bg-gradient-to-r from-[#0B2545] via-[#0062E3] to-[#0F766E]" />
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 border-t border-slate-100 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 border-t border-slate-100 px-4 py-8 text-xs text-slate-500 lg:flex-row lg:items-center sm:px-6">
         <div>
           <p className="font-bold tracking-tight text-slate-900">
             TRAVEL ROUTE HUB（トラベルルートハブ）
@@ -20,6 +21,10 @@ export const Footer: React.FC<FooterProps> = ({ lastSyncedJst, onOpenLegal }) =>
             <span className="mx-2 text-slate-300">|</span>
             <span className="tabular-nums">最終更新: {lastSyncedJst}</span>
           </p>
+        </div>
+
+        <div className="flex justify-start lg:justify-center">
+          <AccessCounter variant="footer" />
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
