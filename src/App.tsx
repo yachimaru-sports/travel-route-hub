@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Compass, Monitor, RefreshCw, Tag } from 'lucide-react';
 import salesRaw from './data/sales.json';
 import metaRaw from './data/meta.json';
 import { CarProfile, MetaInfo, PlacePoint, TravelSale, TripQuery } from './types';
@@ -22,6 +23,7 @@ import {
 import { Header } from './components/Header';
 import { EventContextBanner } from './components/EventContextBanner';
 import { TripPlannerView } from './components/TripPlannerView';
+import { MobileTravelView } from './components/MobileTravelView';
 import { SalesBoardView } from './components/SalesBoardView';
 import { Footer } from './components/Footer';
 import { LegalModal, ModalKind } from './components/LegalModal';
@@ -29,6 +31,9 @@ import { MyCarModal } from './components/MyCarModal';
 
 const sales = salesRaw as TravelSale[];
 const meta = metaRaw as MetaInfo;
+
+const DISPLAY_MODE_KEY = 'travel_route_hub_display_mode';
+const RELOADED_BUILD_KEY = 'travel_route_hub_reloaded_build';
 
 export function App() {
   const [homePlace, setHomePlace] = useState<PlacePoint>(
@@ -38,6 +43,130 @@ export function App() {
   const [destinationHistory, setDestinationHistory] = useState<PlacePoint[]>(() =>
     loadDestinationHistory()
   );
+
+  // PC用画面 / スマホ用画面の切り替え管理（'auto': 画面幅自動 / 'pc': 強制PC版 / 'mobile': 強制スマホ版）
+  const [displayMode, setDisplayMode] = useState<'auto' | 'pc' | 'mobile'>(() => {
+    try {
+      const saved = localStorage.getItem(DISPLAY_MODE_KEY);
+      return saved === 'pc' || saved === 'mobile' ? saved : 'auto';
+    } catch {
+      return 'auto';
+    }
+  });
+  const [isNarrowScreen, setIsNarrowScreen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsNarrowScreen(window.innerWidth < 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const isPcView = displayMode === 'pc' || (displayMode === 'auto' && !isNarrowScreen);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(DISPLAY_MODE_KEY, displayMode);
+    } catch {
+      // ignore
+    }
+    const vp = document.querySelector('meta[name="viewport"]');
+    if (vp) {
+      vp.setAttribute(
+        'content',
+        displayMode === 'pc' ? 'width=1280' : 'width=device-width, initial-scale=1.0'
+      );
+    }
+  }, [displayMode]);
+
+  const toggleDisplayMode = () => {
+    setDisplayMode((prev) => {
+      if (prev === 'pc') return 'mobile';
+      if (prev === 'mobile') return 'pc';
+      return isNarrowScreen ? 'pc' : 'mobile';
+    });
+  };
+
+  // 開くたびに最新版（version.json）を照合し、新しいビルドがあれば自動で再読込する
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('_v')) {
+        url.searchParams.delete('_v');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch {
+      // ignore
+    }
+
+    if (!import.meta.env.PROD) return;
+
+    const currentBuild = typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : '';
+    if (!currentBuild) return;
+
+    let lastCheckedAt = 0;
+
+    const checkLatestBuild = async (force = false) => {
+      const now = Date.now();
+      if (!force && now - lastCheckedAt < 30_000) return;
+      lastCheckedAt = now;
+
+      try {
+        const versionUrl = new URL('./version.json', window.location.href);
+        versionUrl.searchParams.set('t', String(now));
+        const res = await fetch(versionUrl.toString(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = (await res.json()) as { buildTime?: string };
+        const remoteBuild = data?.buildTime || '';
+        if (!remoteBuild || remoteBuild === currentBuild) return;
+
+        try {
+          if (sessionStorage.getItem(RELOADED_BUILD_KEY) === remoteBuild) return;
+          sessionStorage.setItem(RELOADED_BUILD_KEY, remoteBuild);
+        } catch {
+          // ignore
+        }
+
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('_v', String(Date.now()));
+        window.location.replace(nextUrl.toString());
+      } catch {
+        // オフライン・通信エラー時は現在の画面を維持
+      }
+    };
+
+    void checkLatestBuild(true);
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        void checkLatestBuild(false);
+      }
+    };
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        void checkLatestBuild(true);
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pageshow', onPageShow);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pageshow', onPageShow);
+    };
+  }, []);
+
+  const handleManualRefresh = () => {
+    try {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('_v', String(Date.now()));
+      window.location.replace(nextUrl.toString());
+    } catch {
+      window.location.reload();
+    }
+  };
 
   const initial = useMemo(() => {
     const baseDefaults = getDefaultTripQuery(
@@ -126,62 +255,160 @@ export function App() {
   };
 
   const defaultSaleHub = query.fromPlace.prefecture.replace(/[都道府県]$/, '') || 'すべて';
+  const isSimulatedPhoneFrame = !isPcView && !isNarrowScreen;
 
   return (
-    <div className="bg-travel-canvas flex min-h-screen flex-col text-slate-900">
-      <Header
-        activeTab={activeTab}
-        onChangeTab={setActiveTab}
-        liveSalesCount={liveSalesCount}
-        lastSyncedJst={meta.lastSyncedJst}
-        onOpenHelp={() => setModalKind('help')}
-      />
-
-      {query.eventName && (
-        <EventContextBanner
-          eventName={query.eventName}
-          toCityName={query.toPlace.name}
-          departDate={query.departDate}
-          onClear={() => setQuery((prev) => ({ ...prev, eventName: null }))}
+    <div className={isSimulatedPhoneFrame ? 'min-h-screen bg-slate-200/80' : ''}>
+      <div
+        className={`bg-travel-canvas flex min-h-screen flex-col text-slate-900 ${
+          isSimulatedPhoneFrame
+            ? 'mx-auto w-full max-w-[430px] border-x border-slate-300 shadow-2xl'
+            : ''
+        }`}
+      >
+        <Header
+          activeTab={activeTab}
+          onChangeTab={setActiveTab}
+          liveSalesCount={liveSalesCount}
+          lastSyncedJst={meta.lastSyncedJst}
+          onOpenHelp={() => setModalKind('help')}
+          isPcView={isPcView}
+          onToggleDisplayMode={toggleDisplayMode}
+          onManualRefresh={handleManualRefresh}
         />
-      )}
 
-      <main className="flex-1">
-        {activeTab === 'planner' && (
-          <TripPlannerView
-            sales={sales}
-            query={query}
-            onChangeQuery={setQuery}
-            homePlace={homePlace}
-            onSaveHomePlace={handleSaveHome}
-            destinationHistory={destinationHistory}
-            onRecordDestination={handleRecordDestination}
-            onRemoveDestinationHistory={handleRemoveDestinationHistory}
-            onClearDestinationHistory={handleClearDestinationHistory}
-            carProfile={carProfile}
-            onOpenCarModal={() => setCarModalOpen(true)}
-            onJumpToSales={() => {
-              setActiveTab('sales');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+        {query.eventName && (
+          <EventContextBanner
+            eventName={query.eventName}
+            toCityName={query.toPlace.name}
+            departDate={query.departDate}
+            onClear={() => setQuery((prev) => ({ ...prev, eventName: null }))}
           />
         )}
 
-        {activeTab === 'sales' && (
-          <SalesBoardView sales={sales} defaultHubFilter={defaultSaleHub} />
+        <main className="flex-1">
+          {activeTab === 'planner' &&
+            (isPcView ? (
+              <TripPlannerView
+                sales={sales}
+                query={query}
+                onChangeQuery={setQuery}
+                homePlace={homePlace}
+                onSaveHomePlace={handleSaveHome}
+                destinationHistory={destinationHistory}
+                onRecordDestination={handleRecordDestination}
+                onRemoveDestinationHistory={handleRemoveDestinationHistory}
+                onClearDestinationHistory={handleClearDestinationHistory}
+                carProfile={carProfile}
+                onOpenCarModal={() => setCarModalOpen(true)}
+                onJumpToSales={() => {
+                  setActiveTab('sales');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            ) : (
+              <MobileTravelView
+                sales={sales}
+                query={query}
+                onChangeQuery={setQuery}
+                homePlace={homePlace}
+                onSaveHomePlace={handleSaveHome}
+                destinationHistory={destinationHistory}
+                onRecordDestination={handleRecordDestination}
+                onRemoveDestinationHistory={handleRemoveDestinationHistory}
+                onClearDestinationHistory={handleClearDestinationHistory}
+                carProfile={carProfile}
+                onOpenCarModal={() => setCarModalOpen(true)}
+                onJumpToSales={() => {
+                  setActiveTab('sales');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            ))}
+
+          {activeTab === 'sales' && (
+            <SalesBoardView sales={sales} defaultHubFilter={defaultSaleHub} />
+          )}
+        </main>
+
+        <Footer
+          lastSyncedJst={meta.lastSyncedJst}
+          onOpenLegal={() => setModalKind('legal')}
+          isMobileMode={!isPcView}
+        />
+
+        {/* スマホ専用モード：画面下部固定ボトムナビゲーション */}
+        {!isPcView && (
+          <nav
+            aria-label="スマホ専用メニュー"
+            className={`fixed bottom-0 left-1/2 z-40 grid w-full -translate-x-1/2 grid-cols-4 border-t border-slate-200 bg-white/95 text-[11px] font-bold shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur-md ${
+              isSimulatedPhoneFrame ? 'max-w-[430px]' : ''
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('planner');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 ${
+                activeTab === 'planner' ? 'text-[#0062E3]' : 'text-slate-600'
+              }`}
+            >
+              <Compass className="h-4 w-4" />
+              <span>移動比較</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('sales');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`relative flex flex-col items-center justify-center gap-0.5 py-2 ${
+                activeTab === 'sales' ? 'text-[#0062E3]' : 'text-slate-600'
+              }`}
+            >
+              <div className="relative">
+                <Tag className="h-4 w-4" />
+                {liveSalesCount > 0 && (
+                  <span className="tabular-nums absolute -right-3 -top-1.5 rounded-full bg-rose-600 px-1 text-[9px] font-black text-white">
+                    {liveSalesCount}
+                  </span>
+                )}
+              </div>
+              <span>セール通知</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleManualRefresh}
+              className="flex flex-col items-center justify-center gap-0.5 py-2 text-emerald-700 hover:bg-emerald-50/60"
+            >
+              <RefreshCw className="h-4 w-4" />
+              <span>最新更新</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleDisplayMode}
+              className="flex flex-col items-center justify-center gap-0.5 py-2 text-slate-700 hover:bg-slate-50"
+            >
+              <Monitor className="h-4 w-4 text-amber-600" />
+              <span>PC版</span>
+            </button>
+          </nav>
         )}
-      </main>
 
-      <Footer lastSyncedJst={meta.lastSyncedJst} onOpenLegal={() => setModalKind('legal')} />
+        <LegalModal kind={modalKind} onClose={() => setModalKind(null)} />
 
-      <LegalModal kind={modalKind} onClose={() => setModalKind(null)} />
-
-      <MyCarModal
-        open={carModalOpen}
-        initialProfile={carProfile}
-        onClose={() => setCarModalOpen(false)}
-        onSave={handleSaveCarProfile}
-      />
+        <MyCarModal
+          open={carModalOpen}
+          initialProfile={carProfile}
+          onClose={() => setCarModalOpen(false)}
+          onSave={handleSaveCarProfile}
+        />
+      </div>
     </div>
   );
 }

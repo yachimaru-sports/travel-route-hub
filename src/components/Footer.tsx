@@ -5,11 +5,16 @@ import { AccessCounter } from './AccessCounter';
 interface FooterProps {
   lastSyncedJst: string;
   onOpenLegal: () => void;
+  isMobileMode?: boolean;
 }
 
-export const Footer: React.FC<FooterProps> = ({ lastSyncedJst, onOpenLegal }) => {
+export const Footer: React.FC<FooterProps> = ({
+  lastSyncedJst,
+  onOpenLegal,
+  isMobileMode = false,
+}) => {
   return (
-    <footer className="mt-16 bg-white">
+    <footer className={`mt-16 bg-white ${isMobileMode ? 'pb-20' : ''}`}>
       <div className="h-1 w-full bg-gradient-to-r from-[#0B2545] via-[#0062E3] to-[#0F766E]" />
       <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 border-t border-slate-100 px-4 py-8 text-xs text-slate-500 lg:flex-row lg:items-center sm:px-6">
         <div>
