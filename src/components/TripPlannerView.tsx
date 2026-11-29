@@ -10,6 +10,7 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  ChevronRight,
   Clock,
   ExternalLink,
   Home,
@@ -168,6 +169,16 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
   const [appliedActualFlightYen, setAppliedActualFlightYen] = useState<number | null>(null);
   const [isHubEditorOpen, setIsHubEditorOpen] = useState(false);
   const [showAllReleaseDates, setShowAllReleaseDates] = useState(false);
+
+  const handleOpenStep2 = () => {
+    setIsHubEditorOpen(true);
+    requestAnimationFrame(() => {
+      const el = document.getElementById('step2-hub-selector');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  };
 
   const { fromPlace, toPlace } = query;
 
@@ -761,7 +772,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
         </section>
 
         {/* STEP 2：最寄り拠点サマリーバー（折りたたみで第2・第3候補へ切替可能） */}
-        <section className="surface-card p-3 sm:px-4 sm:py-3">
+        <section id="step2-hub-selector" className="surface-card p-3 sm:px-4 sm:py-3 scroll-mt-20">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[#0062E3] px-2.5 py-0.5 text-xs font-extrabold text-white">
@@ -1225,6 +1236,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                   onResetFlightActual={handleResetFlightActual}
                   onChangeQuery={onChangeQuery}
                   onJumpToSales={onJumpToSales}
+                  onOpenStep2={handleOpenStep2}
                 />
               );
             })}
@@ -1441,6 +1453,7 @@ interface TransportCardProps {
   onResetFlightActual: () => void;
   onChangeQuery: (updater: (prev: TripQuery) => TripQuery) => void;
   onJumpToSales: () => void;
+  onOpenStep2?: () => void;
 }
 
 const TransportCard: React.FC<TransportCardProps> = ({
@@ -1461,6 +1474,7 @@ const TransportCard: React.FC<TransportCardProps> = ({
   onResetFlightActual,
   onChangeQuery,
   onJumpToSales,
+  onOpenStep2,
 }) => {
   const meta = MODE_META[estimate.mode];
   const tripFactor = query.roundTrip ? 2 : 1;
@@ -1534,9 +1548,22 @@ const TransportCard: React.FC<TransportCardProps> = ({
 
         <div className="p-4">
           {estimate.routeSummary && (
-            <div className="mb-2 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">
-              <Navigation className="h-3.5 w-3.5 text-slate-500" />
-              <span>{estimate.routeSummary}</span>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">
+                <Navigation className="h-3.5 w-3.5 text-slate-500" />
+                <span>{estimate.routeSummary}</span>
+              </div>
+              {estimate.mode !== 'car' && onOpenStep2 && (
+                <button
+                  type="button"
+                  onClick={onOpenStep2}
+                  className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-bold text-[#0062E3] transition-colors hover:bg-blue-50 hover:underline"
+                  title="出発駅・空港・バスターミナルを変更する"
+                >
+                  <span>発着拠点を変更（STEP 2）</span>
+                  <ChevronRight className="h-3 w-3" />
+                </button>
+              )}
             </div>
           )}
 
@@ -1617,12 +1644,27 @@ const TransportCard: React.FC<TransportCardProps> = ({
           )}
 
           {estimate.lastMileNote && (
-            <div className="mt-2.5 flex flex-col gap-0.5 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 sm:text-[13px]">
-              {estimate.lastMileNote.split(' / ').map((part, idx) => (
-                <span key={idx} className="leading-snug">
-                  {part}
-                </span>
-              ))}
+            <div className="mt-2.5 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 sm:text-[13px]">
+              <div className="flex flex-col gap-0.5">
+                {estimate.lastMileNote.split(' / ').map((part, idx) => (
+                  <span key={idx} className="leading-snug">
+                    {part}
+                  </span>
+                ))}
+              </div>
+              {estimate.mode !== 'car' && onOpenStep2 && (
+                <div className="mt-2 flex items-center justify-between border-t border-slate-200/60 pt-1.5 text-[11px]">
+                  <span className="text-slate-500">※利用する駅・空港・バス停を変更したい場合</span>
+                  <button
+                    type="button"
+                    onClick={onOpenStep2}
+                    className="inline-flex items-center gap-0.5 font-bold text-[#0062E3] hover:underline"
+                  >
+                    <span>STEP 2 で拠点を変更</span>
+                    <ChevronRight className="h-3 w-3" />
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
