@@ -41,6 +41,7 @@
   { "id": "bus-matsue", "name": "松江駅北口バスターミナル", "city": "松江", "prefecture": "島根県", "lat": 35.464, "lng": 133.0637, "islandGroup": "honshu" },
   { "id": "bus-okayama", "name": "岡山駅西口高速バスターミナル", "city": "岡山", "prefecture": "岡山県", "lat": 34.6669, "lng": 133.9167, "islandGroup": "honshu" },
   { "id": "bus-fukuyama", "name": "福山駅前バスターミナル", "city": "福山", "prefecture": "広島県", "lat": 34.489, "lng": 133.3612, "islandGroup": "honshu" },
+  { "id": "bus-saijo", "name": "西条駅（東広島市）", "city": "東広島（西条）", "prefecture": "広島県", "lat": 34.4264, "lng": 132.7433, "islandGroup": "honshu" },
   { "id": "bus-hiroshima", "name": "広島駅新幹線口・広島バスセンター", "city": "広島", "prefecture": "広島県", "lat": 34.3973, "lng": 132.4567, "islandGroup": "honshu" },
   { "id": "bus-iwakuni", "name": "岩国駅前・錦帯橋バスターミナル", "city": "岩国", "prefecture": "山口県", "lat": 34.1714, "lng": 132.2255, "islandGroup": "honshu" },
   { "id": "bus-yamaguchi", "name": "新山口駅・山口駅バスターミナル", "city": "山口", "prefecture": "山口県", "lat": 34.0933, "lng": 131.397, "islandGroup": "honshu" },
