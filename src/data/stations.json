@@ -74,6 +74,7 @@
   { "id": "mihara", "name": "三原駅", "prefecture": "広島県", "line": "山陽新幹線", "isShinkansen": true, "hubRank": 2, "lat": 34.4005, "lng": 133.0825, "islandGroup": "honshu" },
   { "id": "higashihiroshima", "name": "東広島駅", "prefecture": "広島県", "line": "山陽新幹線", "isShinkansen": true, "hubRank": 2, "lat": 34.3917, "lng": 132.7393, "islandGroup": "honshu" },
   { "id": "hiroshima", "name": "広島駅", "prefecture": "広島県", "line": "山陽新幹線", "isShinkansen": true, "hubRank": 1, "lat": 34.3977, "lng": 132.4754, "islandGroup": "honshu" },
+  { "id": "shiniwakuni", "name": "新岩国駅", "prefecture": "山口県", "line": "山陽新幹線", "isShinkansen": true, "hubRank": 2, "lat": 34.1481, "lng": 132.1472, "islandGroup": "honshu" },
   { "id": "tokuyama", "name": "徳山駅", "prefecture": "山口県", "line": "山陽新幹線", "isShinkansen": true, "hubRank": 2, "lat": 34.0513, "lng": 131.8027, "islandGroup": "honshu" },
   { "id": "shinyamaguchi", "name": "新山口駅", "prefecture": "山口県", "line": "山陽新幹線", "isShinkansen": true, "hubRank": 1, "lat": 34.0933, "lng": 131.397, "islandGroup": "honshu" },
   { "id": "shinshimonoseki", "name": "新下関駅", "prefecture": "山口県", "line": "山陽新幹線", "isShinkansen": true, "hubRank": 2, "lat": 34.0061, "lng": 130.9489, "islandGroup": "honshu" },

@@ -1014,7 +1014,9 @@ export function calculateHubTransportEstimates(
   // 4. 高速バス（最寄り出発BT ⇄ 最寄り到着BT + ラストワンマイル）
   const fromBus = hubs.fromBusHub.node;
   const toBus = hubs.toBusHub.node;
-  const busKm = Math.max(10, calcDistanceKm(fromBus, toBus));
+  const rawBusKm = calcDistanceKm(fromBus, toBus);
+  const isSameBusHub = fromBus.id === toBus.id;
+  const busKm = Math.max(10, rawBusKm);
   const busRoadKm = Math.round(busKm * 1.25);
   const fromBusPref =
     fromPlace.prefecture && fromPlace.prefecture !== '日本'
@@ -1024,7 +1026,7 @@ export function calculateHubTransportEstimates(
     toPlace.prefecture && toPlace.prefecture !== '日本'
       ? toPlace.prefecture
       : toBus.prefecture;
-  const hasDirectBus = hasDirectHighwayBus(fromBusPref, toBusPref, busKm);
+  const hasDirectBus = !isSameBusHub && hasDirectHighwayBus(fromBusPref, toBusPref, busKm);
 
   let busEstimate: TransportEstimate;
   if (!hasDirectBus) {
@@ -1032,7 +1034,9 @@ export function calculateHubTransportEstimates(
       mode: 'bus',
       label: '高速バス（昼行・夜行）',
       available: false,
-      unavailableReason: involvesOkinawa
+      unavailableReason: isSameBusHub
+        ? `最寄りバスターミナルが同一（${fromBus.name}）のため都市間高速バスの対象外です（JR在来線または自家用車をご利用ください）`
+        : involvesOkinawa
         ? '沖縄発着の本土直通高速バスはありません'
         : involvesHokkaidoCross
         ? '本州・北海道間の直通高速バス設定はありません'
@@ -1041,11 +1045,15 @@ export function calculateHubTransportEstimates(
       perPersonPriceYen: 0,
       durationMinutes: 0,
       durationLabel: '—',
-      headline: '直通高速バスなし',
-      subline: '大阪・東京・名古屋等での乗り継ぎ、または新幹線・自家用車をご検討ください',
-      routeSummary: '直通路線なし',
+      headline: isSameBusHub ? '近距離・在来線推奨区間' : '直通高速バスなし',
+      subline: isSameBusHub
+        ? '近距離のため都市間高速バスは運行されていません。JR山陽本線（在来線）やマイカーの利用が便利です'
+        : '大阪・東京・名古屋等での乗り継ぎ、または新幹線・自家用車をご検討ください',
+      routeSummary: isSameBusHub ? '都市間高速バスなし' : '直通路線なし',
       highlights: [
-        involvesOkinawa || involvesHokkaidoCross
+        isSameBusHub
+          ? '同一バスターミナル拠点エリア（在来線・一般道推奨）'
+          : involvesOkinawa || involvesHokkaidoCross
           ? '海越え長距離区間'
           : `${fromBusPref}⇄${toBusPref}間の定期直通路線なし`,
       ],
