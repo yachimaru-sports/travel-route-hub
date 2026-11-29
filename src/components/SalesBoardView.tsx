@@ -191,34 +191,34 @@ export const SalesBoardView: React.FC<SalesBoardViewProps> = ({ sales, defaultHu
   return (
     <div>
       {/* 空港マジックアワー＋ディープネイビー・ヒーロー帯 */}
-      <section className="bg-hero-sales relative overflow-hidden pb-16 pt-8 text-white sm:pt-10">
+      <section className="bg-hero-sales relative overflow-hidden pb-10 pt-4 text-white sm:pt-5">
         <HeroBackdrop watermarkText="EARLY SALE TRACKER" />
         <div className="relative z-10 mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-sky-100 ring-1 ring-white/25 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold text-sky-100 ring-1 ring-white/25 backdrop-blur-sm">
               <Tag className="h-3.5 w-3.5" />
               <span>毎日4回 自動巡回アップデート</span>
             </div>
-            <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-3xl">
+            <h1 className="mt-1.5 text-xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-2xl">
               早期割引セール・自動通知
             </h1>
-            <p className="mt-1.5 max-w-3xl text-sm text-sky-100/95 drop-shadow-sm sm:text-[15px]">
+            <p className="mt-1 max-w-3xl text-xs text-sky-100/95 drop-shadow-sm sm:text-sm">
               国内航空券10社・新幹線早特・高速バスのセール情報を1日4回自動巡回。カレンダーを1回購読すれば、新着セールが公式ページURL付きで自動登録されます。
             </p>
           </div>
         </div>
       </section>
 
-      <div className="relative z-20 mx-auto -mt-9 max-w-6xl space-y-5 px-4 pb-6 sm:px-6">
+      <div className="relative z-20 mx-auto -mt-6 max-w-6xl space-y-3 px-4 pb-4 sm:px-6">
         {/* セール自動同期カレンダー購読パネル */}
-        <section className="surface-card border-teal-200/80 p-5 sm:p-6">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <section className="surface-card border-teal-200/80 p-3.5 sm:p-4">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-extrabold text-[#0F766E] ring-1 ring-teal-200">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-extrabold text-[#0F766E] ring-1 ring-teal-200">
                 <BellRing className="h-3.5 w-3.5" />
                 <span>無料・1回設定するだけ</span>
               </div>
-              <h2 className="mt-2 text-base font-extrabold text-slate-900 sm:text-lg">
+              <h2 className="mt-1.5 text-base font-extrabold text-slate-900">
                 新着セールを自動でカレンダー登録
               </h2>
               <p className="mt-1 text-sm leading-relaxed text-slate-600">
@@ -281,7 +281,7 @@ export const SalesBoardView: React.FC<SalesBoardViewProps> = ({ sales, defaultHu
             </div>
           </div>
 
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-xs text-slate-600">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>
                 Googleカレンダーは「URLで追加」に貼り付けるだけで自動同期されます。
@@ -303,7 +303,7 @@ export const SalesBoardView: React.FC<SalesBoardViewProps> = ({ sales, defaultHu
         </section>
 
         {/* フローティング・フィルターカード */}
-        <section className="surface-card p-4 sm:p-5">
+        <section className="surface-card p-3 sm:p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
               {/* カテゴリ切替 */}
@@ -385,14 +385,14 @@ export const SalesBoardView: React.FC<SalesBoardViewProps> = ({ sales, defaultHu
             </select>
           </div>
 
-          <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3.5">
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5">
             <span className="mr-1 text-xs font-bold text-slate-600">出発拠点</span>
             {hubChips.map((hub) => (
               <button
                 key={hub}
                 type="button"
                 onClick={() => setHubFilter(hub)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+                className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
                   hubFilter === hub
                     ? 'bg-[#0062E3] text-white shadow-sm'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -464,7 +464,7 @@ export const SalesBoardView: React.FC<SalesBoardViewProps> = ({ sales, defaultHu
                   <div>
                     {/* 明確なカラーヘッダー帯 */}
                     <div
-                      className={`flex flex-wrap items-center justify-between gap-2 rounded-t-[15px] px-5 py-3 text-white ${headerBar}`}
+                      className={`flex flex-wrap items-center justify-between gap-2 rounded-t-[15px] px-4 py-2 text-white ${headerBar}`}
                     >
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="rounded-lg bg-white px-2.5 py-0.5 text-xs font-extrabold text-slate-900 shadow-sm">
@@ -529,9 +529,9 @@ export const SalesBoardView: React.FC<SalesBoardViewProps> = ({ sales, defaultHu
                     )}
 
                     {/* 本文 */}
-                    <div className="p-5">
+                    <div className="p-3.5 sm:p-4">
                       <div className="flex flex-wrap items-start justify-between gap-2">
-                        <h2 className="flex-1 text-base font-extrabold leading-snug text-slate-900 sm:text-lg">
+                        <h2 className="flex-1 text-base font-extrabold leading-snug text-slate-900">
                           {sale.title}
                         </h2>
 
@@ -557,35 +557,37 @@ export const SalesBoardView: React.FC<SalesBoardViewProps> = ({ sales, defaultHu
                         )}
                       </div>
 
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{sale.summary}</p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                        {sale.summary}
+                      </p>
 
-                      <div className="mt-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-1.5 border-t border-slate-100 pt-3">
+                      <div className="mt-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-slate-100 pt-2">
                         {sale.minPriceYen && (
                           <div>
                             <span className="text-xs font-bold text-slate-500">最安目安 </span>
-                            <span className="tabular-nums text-2xl font-black text-slate-900">
+                            <span className="tabular-nums text-xl font-black text-slate-900">
                               {formatYen(sale.minPriceYen)}〜
                             </span>
                           </div>
                         )}
-                        <div className="tabular-nums text-xs font-semibold text-slate-700 sm:text-sm">
+                        <div className="tabular-nums text-xs font-semibold text-slate-700">
                           <span className="text-slate-400">販売: </span>
                           {sale.saleStart || sale.saleEnd
                             ? formatSaleDateRange(sale.saleStart, sale.saleEnd)
                             : '乗車1ヶ月前 10:00〜'}
                         </div>
-                        <div className="text-xs font-semibold text-slate-700 sm:text-sm">
+                        <div className="text-xs font-semibold text-slate-700">
                           <span className="text-slate-400">対象: </span>
                           {sale.travelPeriod}
                         </div>
                       </div>
 
                       {sale.featuredRoutes.length > 0 && (
-                        <div className="mt-3 flex flex-wrap gap-1.5">
+                        <div className="mt-2 flex flex-wrap gap-1.5">
                           {sale.featuredRoutes.slice(0, 4).map((r, idx) => (
                             <span
                               key={idx}
-                              className="tabular-nums rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-800 sm:text-sm"
+                              className="tabular-nums rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-800"
                             >
                               {r.from} → {r.to}
                               {r.priceYen ? ` ${formatYen(r.priceYen)}〜` : ''}
@@ -595,13 +597,13 @@ export const SalesBoardView: React.FC<SalesBoardViewProps> = ({ sales, defaultHu
                       )}
 
                       {sale.notes && (
-                        <p className="mt-2.5 text-xs text-slate-600">※ {sale.notes}</p>
+                        <p className="mt-1.5 text-xs text-slate-600">※ {sale.notes}</p>
                       )}
                     </div>
                   </div>
 
                   {/* アクションフッター */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-b-[15px] border-t border-slate-100 bg-slate-50/80 px-5 py-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-b-[15px] border-t border-slate-100 bg-slate-50/80 px-4 py-2.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <a
                         href={sale.officialUrl}

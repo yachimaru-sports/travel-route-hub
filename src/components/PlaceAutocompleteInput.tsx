@@ -16,6 +16,7 @@ interface PlaceAutocompleteInputProps {
   mode: 'origin' | 'destination';
   savedHomePlace?: PlacePoint | null;
   recentPlaces?: PlacePoint[];
+  compact?: boolean;
 }
 
 const KIND_ICON: Record<PlaceKind, React.ReactNode> = {
@@ -43,6 +44,7 @@ export const PlaceAutocompleteInput: React.FC<PlaceAutocompleteInputProps> = ({
   mode,
   savedHomePlace,
   recentPlaces = [],
+  compact = false,
 }) => {
   const [inputText, setInputText] = useState(value.name);
   const [open, setOpen] = useState(false);
@@ -124,20 +126,26 @@ export const PlaceAutocompleteInput: React.FC<PlaceAutocompleteInputProps> = ({
 
   return (
     <div ref={containerRef} className="relative">
-      <div className="mb-1.5 flex items-center justify-between gap-2">
+      <div className={`${compact ? 'mb-1' : 'mb-1.5'} flex items-center justify-between gap-2`}>
         <label
           htmlFor={id}
-          className="block whitespace-nowrap text-xs font-bold tracking-wide text-slate-700 sm:text-sm"
+          className={`block whitespace-nowrap font-bold tracking-wide text-slate-700 ${
+            compact ? 'text-xs' : 'text-xs sm:text-sm'
+          }`}
         >
           {label}
         </label>
-        <span className="shrink-0 whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">
+        <span className="shrink-0 whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">
           {value.prefecture}
         </span>
       </div>
 
       <div className="relative flex items-center">
-        <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400" />
+        <Search
+          className={`pointer-events-none absolute h-4 w-4 text-slate-400 ${
+            compact ? 'left-3' : 'left-3.5'
+          }`}
+        />
         <input
           id={id}
           type="text"
@@ -167,7 +175,11 @@ export const PlaceAutocompleteInput: React.FC<PlaceAutocompleteInputProps> = ({
               handleChoose(mergedCandidates[0]);
             }
           }}
-          className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-9 text-sm font-bold text-slate-900 outline-none transition-colors focus:border-[#0062E3] focus:bg-white focus:ring-2 focus:ring-[#0062E3]/15 sm:text-base"
+          className={
+            compact
+              ? 'h-10 w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-8 text-sm font-bold text-slate-900 outline-none transition-colors focus:border-[#0062E3] focus:bg-white focus:ring-2 focus:ring-[#0062E3]/15'
+              : 'h-11 w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-9 text-sm font-bold text-slate-900 outline-none transition-colors focus:border-[#0062E3] focus:bg-white focus:ring-2 focus:ring-[#0062E3]/15 sm:text-base'
+          }
         />
         {isEditing && inputText.length > 0 && (
           <button

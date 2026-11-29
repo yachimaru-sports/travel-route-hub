@@ -138,6 +138,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
   onJumpToSales,
 }) => {
   const [isConditionOpen, setIsConditionOpen] = useState(false);
+  const [isHubSelectOpen, setIsHubSelectOpen] = useState(false);
   const [isReleaseOpen, setIsReleaseOpen] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [showCarSettings, setShowCarSettings] = useState(false);
@@ -297,18 +298,18 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
   const activeMeta = MOBILE_MODE_META[activeEstimate.mode];
 
   return (
-    <div className="pb-4">
+    <div className="pb-2">
       {/* スマホ専用・コンパクトヒーロー＆ルート要約 */}
-      <section className="bg-hero-planner relative overflow-hidden px-3.5 pb-10 pt-4 text-white">
+      <section className="bg-hero-planner relative overflow-hidden px-3 pb-7 pt-2.5 text-white">
         <HeroBackdrop watermarkText="MOBILE ROUTE" />
-        <div className="relative z-10 space-y-2.5">
+        <div className="relative z-10 space-y-1.5">
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-sky-100 ring-1 ring-white/20 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-sky-100 ring-1 ring-white/20 backdrop-blur-sm">
               <MapPin className="h-3 w-3 text-sky-300" />
               <span className="tabular-nums">直線 {straightKm.toLocaleString()}km</span>
             </span>
             {nextUpcomingRelease && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-teal-400/20 px-2.5 py-0.5 text-teal-100 ring-1 ring-teal-300/35 backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1 rounded-full bg-teal-400/20 px-2 py-0.5 text-teal-100 ring-1 ring-teal-300/35 backdrop-blur-sm">
                 <CalendarClock className="h-3 w-3 text-teal-300" />
                 <span className="tabular-nums">
                   予約開始まで あと{nextUpcomingRelease.daysUntilOpen}日
@@ -319,10 +320,10 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
 
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <h1 className="truncate text-lg font-extrabold tracking-tight text-white drop-shadow-sm">
+              <h1 className="truncate text-base font-extrabold tracking-tight text-white drop-shadow-sm">
                 {fromPlace.name} ⇄ {toPlace.name}
               </h1>
-              <p className="tabular-nums mt-0.5 text-xs font-semibold text-sky-100/95">
+              <p className="tabular-nums text-[11px] font-semibold text-sky-100/95">
                 {query.roundTrip
                   ? query.nights > 0
                     ? `${formatJpDateWithWeekday(query.departDate).slice(5)} → ${formatJpDateWithWeekday(returnDate).slice(5)}（${query.nights}泊・往復・${query.people}名）`
@@ -335,7 +336,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
               type="button"
               onClick={() => setIsConditionOpen((prev) => !prev)}
               aria-expanded={isConditionOpen}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-extrabold text-[#0B2545] shadow-md transition-colors hover:bg-sky-50"
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-xs font-extrabold text-[#0B2545] shadow-md transition-colors hover:bg-sky-50"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-[#0062E3]" />
               <span>{isConditionOpen ? '閉じる' : '条件変更'}</span>
@@ -344,14 +345,14 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
         </div>
       </section>
 
-      <div className="relative z-20 -mt-5 space-y-3.5 px-3">
+      <div className="relative z-20 -mt-3.5 space-y-2.5 px-3">
         {/* 折りたたみ式：条件変更パネル */}
         {isConditionOpen && (
-          <section className="surface-card animate-fadeIn space-y-3.5 p-4">
+          <section className="surface-card animate-fadeIn space-y-2 p-3">
             {/* 自宅＆マイカー */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
-                <Home className="h-3.5 w-3.5 text-emerald-600" />
+            <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-100 pb-2">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800 ring-1 ring-emerald-200">
+                <Home className="h-3 w-3 text-emerald-600" />
                 <span>自宅：{homePlace.name}</span>
               </span>
               {!isUsingSavedHome ? (
@@ -365,7 +366,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                         hubOverrides: {},
                       }))
                     }
-                    className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700"
+                    className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700"
                   >
                     自宅に戻す
                   </button>
@@ -376,33 +377,34 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       setJustSavedHome(true);
                       setTimeout(() => setJustSavedHome(false), 1800);
                     }}
-                    className="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white"
+                    className="rounded-lg bg-emerald-600 px-2 py-0.5 text-[11px] font-bold text-white"
                   >
-                    ここを自宅保存
+                    自宅保存
                   </button>
                 </>
               ) : justSavedHome ? (
-                <span className="text-xs font-bold text-emerald-700">✓ 自宅を更新</span>
+                <span className="text-[11px] font-bold text-emerald-700">✓ 更新済</span>
               ) : null}
 
               <button
                 type="button"
                 onClick={onOpenCarModal}
-                className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-900"
+                className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-900"
               >
-                <Car className="h-3.5 w-3.5 text-[#D97706]" />
-                <span>{formatCarProfileBadge(carProfile)} 変更</span>
+                <Car className="h-3 w-3 text-[#D97706]" />
+                <span>{formatCarProfileBadge(carProfile)}</span>
               </button>
             </div>
 
             {/* 出発地・入替・目的地 */}
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               <PlaceAutocompleteInput
                 id="mobile-from-place"
                 label="出発地（自宅・最寄り）"
                 placeholder="例：東広島市、広島駅"
                 value={fromPlace}
                 mode="origin"
+                compact
                 onSelect={(place) =>
                   onChangeQuery((prev) => ({
                     ...prev,
@@ -416,24 +418,24 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                 <button
                   type="button"
                   onClick={handleSwap}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700"
                 >
-                  <ArrowLeftRight className="h-3.5 w-3.5 text-[#0062E3]" />
+                  <ArrowLeftRight className="h-3 w-3 text-[#0062E3]" />
                   <span>出発地と目的地を入替</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleCopyShareUrl}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700"
                 >
                   {copiedUrl ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                      <Check className="h-3 w-3 text-emerald-600" />
                       <span>URLコピー済</span>
                     </>
                   ) : (
                     <>
-                      <Share2 className="h-3.5 w-3.5 text-slate-500" />
+                      <Share2 className="h-3 w-3 text-slate-500" />
                       <span>条件URL</span>
                     </>
                   )}
@@ -446,6 +448,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                 placeholder="例：品川駅、白馬村、軽井沢"
                 value={toPlace}
                 mode="destination"
+                compact
                 recentPlaces={destinationHistory}
                 onSelect={(place) => {
                   onChangeQuery((prev) => ({
@@ -460,8 +463,8 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
 
             {/* 最近の目的地 */}
             {destinationHistory.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5">
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600">
+              <div className="flex flex-wrap items-center gap-1 border-t border-slate-100 pt-2">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600">
                   <Clock className="h-3 w-3 text-slate-400" />
                   履歴：
                 </span>
@@ -471,7 +474,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                   return (
                     <span
                       key={`${item.prefecture}-${item.name}`}
-                      className={`inline-flex items-center overflow-hidden rounded-full text-xs font-bold ${
+                      className={`inline-flex items-center overflow-hidden rounded-full text-[11px] font-bold ${
                         active ? 'bg-[#0062E3] text-white' : 'bg-slate-100 text-slate-700'
                       }`}
                     >
@@ -485,7 +488,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                           }));
                           onRecordDestination(item);
                         }}
-                        className="py-1 pl-2.5 pr-1"
+                        className="py-0.5 pl-2 pr-1"
                       >
                         {item.name}
                       </button>
@@ -493,9 +496,9 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                         type="button"
                         onClick={() => onRemoveDestinationHistory(item)}
                         aria-label={`${item.name}を履歴から削除`}
-                        className="py-1 pl-0.5 pr-2 opacity-75 hover:opacity-100"
+                        className="py-0.5 pl-0.5 pr-1.5 opacity-75 hover:opacity-100"
                       >
-                        <X className="h-3 w-3" />
+                        <X className="h-2.5 w-2.5" />
                       </button>
                     </span>
                   );
@@ -510,12 +513,12 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
               </div>
             )}
 
-            {/* 日付・泊数・人数・往復 */}
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="col-span-2">
+            {/* 日付・行程・泊数・人数（2行の密なグリッド） */}
+            <div className="grid grid-cols-12 gap-2">
+              <div className="col-span-7">
                 <label
                   htmlFor="mobile-depart-date"
-                  className="mb-1 block text-xs font-bold text-slate-700"
+                  className="mb-0.5 block text-[11px] font-bold text-slate-700"
                 >
                   出発日（往路）
                 </label>
@@ -529,15 +532,86 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       departDate: e.target.value || prev.departDate,
                     }))
                   }
-                  className="tabular-nums h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-bold text-slate-900"
+                  className="tabular-nums h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-bold text-slate-900"
                 />
               </div>
 
+              <div className="col-span-5">
+                <span className="mb-0.5 block text-[11px] font-bold text-slate-700">行程</span>
+                <div className="grid h-9 grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => onChangeQuery((prev) => ({ ...prev, roundTrip: true }))}
+                    className={`rounded-lg text-xs font-bold ${
+                      query.roundTrip ? 'bg-[#0062E3] text-white shadow-sm' : 'text-slate-600'
+                    }`}
+                  >
+                    往復
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onChangeQuery((prev) => ({ ...prev, roundTrip: false }))}
+                    className={`rounded-lg text-xs font-bold ${
+                      !query.roundTrip ? 'bg-[#0062E3] text-white shadow-sm' : 'text-slate-600'
+                    }`}
+                  >
+                    片道
+                  </button>
+                </div>
+              </div>
+
+              <div className="col-span-6">
+                <label
+                  htmlFor="mobile-nights"
+                  className="mb-0.5 block text-[11px] font-bold text-slate-700"
+                >
+                  泊数
+                </label>
+                <select
+                  id="mobile-nights"
+                  value={query.nights}
+                  onChange={(e) =>
+                    onChangeQuery((prev) => ({ ...prev, nights: Number(e.target.value) }))
+                  }
+                  className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-bold text-slate-900"
+                >
+                  <option value={0}>日帰り</option>
+                  {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                    <option key={n} value={n}>
+                      {n}泊{n + 1}日
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="col-span-6">
+                <label
+                  htmlFor="mobile-people"
+                  className="mb-0.5 block text-[11px] font-bold text-slate-700"
+                >
+                  人数
+                </label>
+                <select
+                  id="mobile-people"
+                  value={query.people}
+                  onChange={(e) =>
+                    onChangeQuery((prev) => ({ ...prev, people: Number(e.target.value) }))
+                  }
+                  className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-bold text-slate-900"
+                >
+                  {[1, 2, 3, 4, 5, 6].map((p) => (
+                    <option key={p} value={p}>
+                      {p}人
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               {upcomingHolidays.length > 0 && (
-                <div className="col-span-2 flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600">
-                    <CalendarDays className="h-3.5 w-3.5 text-[#0F766E]" />
-                    次の連休：
+                <div className="col-span-12 flex flex-wrap items-center gap-1">
+                  <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-slate-600">
+                    <CalendarDays className="h-3 w-3 text-[#0F766E]" />
+                    連休：
                   </span>
                   {upcomingHolidays.map((peak) => {
                     const [, mStr, dStr] = peak.targetDate.split('-');
@@ -549,7 +623,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                         onClick={() =>
                           onChangeQuery((prev) => ({ ...prev, departDate: peak.targetDate }))
                         }
-                        className={`tabular-nums rounded-full px-2.5 py-1 text-xs font-bold ${
+                        className={`tabular-nums rounded-full px-2 py-0.5 text-[11px] font-bold ${
                           active ? 'bg-[#0062E3] text-white' : 'bg-slate-100 text-slate-700'
                         }`}
                       >
@@ -559,80 +633,12 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                   })}
                 </div>
               )}
-
-              <div>
-                <label
-                  htmlFor="mobile-nights"
-                  className="mb-1 block text-xs font-bold text-slate-700"
-                >
-                  泊数
-                </label>
-                <select
-                  id="mobile-nights"
-                  value={query.nights}
-                  onChange={(e) =>
-                    onChangeQuery((prev) => ({ ...prev, nights: Number(e.target.value) }))
-                  }
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm font-bold text-slate-900"
-                >
-                  <option value={0}>日帰り</option>
-                  {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-                    <option key={n} value={n}>
-                      {n}泊{n + 1}日
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="mobile-people"
-                  className="mb-1 block text-xs font-bold text-slate-700"
-                >
-                  人数
-                </label>
-                <select
-                  id="mobile-people"
-                  value={query.people}
-                  onChange={(e) =>
-                    onChangeQuery((prev) => ({ ...prev, people: Number(e.target.value) }))
-                  }
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm font-bold text-slate-900"
-                >
-                  {[1, 2, 3, 4, 5, 6].map((p) => (
-                    <option key={p} value={p}>
-                      {p}人
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="col-span-2 grid h-11 grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-1">
-                <button
-                  type="button"
-                  onClick={() => onChangeQuery((prev) => ({ ...prev, roundTrip: true }))}
-                  className={`rounded-lg text-sm font-bold ${
-                    query.roundTrip ? 'bg-[#0062E3] text-white shadow-sm' : 'text-slate-600'
-                  }`}
-                >
-                  往復
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onChangeQuery((prev) => ({ ...prev, roundTrip: false }))}
-                  className={`rounded-lg text-sm font-bold ${
-                    !query.roundTrip ? 'bg-[#0062E3] text-white shadow-sm' : 'text-slate-600'
-                  }`}
-                >
-                  片道
-                </button>
-              </div>
             </div>
 
             <button
               type="button"
               onClick={() => setIsConditionOpen(false)}
-              className="w-full rounded-xl bg-[#0B2545] py-3 text-sm font-extrabold text-white shadow-sm"
+              className="w-full rounded-xl bg-[#0B2545] py-2.5 text-xs font-extrabold text-white shadow-sm sm:text-sm"
             >
               この条件で比較を見る
             </button>
@@ -640,33 +646,33 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
         )}
 
         {/* 2列サマリー＆4交通 2x2 比較タイル */}
-        <section className="surface-card space-y-3 p-3.5">
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-2.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[11px] font-extrabold text-white">
+        <section className="surface-card space-y-2 p-2.5">
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-2">
+              <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-extrabold text-white">
                 <Award className="h-3 w-3" />
                 最安目安
               </span>
-              <div className="mt-1 flex items-baseline justify-between gap-1">
+              <div className="mt-0.5 flex items-baseline justify-between gap-1">
                 <span className="text-xs font-extrabold text-slate-800">
                   {cheapestEst ? MOBILE_MODE_META[cheapestEst.mode].short : '—'}
                 </span>
-                <span className="tabular-nums text-lg font-black text-[#0F766E]">
+                <span className="tabular-nums text-base font-black text-[#0F766E]">
                   {cheapestEst ? formatYen(cheapestEst.totalPriceYen) : '—'}
                 </span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-2.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#0062E3] px-2 py-0.5 text-[11px] font-extrabold text-white">
+            <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-2">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#0062E3] px-2 py-0.5 text-[10px] font-extrabold text-white">
                 <Zap className="h-3 w-3" />
                 最速目安
               </span>
-              <div className="mt-1 flex items-baseline justify-between gap-1">
+              <div className="mt-0.5 flex items-baseline justify-between gap-1">
                 <span className="text-xs font-extrabold text-slate-800">
                   {fastestEst ? MOBILE_MODE_META[fastestEst.mode].short : '—'}
                 </span>
-                <span className="tabular-nums text-lg font-black text-[#0369A1]">
+                <span className="tabular-nums text-base font-black text-[#0369A1]">
                   {fastestEst ? fastestEst.durationLabel : '—'}
                 </span>
               </div>
@@ -674,7 +680,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
           </div>
 
           {query.nights > 0 && (
-            <div className="flex items-center justify-between rounded-lg border border-blue-200/80 bg-blue-50/70 px-3 py-1.5 text-xs font-bold text-slate-800">
+            <div className="flex items-center justify-between rounded-lg border border-blue-200/80 bg-blue-50/70 px-2.5 py-1 text-[11px] font-bold text-slate-800">
               <span>
                 宿代目安（{query.nights}泊・{query.people}名）：
                 <strong className="tabular-nums text-[#0062E3]">
@@ -684,7 +690,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsBookingOpen(true)}
-                className="text-xs font-extrabold text-[#0062E3] underline"
+                className="text-[11px] font-extrabold text-[#0062E3] underline"
               >
                 宿を見る
               </button>
@@ -692,133 +698,147 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
           )}
 
           {/* 4交通 2x2 タップタイル */}
-          <div>
-            <div className="mb-1.5 text-[11px] font-bold text-slate-500">
-              タップで詳細＆予約リンクを表示
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {estimates.map((est) => {
-                const meta = MOBILE_MODE_META[est.mode];
-                const isSelected = activeEstimate.mode === est.mode;
-                const isCheapest = est.available && cheapestEst?.mode === est.mode;
-                const isFastest = est.available && fastestEst?.mode === est.mode;
+          <div className="grid grid-cols-2 gap-1.5">
+            {estimates.map((est) => {
+              const meta = MOBILE_MODE_META[est.mode];
+              const isSelected = activeEstimate.mode === est.mode;
+              const isCheapest = est.available && cheapestEst?.mode === est.mode;
+              const isFastest = est.available && fastestEst?.mode === est.mode;
 
-                return (
-                  <button
-                    key={est.mode}
-                    type="button"
-                    onClick={() => setSelectedMode(est.mode)}
-                    aria-pressed={isSelected}
-                    className={`flex flex-col justify-between rounded-xl border p-2.5 text-left transition-all ${
-                      isSelected
-                        ? meta.activeTile
-                        : est.available
-                        ? 'border-slate-200 bg-white hover:border-slate-300'
-                        : 'border-slate-200 bg-slate-50 opacity-75'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="inline-flex items-center gap-1 text-xs font-extrabold text-slate-800">
-                        {meta.icon}
-                        <span>{meta.short}</span>
-                      </span>
-                      <div className="flex items-center gap-0.5">
-                        {isCheapest && (
-                          <span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-black text-[#0B2545]">
-                            安
-                          </span>
-                        )}
-                        {isFastest && (
-                          <span className="rounded bg-[#0062E3] px-1.5 py-0.5 text-[10px] font-black text-white">
-                            速
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="mt-1.5">
-                      {est.available ? (
-                        <>
-                          <div
-                            className={`tabular-nums text-base font-black leading-tight ${meta.priceColor}`}
-                          >
-                            {est.isActualPrice
-                              ? formatYen(est.totalPriceYen)
-                              : `${formatYen(est.totalPriceYen)}〜`}
-                          </div>
-                          <div className="tabular-nums mt-0.5 text-[11px] font-semibold text-slate-600">
-                            {est.durationLabel}
-                          </div>
-                        </>
-                      ) : (
-                        <div className="text-xs font-extrabold text-slate-500">
-                          {est.headline}
-                        </div>
+              return (
+                <button
+                  key={est.mode}
+                  type="button"
+                  onClick={() => setSelectedMode(est.mode)}
+                  aria-pressed={isSelected}
+                  className={`flex flex-col justify-between rounded-xl border p-2 text-left transition-all ${
+                    isSelected
+                      ? meta.activeTile
+                      : est.available
+                      ? 'border-slate-200 bg-white hover:border-slate-300'
+                      : 'border-slate-200 bg-slate-50 opacity-75'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="inline-flex items-center gap-1 text-xs font-extrabold text-slate-800">
+                      {meta.icon}
+                      <span>{meta.short}</span>
+                    </span>
+                    <div className="flex items-center gap-0.5">
+                      {isCheapest && (
+                        <span className="rounded bg-amber-300 px-1 py-0.5 text-[10px] font-black leading-none text-[#0B2545]">
+                          安
+                        </span>
+                      )}
+                      {isFastest && (
+                        <span className="rounded bg-[#0062E3] px-1 py-0.5 text-[10px] font-black leading-none text-white">
+                          速
+                        </span>
                       )}
                     </div>
-                  </button>
-                );
-              })}
-            </div>
+                  </div>
+
+                  <div className="mt-1">
+                    {est.available ? (
+                      <div className="flex items-baseline justify-between gap-1">
+                        <span
+                          className={`tabular-nums text-sm font-black leading-tight ${meta.priceColor}`}
+                        >
+                          {est.isActualPrice
+                            ? formatYen(est.totalPriceYen)
+                            : `${formatYen(est.totalPriceYen)}〜`}
+                        </span>
+                        <span className="tabular-nums text-[10px] font-semibold text-slate-600">
+                          {est.durationLabel}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="text-[11px] font-extrabold text-slate-500">
+                        {est.headline}
+                      </div>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
 
         {/* 選択中交通手段の詳細＆拠点切替＆予約アクションカード */}
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className={`flex items-center justify-between gap-2 px-4 py-3 text-white ${activeEstimate.available ? activeMeta.headerBg : 'bg-slate-500'}`}>
+          <div className={`flex items-center justify-between gap-2 px-3.5 py-2 text-white ${activeEstimate.available ? activeMeta.headerBg : 'bg-slate-500'}`}>
             <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15">
                 {activeMeta.whiteIcon}
               </span>
               <div>
                 <h2 className="text-sm font-extrabold text-white">{activeEstimate.label}</h2>
-                <p className="tabular-nums text-xs font-bold text-white/90">
+                <p className="tabular-nums text-[11px] font-bold text-white/90">
                   合計目安: {activeEstimate.durationLabel}
                 </p>
               </div>
             </div>
             {activeEstimate.available && cheapestEst?.mode === activeEstimate.mode && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-300 px-2.5 py-0.5 text-xs font-black text-[#0B2545]">
-                <Award className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-300 px-2 py-0.5 text-[11px] font-black text-[#0B2545]">
+                <Award className="h-3 w-3" />
                 最安目安
               </span>
             )}
           </div>
 
-          <div className="space-y-3 p-4">
-            {activeEstimate.routeSummary && (
-              <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">
-                <Navigation className="h-3.5 w-3.5 text-slate-500" />
-                <span>{activeEstimate.routeSummary}</span>
+          <div className="space-y-2 p-3">
+            {(activeEstimate.routeSummary || activeEstimate.mode !== 'car') && (
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                {activeEstimate.routeSummary && (
+                  <div className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-800">
+                    <Navigation className="h-3 w-3 shrink-0 text-slate-500" />
+                    <span>{activeEstimate.routeSummary}</span>
+                  </div>
+                )}
+                {activeEstimate.mode !== 'car' && (
+                  <button
+                    type="button"
+                    onClick={() => setIsHubSelectOpen((p) => !p)}
+                    aria-expanded={isHubSelectOpen}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-[#0062E3] hover:bg-sky-50"
+                  >
+                    <span>{isHubSelectOpen ? '拠点閉じる' : '拠点変更'}</span>
+                    <ChevronDown
+                      className={`h-3 w-3 transition-transform ${
+                        isHubSelectOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                )}
               </div>
             )}
 
             {activeEstimate.available ? (
               <>
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className={`tabular-nums text-3xl font-black ${activeMeta.priceColor}`}>
+                  <div className={`tabular-nums text-2xl font-black ${activeMeta.priceColor}`}>
                     {activeEstimate.headline}
                   </div>
                   {activeEstimate.isActualPrice && (
-                    <span className="rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800">
+                    <span className="rounded-full border border-emerald-300 bg-emerald-100 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
                       実価格反映中
                     </span>
                   )}
                 </div>
-                <p className="text-sm font-bold text-slate-700">{activeEstimate.subline}</p>
+                <p className="text-xs font-bold text-slate-700">{activeEstimate.subline}</p>
                 {activeEstimate.pricingBasisLabel && (
-                  <div className="rounded-lg border border-sky-200/80 bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-900">
+                  <div className="rounded-lg border border-sky-200/80 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-900">
                     相場根拠：{activeEstimate.pricingBasisLabel}
                   </div>
                 )}
               </>
             ) : (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-                <div className="text-lg font-black text-slate-700">{activeEstimate.headline}</div>
-                <p className="mt-1 text-sm font-semibold text-slate-600">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <div className="text-base font-black text-slate-700">{activeEstimate.headline}</div>
+                <p className="mt-1 text-xs font-semibold text-slate-600">
                   {activeEstimate.unavailableReason}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">{activeEstimate.subline}</p>
+                <p className="mt-0.5 text-[11px] text-slate-500">{activeEstimate.subline}</p>
                 {activeEstimate.alternativeFlightPair && (
                   <button
                     type="button"
@@ -833,7 +853,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                         },
                       }));
                     }}
-                    className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0284C7] px-3 py-2 text-xs font-bold text-white"
+                    className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0284C7] px-3 py-1.5 text-xs font-bold text-white"
                   >
                     <Plane className="h-3.5 w-3.5" />
                     <span>
@@ -862,7 +882,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       },
                     }));
                   }}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-bold text-[#0369A1]"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-2.5 py-1.5 text-xs font-bold text-[#0369A1]"
                 >
                   <Plane className="h-3.5 w-3.5 shrink-0" />
                   <span>
@@ -874,9 +894,9 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                 </button>
               )}
 
-            {/* 該当手段の発着拠点切替（空港・駅・バスBT） */}
-            {activeEstimate.mode === 'flight' && (
-              <div className="grid grid-cols-1 gap-2 rounded-xl border border-sky-100 bg-sky-50/50 p-3">
+            {/* 該当手段の発着拠点切替（折りたたみ式） */}
+            {isHubSelectOpen && activeEstimate.mode === 'flight' && (
+              <div className="animate-fadeIn grid grid-cols-1 gap-1.5 rounded-xl border border-sky-100 bg-sky-50/50 p-2.5">
                 <span className="text-[11px] font-extrabold text-[#0369A1]">利用空港を切替</span>
                 <select
                   aria-label="出発側最寄り空港"
@@ -915,8 +935,8 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
               </div>
             )}
 
-            {activeEstimate.mode === 'shinkansen' && (
-              <div className="grid grid-cols-1 gap-2 rounded-xl border border-teal-100 bg-teal-50/50 p-3">
+            {isHubSelectOpen && activeEstimate.mode === 'shinkansen' && (
+              <div className="animate-fadeIn grid grid-cols-1 gap-1.5 rounded-xl border border-teal-100 bg-teal-50/50 p-2.5">
                 <span className="text-[11px] font-extrabold text-[#0F766E]">利用駅を切替</span>
                 <select
                   aria-label="出発側最寄り主要駅"
@@ -955,8 +975,8 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
               </div>
             )}
 
-            {activeEstimate.mode === 'bus' && (
-              <div className="grid grid-cols-1 gap-2 rounded-xl border border-indigo-100 bg-indigo-50/50 p-3">
+            {isHubSelectOpen && activeEstimate.mode === 'bus' && (
+              <div className="animate-fadeIn grid grid-cols-1 gap-1.5 rounded-xl border border-indigo-100 bg-indigo-50/50 p-2.5">
                 <span className="text-[11px] font-extrabold text-[#4338CA]">
                   利用バスターミナルを切替
                 </span>
@@ -1001,7 +1021,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
             {activeEstimate.mode === 'car' &&
               activeEstimate.available &&
               activeEstimate.carBreakdown && (
-                <div className="space-y-2.5 rounded-xl border border-amber-200 bg-amber-50/60 p-3">
+                <div className="space-y-1.5 rounded-xl border border-amber-200 bg-amber-50/60 p-2.5">
                   <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                     <span className="text-amber-800">
                       高速代 {carHighwayRatio}%（
@@ -1012,15 +1032,15 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       {formatYen(activeEstimate.carBreakdown.gasolineFeeOneWay * tripFactor)}）
                     </span>
                   </div>
-                  <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+                  <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-200">
                     <div className="bg-amber-500" style={{ width: `${carHighwayRatio}%` }} />
                     <div className="bg-slate-700" style={{ width: `${100 - carHighwayRatio}%` }} />
                   </div>
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
                     <button
                       type="button"
                       onClick={() => setShowCarSettings((p) => !p)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-amber-200/80 px-2.5 py-1.5 text-xs font-bold text-amber-950"
+                      className="inline-flex items-center gap-1 rounded-lg bg-amber-200/80 px-2.5 py-1 text-xs font-bold text-amber-950"
                     >
                       <Settings2 className="h-3.5 w-3.5" />
                       <span>{showCarSettings ? '調整を閉じる' : '車種・燃費・ETC調整'}</span>
@@ -1028,7 +1048,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                     <button
                       type="button"
                       onClick={onOpenCarModal}
-                      className="rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-bold text-amber-900"
+                      className="rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-xs font-bold text-amber-900"
                     >
                       マイカー登録画面
                     </button>
@@ -1104,7 +1124,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
               )}
 
             {activeEstimate.lastMileNote && (
-              <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600">
+              <div className="rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-600">
                 {activeEstimate.lastMileNote.split(' / ').map((part, idx) => (
                   <div key={idx}>{part}</div>
                 ))}
@@ -1112,7 +1132,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
             )}
 
             {activeEstimate.available && (
-              <ul className="space-y-1.5 text-xs font-medium text-slate-700">
+              <ul className="space-y-1 text-xs font-medium text-slate-700">
                 {activeEstimate.highlights.map((h, idx) => (
                   <li key={idx} className="flex items-start gap-1.5">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
@@ -1126,7 +1146,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
             {activeEstimate.mode === 'flight' &&
               activeEstimate.matchedSale &&
               activeEstimate.available && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-3">
+                <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1 text-xs font-extrabold text-rose-700">
                       <Sparkles className="h-3.5 w-3.5 shrink-0" />
@@ -1138,13 +1158,13 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 line-clamp-1 text-xs font-bold text-slate-800">
+                  <p className="mt-0.5 line-clamp-1 text-xs font-bold text-slate-800">
                     {activeEstimate.matchedSale.title}
                   </p>
                   <p className="mt-0.5 text-[11px] text-slate-600">
                     ※数席限定のため上の通常比較には含めていません
                   </p>
-                  <div className="mt-1.5 flex items-center gap-3 text-xs font-bold">
+                  <div className="mt-1 flex items-center gap-3 text-xs font-bold">
                     <button
                       type="button"
                       onClick={onJumpToSales}
@@ -1166,14 +1186,14 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
 
             {/* 条件入力済みの検索ボタン群 */}
             {activeEstimate.available && (
-              <div className="space-y-2 border-t border-slate-100 pt-3">
+              <div className="space-y-1.5 border-t border-slate-100 pt-2.5">
                 {activeEstimate.mode === 'flight' && (
                   <>
                     <a
                       href={buildGoogleFlightsUrl(hubs, query)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0062E3] px-4 py-3 text-sm font-bold text-white shadow-sm"
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0062E3] px-4 py-2.5 text-sm font-bold text-white shadow-sm"
                     >
                       <span>Googleフライトで検索（条件入力済）</span>
                       <ExternalLink className="h-4 w-4" />
@@ -1182,7 +1202,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       href={rakutenPackLink.url}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-700"
+                      className="flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-700"
                     >
                       <span>
                         {rakutenPackLink.isPrefilled
@@ -1196,16 +1216,15 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                         e.preventDefault();
                         handleApplyFlightActual();
                       }}
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-3"
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2"
                     >
-                      <label
-                        htmlFor="mobile-flight-actual-input"
-                        className="block text-xs font-bold text-slate-700"
-                      >
-                        Googleフライト等の確定価格を反映（{query.roundTrip ? '往復' : '片道'}・
-                        {query.people}名）
-                      </label>
-                      <div className="mt-2 flex items-center gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <label
+                          htmlFor="mobile-flight-actual-input"
+                          className="shrink-0 text-[11px] font-bold text-slate-700"
+                        >
+                          確定価格({query.roundTrip ? '往復' : '片道'})
+                        </label>
                         <input
                           id="mobile-flight-actual-input"
                           type="number"
@@ -1215,11 +1234,11 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                           value={flightActualInput}
                           onChange={(e) => setFlightActualInput(e.target.value)}
                           placeholder="例: 24560"
-                          className="tabular-nums min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900"
+                          className="tabular-nums h-8 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-bold text-slate-900"
                         />
                         <button
                           type="submit"
-                          className="shrink-0 rounded-lg bg-[#0B2545] px-3.5 py-2 text-xs font-bold text-white"
+                          className="h-8 shrink-0 rounded-lg bg-[#0B2545] px-3 text-xs font-bold text-white"
                         >
                           反映
                         </button>
@@ -1227,7 +1246,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                           <button
                             type="button"
                             onClick={handleResetFlightActual}
-                            className="shrink-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-700"
+                            className="h-8 shrink-0 rounded-lg border border-slate-300 bg-white px-2 text-xs font-bold text-slate-700"
                           >
                             戻す
                           </button>
@@ -1243,7 +1262,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       href={buildYahooTransitRailUrl(hubs, toPlace, query)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0F766E] px-4 py-3 text-sm font-bold text-white shadow-sm"
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0F766E] px-4 py-2.5 text-sm font-bold text-white shadow-sm"
                     >
                       <span>Yahoo!路線で時刻・運賃を見る（条件入力済）</span>
                       <ExternalLink className="h-4 w-4" />
@@ -1253,7 +1272,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                         href="https://smart-ex.jp/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700"
+                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
                       >
                         <span>スマートEX</span>
                         <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
@@ -1262,7 +1281,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                         href="https://www.eki-net.com/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700"
+                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
                       >
                         <span>えきねっと</span>
                         <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
@@ -1277,7 +1296,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       href={rakutenBusLink.url}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#4338CA] px-4 py-3 text-sm font-bold text-white shadow-sm"
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#4338CA] px-4 py-2.5 text-sm font-bold text-white shadow-sm"
                     >
                       <span>
                         {rakutenBusLink.isPrefilled
@@ -1290,7 +1309,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       href={buildYahooTransitBusUrl(hubs, toPlace, query)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700"
+                      className="flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
                     >
                       <span>Yahoo!路線でバス便検索（条件入力済）</span>
                       <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
@@ -1304,7 +1323,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       href={buildGoogleMapsDrivingUrl(fromPlace, toPlace)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#D97706] px-4 py-3 text-sm font-bold text-white shadow-sm"
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#D97706] px-4 py-2.5 text-sm font-bold text-white shadow-sm"
                     >
                       <span>Googleマップでルート表示（条件入力済）</span>
                       <ExternalLink className="h-4 w-4" />
@@ -1313,7 +1332,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       href={DRIVEPLAZA_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700"
+                      className="flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
                     >
                       <span>ドラぷら高速料金検索</span>
                       <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
@@ -1331,7 +1350,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
             type="button"
             onClick={() => setIsReleaseOpen((p) => !p)}
             aria-expanded={isReleaseOpen}
-            className="flex w-full items-center justify-between gap-2 px-4 py-3.5 text-left"
+            className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left"
           >
             <div>
               <div className="flex items-center gap-1.5">
@@ -1344,7 +1363,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                   </span>
                 )}
               </div>
-              <div className="mt-1 text-sm font-extrabold text-slate-900">
+              <div className="mt-0.5 text-sm font-extrabold text-slate-900">
                 1ヶ月前10時など予約開始カレンダー（{releaseDates.length}件）
               </div>
             </div>
@@ -1356,11 +1375,11 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
           </button>
 
           {isReleaseOpen && (
-            <div className="space-y-2.5 border-t border-slate-100 px-4 py-3.5">
+            <div className="space-y-2 border-t border-slate-100 px-3.5 py-2.5">
               {releaseDates.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-3"
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
@@ -1413,7 +1432,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
             type="button"
             onClick={() => setIsBookingOpen((p) => !p)}
             aria-expanded={isBookingOpen}
-            className="flex w-full items-center justify-between gap-2 px-4 py-3.5 text-left"
+            className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left"
           >
             <div>
               <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-700">
@@ -1433,14 +1452,14 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
           </button>
 
           {isBookingOpen && (
-            <div className="space-y-2.5 border-t border-slate-100 px-4 py-3.5">
+            <div className="space-y-2 border-t border-slate-100 px-3.5 py-2.5">
               {affiliateLinks.map(({ partner, url, prefillSummary, ctaLabel }) => (
                 <a
                   key={partner.id}
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-2.5"
                 >
                   <div className="min-w-0">
                     <div className="text-xs font-extrabold text-slate-900">{partner.name}</div>

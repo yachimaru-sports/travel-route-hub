@@ -9,6 +9,7 @@ import {
   Car,
   Check,
   CheckCircle2,
+  ChevronDown,
   Clock,
   ExternalLink,
   Home,
@@ -161,6 +162,8 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
   const [justSavedHome, setJustSavedHome] = useState(false);
   const [flightActualInput, setFlightActualInput] = useState<string>('');
   const [appliedActualFlightYen, setAppliedActualFlightYen] = useState<number | null>(null);
+  const [isHubEditorOpen, setIsHubEditorOpen] = useState(false);
+  const [showAllReleaseDates, setShowAllReleaseDates] = useState(false);
 
   const { fromPlace, toPlace } = query;
 
@@ -301,27 +304,27 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
   return (
     <div>
       {/* 旅景色＋ディープネイビー・ヒーロー帯 */}
-      <section className="bg-hero-planner relative overflow-hidden pb-20 pt-8 text-white sm:pt-11">
+      <section className="bg-hero-planner relative overflow-hidden pb-11 pt-4 text-white sm:pt-5">
         <HeroBackdrop watermarkText="TRAVEL ROUTE HUB" />
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-end">
             <div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-3xl">
+              <h1 className="text-xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-2xl">
                 自宅から目的地まで、最適ルートを一括比較。
               </h1>
-              <p className="mt-1.5 text-sm text-sky-100/95 drop-shadow-sm sm:text-[15px]">
-                ①自宅と本来の目的地を入力 → ②最寄り主要駅・空港を自動特定 → ③飛行機・新幹線・バス・車を比較して詳細検索へ。
+              <p className="mt-1 text-xs text-sky-100/95 drop-shadow-sm sm:text-sm">
+                ①自宅と本来の目的地を入力 → ②最寄り駅・空港を自動特定 → ③4交通を比較して詳細検索へ。
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3.5 py-1.5 text-sky-100 ring-1 ring-white/20 backdrop-blur-sm">
-                <MapPin className="h-4 w-4 text-sky-300" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/12 px-3 py-1 text-sky-100 ring-1 ring-white/20 backdrop-blur-sm">
+                <MapPin className="h-3.5 w-3.5 text-sky-300" />
                 <span className="tabular-nums">直線 {straightKm.toLocaleString()}km</span>
               </span>
               {nextUpcomingRelease && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-400/20 px-3.5 py-1.5 text-teal-100 ring-1 ring-teal-300/35 backdrop-blur-sm">
-                  <CalendarClock className="h-4 w-4 text-teal-300" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-teal-400/20 px-3 py-1 text-teal-100 ring-1 ring-teal-300/35 backdrop-blur-sm">
+                  <CalendarClock className="h-3.5 w-3.5 text-teal-300" />
                   <span className="tabular-nums">
                     次の予約開始まで あと{nextUpcomingRelease.daysUntilOpen}日
                   </span>
@@ -333,24 +336,24 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
       </section>
 
       {/* フローティング検索コンソール＆メインコンテンツ */}
-      <div className="relative z-20 mx-auto -mt-12 max-w-6xl space-y-6 px-4 pb-6 sm:px-6">
+      <div className="relative z-20 mx-auto -mt-7 max-w-6xl space-y-3.5 px-4 pb-4 sm:px-6">
         {/* STEP 1：自宅（出発地）と 本来の目的地 入力パネル */}
-        <section className="surface-card p-5 sm:p-6">
+        <section className="surface-card p-3.5 sm:p-4">
           {/* 自宅登録ステータスバー */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 pb-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B2545] px-3 py-1 text-xs font-extrabold text-white">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-100 pb-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#0B2545] px-2.5 py-0.5 text-xs font-extrabold text-white">
                 STEP 1
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200 sm:text-sm">
-                <Home className="h-4 w-4 text-emerald-600" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-0.5 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
+                <Home className="h-3.5 w-3.5 text-emerald-600" />
                 <span>
-                  自宅登録：{homePlace.prefecture} {homePlace.name}
+                  自宅：{homePlace.prefecture} {homePlace.name}
                 </span>
               </span>
 
               {!isUsingSavedHome ? (
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() =>
@@ -360,9 +363,9 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                         hubOverrides: {},
                       }))
                     }
-                    className="rounded-full bg-slate-100 px-3.5 py-1 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-200 sm:text-sm"
+                    className="rounded-full bg-slate-100 px-3 py-0.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-200"
                   >
-                    自宅を出発地に戻す
+                    自宅に戻す
                   </button>
                   <button
                     type="button"
@@ -371,25 +374,25 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                       setJustSavedHome(true);
                       setTimeout(() => setJustSavedHome(false), 2000);
                     }}
-                    className="rounded-full border border-dashed border-[#0062E3] px-3.5 py-1 text-xs font-bold text-[#0062E3] transition-colors hover:bg-blue-50 sm:text-sm"
+                    className="rounded-full border border-dashed border-[#0062E3] px-3 py-0.5 text-xs font-bold text-[#0062E3] transition-colors hover:bg-blue-50"
                   >
-                    {justSavedHome ? '✓ 自宅を更新しました' : `「${fromPlace.name}」を自宅として保存`}
+                    {justSavedHome ? '✓ 自宅を更新' : `「${fromPlace.name}」を自宅保存`}
                   </button>
                 </div>
               ) : (
-                <span className="text-xs font-medium text-slate-500">
-                  次回からは目的地と日付を入れるだけで比較できます
+                <span className="hidden text-xs font-medium text-slate-500 xl:inline">
+                  目的地と日付を入れるだけで比較できます
                 </span>
               )}
 
               <button
                 type="button"
                 onClick={onOpenCarModal}
-                className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50/90 px-3.5 py-1 text-xs font-bold text-amber-900 transition-colors hover:border-amber-300 hover:bg-amber-100 sm:text-sm"
+                className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50/90 px-3 py-0.5 text-xs font-bold text-amber-900 transition-colors hover:border-amber-300 hover:bg-amber-100"
               >
-                <Car className="h-4 w-4 text-[#D97706]" />
+                <Car className="h-3.5 w-3.5 text-[#D97706]" />
                 <span>マイカー：{formatCarProfileBadge(carProfile)}</span>
-                <span className="rounded bg-white/90 px-1.5 py-0.5 text-xs font-extrabold text-[#B45309]">
+                <span className="rounded bg-white/90 px-1.5 py-0.5 text-[11px] font-extrabold text-[#B45309]">
                   変更
                 </span>
               </button>
@@ -398,24 +401,24 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
             <button
               type="button"
               onClick={handleCopyShareUrl}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 sm:text-sm"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100"
             >
               {copiedUrl ? (
                 <>
-                  <Check className="h-4 w-4 text-teal-600" />
-                  <span className="text-teal-700">リンクをコピーしました</span>
+                  <Check className="h-3.5 w-3.5 text-teal-600" />
+                  <span className="text-teal-700">コピー済</span>
                 </>
               ) : (
                 <>
-                  <Share2 className="h-4 w-4 text-slate-400" />
-                  <span>条件URLをコピー</span>
+                  <Share2 className="h-3.5 w-3.5 text-slate-400" />
+                  <span>条件URL</span>
                 </>
               )}
             </button>
           </div>
 
           {/* 1行目：出発地・入れ替え・本来の目的地 */}
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-12 md:items-end">
+          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12 md:items-end">
             <div className="md:col-span-5">
               <PlaceAutocompleteInput
                 id="from-place"
@@ -423,6 +426,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                 placeholder="例：東広島市、福山駅、東京"
                 value={fromPlace}
                 mode="origin"
+                compact
                 savedHomePlace={homePlace}
                 onSelect={(place) =>
                   onChangeQuery((prev) => ({
@@ -439,7 +443,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                 type="button"
                 onClick={handleSwap}
                 aria-label="出発地と目的地を入れ替える"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition-all hover:border-[#0062E3] hover:bg-blue-50 hover:text-[#0062E3]"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition-all hover:border-[#0062E3] hover:bg-blue-50 hover:text-[#0062E3]"
               >
                 <ArrowLeftRight className="h-4 w-4" />
               </button>
@@ -452,6 +456,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                 placeholder="例：白馬村、軽井沢、富士河口湖、大阪市"
                 value={toPlace}
                 mode="destination"
+                compact
                 recentPlaces={destinationHistory}
                 onSelect={(place) => {
                   onChangeQuery((prev) => ({
@@ -466,11 +471,11 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
           </div>
 
           {/* 2行目：出発日・泊数・人数・往復/片道セグメント */}
-          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-12 md:items-end">
+          <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-12 md:items-end">
             <div className="md:col-span-4">
               <label
                 htmlFor="depart-date"
-                className="mb-1.5 block text-xs font-bold tracking-wide text-slate-700 sm:text-sm"
+                className="mb-1 block text-xs font-bold tracking-wide text-slate-700"
               >
                 出発日（往路）
               </label>
@@ -481,14 +486,14 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                 onChange={(e) =>
                   onChangeQuery((prev) => ({ ...prev, departDate: e.target.value || prev.departDate }))
                 }
-                className="tabular-nums h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-bold text-slate-900 outline-none transition-colors focus:border-[#0062E3] focus:bg-white focus:ring-2 focus:ring-[#0062E3]/15 sm:text-base"
+                className="tabular-nums h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-bold text-slate-900 outline-none transition-colors focus:border-[#0062E3] focus:bg-white focus:ring-2 focus:ring-[#0062E3]/15"
               />
             </div>
 
             <div className="md:col-span-3">
               <label
                 htmlFor="nights"
-                className="mb-1.5 block text-xs font-bold tracking-wide text-slate-700 sm:text-sm"
+                className="mb-1 block text-xs font-bold tracking-wide text-slate-700"
               >
                 泊数（宿・帰り便連動）
               </label>
@@ -498,7 +503,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                 onChange={(e) =>
                   onChangeQuery((prev) => ({ ...prev, nights: Number(e.target.value) }))
                 }
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 outline-none focus:border-[#0062E3] focus:bg-white sm:text-base"
+                className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-bold text-slate-900 outline-none focus:border-[#0062E3] focus:bg-white"
               >
                 <option value={0}>日帰り</option>
                 {[1, 2, 3, 4, 5, 6, 7].map((n) => (
@@ -512,7 +517,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
             <div className="md:col-span-2">
               <label
                 htmlFor="people"
-                className="mb-1.5 block text-xs font-bold tracking-wide text-slate-700 sm:text-sm"
+                className="mb-1 block text-xs font-bold tracking-wide text-slate-700"
               >
                 人数
               </label>
@@ -522,7 +527,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                 onChange={(e) =>
                   onChangeQuery((prev) => ({ ...prev, people: Number(e.target.value) }))
                 }
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 outline-none focus:border-[#0062E3] focus:bg-white sm:text-base"
+                className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm font-bold text-slate-900 outline-none focus:border-[#0062E3] focus:bg-white"
               >
                 {[1, 2, 3, 4, 5, 6].map((p) => (
                   <option key={p} value={p}>
@@ -533,13 +538,13 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
             </div>
 
             <div className="md:col-span-3">
-              <span className="mb-1.5 block text-xs font-bold tracking-wide text-slate-700 sm:text-sm">
+              <span className="mb-1 block text-xs font-bold tracking-wide text-slate-700">
                 行程
               </span>
               <div
                 role="group"
                 aria-label="行程選択"
-                className="grid h-11 grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-1"
+                className="grid h-10 grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-1"
               >
                 <button
                   type="button"
@@ -569,7 +574,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
 
           {/* 連休クイック選択（1タップでピーク日を比較・予約開始算出） */}
           {upcomingHolidays.length > 0 && (
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600">
                 <CalendarDays className="h-3.5 w-3.5 text-[#0F766E]" />
                 <span>次の連休：</span>
@@ -586,7 +591,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                     onClick={() =>
                       onChangeQuery((prev) => ({ ...prev, departDate: peak.targetDate }))
                     }
-                    className={`tabular-nums rounded-full px-3 py-1 text-xs font-bold transition-colors ${
+                    className={`tabular-nums rounded-full px-2.5 py-0.5 text-xs font-bold transition-colors ${
                       isSelected
                         ? 'bg-[#0062E3] text-white shadow-sm'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -600,9 +605,9 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
           )}
 
           {/* 日程・泊数連動フィードバック帯 */}
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-sky-200/80 bg-sky-50/75 px-4 py-2.5">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="tabular-nums text-sm font-extrabold text-[#0B2545]">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-200/80 bg-sky-50/75 px-3 py-1.5">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <span className="tabular-nums text-xs font-extrabold text-[#0B2545] sm:text-sm">
                 {query.roundTrip
                   ? query.nights > 0
                     ? `${formatJpDateWithWeekday(query.departDate)} 出発 → ${formatJpDateWithWeekday(returnDate)} 帰着（${query.nights}泊${query.nights + 1}日）`
@@ -611,7 +616,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                   ? `${formatJpDateWithWeekday(query.departDate)} 片道移動（現地${query.nights}泊予定）`
                   : `${formatJpDateWithWeekday(query.departDate)} 片道移動`}
               </span>
-              <span className="text-xs font-semibold text-slate-600">
+              <span className="text-[11px] font-semibold text-slate-600 sm:text-xs">
                 {query.roundTrip
                   ? query.nights > 0
                     ? '宿・楽パック・レンタカー・往復便・帰り予約開始日に自動連動中'
@@ -624,18 +629,18 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
 
             <a
               href="#booking-links"
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-xs font-extrabold text-[#0062E3] shadow-sm ring-1 ring-sky-200 transition-colors hover:bg-[#0062E3] hover:text-white"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-extrabold text-[#0062E3] shadow-sm ring-1 ring-sky-200 transition-colors hover:bg-[#0062E3] hover:text-white"
             >
-              <span>宿・予約リンクを見る</span>
-              <ArrowDown className="h-3.5 w-3.5" />
+              <span>宿・予約リンク</span>
+              <ArrowDown className="h-3 w-3" />
             </a>
           </div>
 
           {/* 最近の目的地（入力履歴） */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t border-slate-100 pt-2">
             {destinationHistory.length > 0 ? (
               <>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <span className="mr-0.5 inline-flex items-center gap-1 text-xs font-bold text-slate-600">
                     <Clock className="h-3.5 w-3.5 text-slate-400" />
                     最近の目的地
@@ -662,7 +667,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                             }));
                             onRecordDestination(dest);
                           }}
-                          className="py-1.5 pl-3 pr-1.5 text-xs font-bold sm:text-sm"
+                          className="py-1 pl-2.5 pr-1 text-xs font-bold"
                         >
                           {dest.name}
                         </button>
@@ -670,7 +675,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                           type="button"
                           onClick={() => onRemoveDestinationHistory(dest)}
                           aria-label={`${dest.name}を履歴から削除`}
-                          className={`mr-1 rounded-full p-1 transition-colors ${
+                          className={`mr-1 rounded-full p-0.5 transition-colors ${
                             active
                               ? 'text-white/80 hover:bg-white/20 hover:text-white'
                               : 'text-slate-400 hover:bg-slate-300/70 hover:text-slate-700'
@@ -691,7 +696,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                 </button>
               </>
             ) : (
-              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 sm:text-sm">
+              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
                 <Clock className="h-3.5 w-3.5 text-slate-400" />
                 <span>目的地を入力すると、ここに最近の入力履歴が表示されます</span>
               </p>
@@ -699,24 +704,51 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
           </div>
         </section>
 
-        {/* STEP 2：最寄り主要駅・空港・バス拠点 自動特定＆切替パネル */}
-        <section className="surface-card p-5 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-[#0062E3] px-3 py-0.5 text-xs font-extrabold text-white">
+        {/* STEP 2：最寄り拠点サマリーバー（折りたたみで第2・第3候補へ切替可能） */}
+        <section className="surface-card p-3 sm:px-4 sm:py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[#0062E3] px-2.5 py-0.5 text-xs font-extrabold text-white">
                 STEP 2
               </span>
-              <h2 className="text-base font-extrabold text-slate-900">
-                最寄りの主要駅・空港を自動特定しました（第2・第3候補へ切替可）
-              </h2>
+              <span className="inline-flex items-center gap-1 rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-bold text-[#0369A1] ring-1 ring-sky-200/80">
+                <Plane className="h-3.5 w-3.5 shrink-0" />
+                <span>
+                  {hubs.fromAirport.node.shortName}({hubs.fromAirport.node.code}) ⇄{' '}
+                  {hubs.toAirport.node.shortName}({hubs.toAirport.node.code})
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-[#0F766E] ring-1 ring-teal-200/80">
+                <Train className="h-3.5 w-3.5 shrink-0" />
+                <span>
+                  {hubs.fromStation.node.name} ⇄ {hubs.toStation.node.name}
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-[#4338CA] ring-1 ring-indigo-200/80">
+                <Bus className="h-3.5 w-3.5 shrink-0" />
+                <span>
+                  {hubs.fromBusHub.node.city} ⇄ {hubs.toBusHub.node.city}
+                </span>
+              </span>
             </div>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
-              <Navigation className="h-3.5 w-3.5 text-[#0062E3]" />
-              <span>拠点変更は下の比較・詳細検索リンクへ即反映</span>
-            </span>
+
+            <button
+              type="button"
+              onClick={() => setIsHubEditorOpen((prev) => !prev)}
+              aria-expanded={isHubEditorOpen}
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700 transition-colors hover:border-[#0062E3] hover:text-[#0062E3]"
+            >
+              <span>{isHubEditorOpen ? '拠点を閉じる' : '拠点を変更'}</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${
+                  isHubEditorOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-3">
+          {isHubEditorOpen && (
+            <div className="animate-fadeIn mt-3 grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 lg:grid-cols-3">
             {/* 飛行機 拠点 */}
             <div className="rounded-xl border border-sky-200 bg-sky-50/55 p-4">
               <div className="mb-2.5 flex items-center gap-1.5 text-sm font-extrabold text-[#0369A1]">
@@ -882,27 +914,28 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                 </div>
               </div>
             </div>
-          </div>
+            </div>
+          )}
         </section>
 
         {/* STEP 3：ルート比較サマリー＆4大移動手段カード */}
-        <section className="space-y-4 pt-1">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#0B2545] px-3 py-0.5 text-xs font-extrabold text-white">
+        <section className="space-y-3 pt-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-[#0B2545] px-2.5 py-0.5 text-xs font-extrabold text-white">
                   STEP 3
                 </span>
-                <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                <h2 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
                   {fromPlace.name} ⇄ {toPlace.name} の移動比較
                 </h2>
               </div>
-              <p className="mt-1 text-sm font-semibold text-slate-600">
+              <p className="text-xs font-semibold text-slate-600 sm:text-sm">
                 {query.roundTrip
                   ? query.nights > 0
-                    ? `${formatJpDateWithWeekday(query.departDate)} → ${formatJpDateWithWeekday(returnDate)}（${query.nights}泊${query.nights + 1}日・往復・${query.people}名合計の目安）`
-                    : `${formatJpDateWithWeekday(query.departDate)}（日帰り往復・${query.people}名合計の目安）`
-                  : `${formatJpDateWithWeekday(query.departDate)} 出発（片道・${query.people}名合計の目安）`}
+                    ? `${formatJpDateWithWeekday(query.departDate)} → ${formatJpDateWithWeekday(returnDate)}（${query.nights}泊${query.nights + 1}日・往復・${query.people}名）`
+                    : `${formatJpDateWithWeekday(query.departDate)}（日帰り往復・${query.people}名）`
+                  : `${formatJpDateWithWeekday(query.departDate)} 出発（片道・${query.people}名）`}
               </p>
             </div>
 
@@ -931,29 +964,26 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
           </div>
 
           {/* 視覚比較サマリーボード */}
-          <div className="surface-card p-5 sm:p-6">
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
-              <div className="space-y-3 lg:col-span-5 lg:border-r lg:border-slate-200 lg:pr-5">
-                <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                  ルート比較サマリー
-                </div>
-                <div className="grid grid-cols-2 gap-3">
+          <div className="surface-card p-3.5 sm:p-4">
+            <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-12 lg:items-center">
+              <div className="space-y-2 lg:col-span-5 lg:border-r lg:border-slate-200 lg:pr-4">
+                <div className="grid grid-cols-2 gap-2.5">
                   <div
-                    className={`rounded-xl border p-3.5 ${
+                    className={`rounded-xl border p-2.5 sm:p-3 ${
                       cheapestEst
                         ? MODE_META[cheapestEst.mode].summaryCard
                         : 'border-slate-200 bg-slate-50'
                     }`}
                   >
-                    <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2.5 py-0.5 text-xs font-extrabold text-white shadow-sm">
-                      <Award className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[11px] font-extrabold text-white shadow-sm">
+                      <Award className="h-3 w-3" />
                       最安目安
                     </span>
-                    <span className="mt-1.5 block text-base font-extrabold text-slate-900">
+                    <span className="mt-1 block text-sm font-extrabold text-slate-900">
                       {cheapestEst ? MODE_META[cheapestEst.mode].short : '—'}
                     </span>
                     <span
-                      className={`tabular-nums text-2xl font-black sm:text-[26px] ${
+                      className={`tabular-nums text-xl font-black sm:text-2xl ${
                         cheapestEst ? MODE_META[cheapestEst.mode].priceColor : 'text-slate-700'
                       }`}
                     >
@@ -961,21 +991,21 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                     </span>
                   </div>
                   <div
-                    className={`rounded-xl border p-3.5 ${
+                    className={`rounded-xl border p-2.5 sm:p-3 ${
                       fastestEst
                         ? MODE_META[fastestEst.mode].summaryCard
                         : 'border-slate-200 bg-slate-50'
                     }`}
                   >
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#0062E3] px-2.5 py-0.5 text-xs font-extrabold text-white shadow-sm">
-                      <Zap className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#0062E3] px-2 py-0.5 text-[11px] font-extrabold text-white shadow-sm">
+                      <Zap className="h-3 w-3" />
                       最速目安
                     </span>
-                    <span className="mt-1.5 block text-base font-extrabold text-slate-900">
+                    <span className="mt-1 block text-sm font-extrabold text-slate-900">
                       {fastestEst ? MODE_META[fastestEst.mode].short : '—'}
                     </span>
                     <span
-                      className={`tabular-nums text-2xl font-black sm:text-[26px] ${
+                      className={`tabular-nums text-xl font-black sm:text-2xl ${
                         fastestEst ? MODE_META[fastestEst.mode].priceColor : 'text-slate-700'
                       }`}
                     >
@@ -984,12 +1014,12 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                   </div>
                 </div>
                 {cheapestEst && fastestEst && cheapestEst.mode !== fastestEst.mode && (
-                  <p className="text-xs font-medium leading-relaxed text-slate-700 sm:text-[13px]">
+                  <p className="text-xs font-medium text-slate-700">
                     {MODE_META[cheapestEst.mode].short}は{MODE_META[fastestEst.mode].short}より約
                     <strong className="tabular-nums font-extrabold text-slate-900">
                       {formatYen(Math.max(0, fastestEst.totalPriceYen - cheapestEst.totalPriceYen))}
                     </strong>
-                    抑えられ、{MODE_META[fastestEst.mode].short}は約
+                    安く、{MODE_META[fastestEst.mode].short}は約
                     <strong className="tabular-nums font-extrabold text-slate-900">
                       {formatDuration(
                         Math.max(15, cheapestEst.durationMinutes - fastestEst.durationMinutes)
@@ -999,19 +1029,11 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                   </p>
                 )}
                 {query.nights > 0 && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200/80 bg-blue-50/70 px-3.5 py-2.5">
-                    <div className="text-xs font-bold leading-relaxed text-slate-800">
-                      <span className="inline-block">
-                        宿泊あり（{query.nights}泊・{query.people}名）：
-                      </span>
-                      <span className="inline-block">
-                        宿代目安 約
-                        <span className="tabular-nums text-sm font-black text-[#0062E3]">
-                          {formatYen(query.nights * query.people * 9000)}〜
-                        </span>
-                      </span>
-                      <span className="ml-1 inline-block whitespace-nowrap text-[11px] font-semibold text-slate-500">
-                        （1泊¥9,000/人換算）
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200/80 bg-blue-50/70 px-3 py-1.5">
+                    <div className="text-xs font-bold text-slate-800">
+                      <span>宿目安（{query.nights}泊・{query.people}名）：</span>
+                      <span className="tabular-nums text-sm font-black text-[#0062E3]">
+                        約{formatYen(query.nights * query.people * 9000)}〜
                       </span>
                     </div>
                     <a
@@ -1025,15 +1047,15 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
               </div>
 
               <div className="lg:col-span-7">
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="text-sm font-extrabold text-slate-800">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-slate-700 sm:text-sm">
                     4手段の視覚バランス比較
                   </span>
-                  <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+                  <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5">
                     <button
                       type="button"
                       onClick={() => setChartMetric('price')}
-                      className={`rounded-md px-3 py-1 text-xs font-bold transition-colors sm:text-sm ${
+                      className={`rounded-md px-2.5 py-1 text-xs font-bold transition-colors ${
                         chartMetric === 'price'
                           ? 'bg-white text-[#0B2545] shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
@@ -1044,7 +1066,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setChartMetric('duration')}
-                      className={`rounded-md px-3 py-1 text-xs font-bold transition-colors sm:text-sm ${
+                      className={`rounded-md px-2.5 py-1 text-xs font-bold transition-colors ${
                         chartMetric === 'duration'
                           ? 'bg-white text-[#0B2545] shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
@@ -1055,7 +1077,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                   </div>
                 </div>
 
-                <div className="space-y-3.5">
+                <div className="space-y-2">
                   {estimates.map((est) => {
                     const meta = MODE_META[est.mode];
                     const ratio = !est.available
@@ -1135,129 +1157,118 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
           </div>
         </section>
 
-        {/* 予約開始スケジュール（縦レール付きロードマップ） */}
-        <section className="surface-card p-5 sm:p-6">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
+        {/* 予約開始スケジュール（直近3件＋すべて表示トグルで縦コンパクト化） */}
+        <section className="surface-card p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 px-3 py-1 text-xs font-extrabold text-white">
-                買い逃し防止スケジュール
-              </span>
-              <h2 className="mt-2.5 text-xl font-extrabold tracking-tight text-slate-900">
-                {query.roundTrip && query.nights > 0
-                  ? `${formatJpDateWithWeekday(query.departDate)}〜${formatJpDateWithWeekday(returnDate)}（${query.nights}泊${query.nights + 1}日）の予約開始カレンダー`
-                  : `${formatJpDateWithWeekday(query.departDate)} 出発の予約開始カレンダー`}
-              </h2>
-              <p className="mt-1 text-sm text-slate-600">
-                新幹線・高速バスの「1ヶ月前10時」や早割狙い目を自動逆算。10分前アラーム付きでカレンダー登録できます。
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full bg-teal-600 px-2.5 py-0.5 text-xs font-extrabold text-white">
+                  買い逃し防止
+                </span>
+                <h2 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+                  {query.roundTrip && query.nights > 0
+                    ? `${formatJpDateWithWeekday(query.departDate)}〜${formatJpDateWithWeekday(returnDate)}（${query.nights}泊${query.nights + 1}日）の予約開始カレンダー`
+                    : `${formatJpDateWithWeekday(query.departDate)} 出発の予約開始カレンダー`}
+                </h2>
+              </div>
+              <p className="mt-0.5 text-xs text-slate-600">
+                1ヶ月前10時などを自動逆算。10分前アラーム付きでカレンダー登録できます。
               </p>
             </div>
+            {releaseDates.length > 3 && (
+              <button
+                type="button"
+                onClick={() => setShowAllReleaseDates((prev) => !prev)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-teal-500 hover:text-teal-800"
+              >
+                <span>
+                  {showAllReleaseDates
+                    ? '直近3件のみ表示'
+                    : `すべて表示（全${releaseDates.length}件）`}
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${
+                    showAllReleaseDates ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            )}
           </div>
 
-          <div className="relative space-y-4 before:absolute before:bottom-4 before:left-[15px] before:top-4 before:w-0.5 before:bg-slate-200">
-            {releaseDates.map((item) => {
+          <div className="space-y-2">
+            {(showAllReleaseDates ? releaseDates : releaseDates.slice(0, 3)).map((item) => {
               const isUrgent = !item.isAlreadyOpen && item.daysUntilOpen <= 14;
               return (
                 <div
                   key={item.id}
-                  className="relative flex flex-col justify-between gap-3 pl-10 sm:flex-row sm:items-center"
+                  className={`flex flex-col justify-between gap-2 rounded-xl border p-2.5 transition-colors sm:flex-row sm:items-center sm:px-3.5 sm:py-2.5 ${
+                    isUrgent
+                      ? 'border-rose-300 bg-rose-50/50'
+                      : item.isAlreadyOpen
+                      ? 'border-slate-200 bg-slate-50/70'
+                      : 'border-slate-200 bg-white'
+                  }`}
                 >
-                  <span
-                    className={`absolute left-1.5 top-3 flex h-5 w-5 items-center justify-center rounded-full border-2 bg-white sm:top-1/2 sm:-translate-y-1/2 ${
-                      item.isAlreadyOpen
-                        ? 'border-emerald-500 text-emerald-600'
-                        : isUrgent
-                        ? 'border-rose-600 text-rose-600'
-                        : 'border-teal-600 text-teal-600'
-                    }`}
-                  >
-                    {item.isAlreadyOpen ? (
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                    ) : (
-                      <span
-                        className={`h-2 w-2 rounded-full ${
-                          isUrgent ? 'bg-rose-600' : 'bg-teal-600'
-                        }`}
-                      />
-                    )}
-                  </span>
-
-                  <div
-                    className={`flex flex-1 flex-col justify-between gap-3 rounded-xl border p-4 transition-colors sm:flex-row sm:items-center ${
-                      isUrgent
-                        ? 'border-rose-300 bg-rose-50/50'
-                        : item.isAlreadyOpen
-                        ? 'border-slate-200 bg-slate-50/70'
-                        : 'border-slate-200 bg-white'
-                    }`}
-                  >
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                    <div
+                      className={`tabular-nums flex w-full shrink-0 items-center justify-between overflow-hidden rounded-lg border text-center sm:w-32 sm:flex-col ${
+                        item.isAlreadyOpen
+                          ? 'border-slate-300 bg-white'
+                          : isUrgent
+                          ? 'border-rose-300 bg-white'
+                          : 'border-teal-300 bg-white'
+                      }`}
+                    >
                       <div
-                        className={`tabular-nums w-36 shrink-0 overflow-hidden rounded-xl border text-center shadow-sm ${
+                        className={`px-2 py-0.5 text-[11px] font-bold text-white sm:w-full ${
                           item.isAlreadyOpen
-                            ? 'border-slate-300 bg-white'
+                            ? 'bg-slate-600'
                             : isUrgent
-                            ? 'border-rose-300 bg-white'
-                            : 'border-teal-300 bg-white'
+                            ? 'bg-rose-600'
+                            : 'bg-teal-700'
                         }`}
                       >
-                        <div
-                          className={`px-2 py-1 text-xs font-bold text-white ${
-                            item.isAlreadyOpen
-                              ? 'bg-slate-600'
-                              : isUrgent
-                              ? 'bg-rose-600'
-                              : 'bg-teal-700'
-                          }`}
-                        >
-                          {item.isAlreadyOpen ? '予約受付中' : `あと${item.daysUntilOpen}日`}
-                        </div>
-                        <div className="px-2 py-2">
-                          <span className="block text-xs font-bold text-slate-600">
-                            {formatJpDateWithWeekday(item.releaseDateStr).slice(5)}
-                          </span>
-                          <span className="block text-base font-black text-slate-900">
-                            {item.releaseTimeStr}
-                          </span>
-                        </div>
+                        {item.isAlreadyOpen ? '予約受付中' : `あと${item.daysUntilOpen}日`}
                       </div>
-
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-base font-extrabold text-slate-900">{item.title}</h3>
-                          <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-                            {item.ruleLabel}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                          {item.description}
-                        </p>
+                      <div className="px-2 py-1 text-xs font-black text-slate-900 sm:py-1.5">
+                        {formatJpDateWithWeekday(item.releaseDateStr).slice(5)} {item.releaseTimeStr}
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">
-                      <CalendarAddButton
-                        compact={false}
-                        label="通知登録"
-                        filename={`release-${item.id}-${query.departDate}.ics`}
-                        event={{
-                          title: `【予約開始】${item.title}（${fromPlace.name}→${toPlace.name}）`,
-                          startIso: item.releaseAt,
-                          durationMinutes: 25,
-                          alarmMinutesBefore: 10,
-                          description: `${item.description}\n対象日: ${query.departDate}\n予約サイト: ${item.bookingUrl}`,
-                          url: item.bookingUrl,
-                        }}
-                      />
-                      <a
-                        href={item.bookingUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
-                      >
-                        <span>公式サイト</span>
-                        <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                      </a>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <h3 className="text-sm font-extrabold text-slate-900">{item.title}</h3>
+                        <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                          {item.ruleLabel}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-slate-600">{item.description}</p>
                     </div>
+                  </div>
+
+                  <div className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">
+                    <CalendarAddButton
+                      compact
+                      label="通知登録"
+                      filename={`release-${item.id}-${query.departDate}.ics`}
+                      event={{
+                        title: `【予約開始】${item.title}（${fromPlace.name}→${toPlace.name}）`,
+                        startIso: item.releaseAt,
+                        durationMinutes: 25,
+                        alarmMinutesBefore: 10,
+                        description: `${item.description}\n対象日: ${query.departDate}\n予約サイト: ${item.bookingUrl}`,
+                        url: item.bookingUrl,
+                      }}
+                    />
+                    <a
+                      href={item.bookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                    >
+                      <span>公式サイト</span>
+                      <ExternalLink className="h-3 w-3 text-slate-400" />
+                    </a>
                   </div>
                 </div>
               );
@@ -1266,72 +1277,67 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
         </section>
 
         {/* 本来の目的地の宿・移動予約（クロスセル導線） */}
-        <section id="booking-links" className="surface-card scroll-mt-20 p-5 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0062E3] text-white shadow-sm">
-                  <Hotel className="h-5 w-5" />
-                </span>
-                <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
-                  {toPlace.name}の宿・移動予約をまとめて確認
-                </h2>
-              </div>
-              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700 sm:text-sm">
-                <span className="rounded-md bg-slate-100 px-3 py-1 tabular-nums">
-                  {query.nights === 0
-                    ? `日帰り（参考宿泊日: ${query.departDate}〜）`
-                    : `チェックイン ${formatJpDateWithWeekday(query.departDate).slice(5)} → チェックアウト ${formatJpDateWithWeekday(returnDate).slice(5)}（${query.nights}泊）`}
-                </span>
-                <span className="rounded-md bg-slate-100 px-3 py-1">{query.people}名</span>
-                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-3 py-1 text-emerald-700">
-                  <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  リンク先へ日時・場所・人数を自動反映
-                </span>
-              </div>
+        <section id="booking-links" className="surface-card scroll-mt-20 p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0062E3] text-white shadow-sm">
+                <Hotel className="h-4 w-4" />
+              </span>
+              <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">
+                {toPlace.name}の宿・移動予約をまとめて確認
+              </h2>
+              <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700 tabular-nums">
+                {query.nights === 0
+                  ? `日帰り（参考: ${query.departDate}〜）`
+                  : `${formatJpDateWithWeekday(query.departDate).slice(5)} → ${formatJpDateWithWeekday(returnDate).slice(5)}（${query.nights}泊・${query.people}名）`}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                条件自動反映
+              </span>
             </div>
-            <span className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">
+            <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">
               PR・アフィリエイト広告を含む
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {affiliateLinks.map(({ partner, url, prefillSummary, isPrefilled, ctaLabel }) => (
               <a
                 key={partner.id}
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition-all hover:-translate-y-0.5 hover:border-[#0062E3] hover:bg-white hover:shadow-md"
+                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-3 transition-all hover:-translate-y-0.5 hover:border-[#0062E3] hover:bg-white hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between gap-1.5">
                     <div className="flex items-center gap-1 whitespace-nowrap">
-                      <span className="whitespace-nowrap rounded-md bg-[#0B2545] px-2 py-0.5 text-[11px] font-bold text-white">
+                      <span className="whitespace-nowrap rounded-md bg-[#0B2545] px-2 py-0.5 text-[10px] font-bold text-white">
                         {partner.badge}
                       </span>
                       {isPrefilled && (
-                        <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-md bg-emerald-50 px-1.5 py-0.5 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200/80">
-                          <Check className="h-3 w-3 shrink-0" />
-                          条件入力済
+                        <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200/80">
+                          <Check className="h-2.5 w-2.5 shrink-0" />
+                          入力済
                         </span>
                       )}
                     </div>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#0062E3]" />
                   </div>
-                  <h3 className="mt-2.5 text-[15px] font-extrabold text-slate-900">
+                  <h3 className="mt-2 text-sm font-extrabold text-slate-900">
                     {partner.name}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+                  <p className="mt-0.5 text-xs leading-snug text-slate-600">
                     {partner.description}
                   </p>
                   {prefillSummary && (
-                    <div className="mt-2.5 rounded-lg border border-slate-200/80 bg-white px-2.5 py-2 text-xs font-bold text-slate-700">
+                    <div className="mt-2 rounded-lg border border-slate-200/80 bg-white px-2 py-1 text-[11px] font-bold text-slate-700">
                       {prefillSummary}
                     </div>
                   )}
                 </div>
-                <span className="mt-3.5 inline-flex items-center justify-center rounded-lg bg-[#0062E3] px-3 py-2.5 text-sm font-bold text-white transition-colors group-hover:bg-[#0048A5]">
+                <span className="mt-2.5 inline-flex items-center justify-center rounded-lg bg-[#0062E3] px-3 py-2 text-xs font-bold text-white transition-colors group-hover:bg-[#0048A5] sm:text-sm">
                   {ctaLabel}
                 </span>
               </a>
@@ -1412,20 +1418,20 @@ const TransportCard: React.FC<TransportCardProps> = ({
     >
       <div>
         <div
-          className={`flex items-center justify-between gap-2 px-5 py-4 text-white ${
+          className={`flex items-center justify-between gap-2 px-4 py-2.5 text-white ${
             estimate.available ? meta.headerGrad : 'bg-slate-500'
           }`}
         >
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25">
               {meta.whiteIcon}
             </span>
             <div>
-              <h3 className="text-base font-extrabold tracking-tight text-white sm:text-lg">
+              <h3 className="text-sm font-extrabold tracking-tight text-white sm:text-base">
                 {estimate.label}
               </h3>
-              <div className="mt-0.5 flex items-center gap-1 text-xs font-bold text-white/95 sm:text-sm">
-                <Clock className="h-3.5 w-3.5 text-white/85" />
+              <div className="flex items-center gap-1 text-xs font-bold text-white/95">
+                <Clock className="h-3 w-3 text-white/85" />
                 <span className="tabular-nums">合計目安: {estimate.durationLabel}</span>
               </div>
             </div>
@@ -1433,28 +1439,28 @@ const TransportCard: React.FC<TransportCardProps> = ({
 
           <div className="flex flex-wrap justify-end gap-1.5">
             {!estimate.available && (
-              <span className="inline-flex items-center whitespace-nowrap rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-slate-700 shadow-sm sm:text-sm">
+              <span className="inline-flex items-center whitespace-nowrap rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-extrabold text-slate-700 shadow-sm">
                 {estimate.headline}
               </span>
             )}
             {isCheapest && (
-              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-300 px-3.5 py-1.5 text-sm font-black text-[#0B2545] shadow-md ring-2 ring-white/85">
-                <Award className="h-4 w-4 shrink-0" />
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-300 px-3 py-1 text-xs font-black text-[#0B2545] shadow-md ring-2 ring-white/85 sm:text-sm">
+                <Award className="h-3.5 w-3.5 shrink-0" />
                 最安目安
               </span>
             )}
             {isFastest && (
-              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-sm font-black text-[#0050C8] shadow-md ring-2 ring-sky-200">
-                <Zap className="h-4 w-4 shrink-0" />
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-black text-[#0050C8] shadow-md ring-2 ring-sky-200 sm:text-sm">
+                <Zap className="h-3.5 w-3.5 shrink-0" />
                 最速
               </span>
             )}
           </div>
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="p-4">
           {estimate.routeSummary && (
-            <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 sm:text-sm">
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">
               <Navigation className="h-3.5 w-3.5 text-slate-500" />
               <span>{estimate.routeSummary}</span>
             </div>
@@ -1808,16 +1814,15 @@ const TransportCard: React.FC<TransportCardProps> = ({
                       e.preventDefault();
                       onApplyFlightActual();
                     }}
-                    className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3"
+                    className="mt-1 flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
                   >
                     <label
                       htmlFor="flight-actual-price-input"
-                      className="block text-xs font-bold text-slate-700"
+                      className="text-xs font-bold text-slate-700"
                     >
-                      Googleフライト等の確定価格を比較に反映（{query.roundTrip ? '往復' : '片道'}・
-                      {query.people}名合計）
+                      実価格を比較に反映（{query.roundTrip ? '往復' : '片道'}・{query.people}名）
                     </label>
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <div className="flex items-center gap-1.5">
                       <input
                         id="flight-actual-price-input"
                         type="number"
@@ -1827,11 +1832,11 @@ const TransportCard: React.FC<TransportCardProps> = ({
                         value={flightActualInput}
                         onChange={(e) => onChangeFlightActualInput(e.target.value)}
                         placeholder="例: 24560"
-                        className="tabular-nums w-36 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold text-slate-900 outline-none focus:border-[#0062E3]"
+                        className="tabular-nums w-28 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-900 outline-none focus:border-[#0062E3] sm:text-sm"
                       />
                       <button
                         type="submit"
-                        className="rounded-lg bg-[#0B2545] px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#0062E3] sm:text-sm"
+                        className="rounded-lg bg-[#0B2545] px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-[#0062E3]"
                       >
                         反映
                       </button>
@@ -1839,7 +1844,7 @@ const TransportCard: React.FC<TransportCardProps> = ({
                         <button
                           type="button"
                           onClick={onResetFlightActual}
-                          className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100"
+                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100"
                         >
                           相場に戻す
                         </button>

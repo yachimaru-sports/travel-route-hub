@@ -14,9 +14,9 @@ export const Footer: React.FC<FooterProps> = ({
   isMobileMode = false,
 }) => {
   return (
-    <footer className={`mt-16 bg-white ${isMobileMode ? 'pb-20' : ''}`}>
+    <footer className={`mt-8 bg-white ${isMobileMode ? 'pb-20' : ''}`}>
       <div className="h-1 w-full bg-gradient-to-r from-[#0B2545] via-[#0062E3] to-[#0F766E]" />
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 border-t border-slate-100 px-4 py-8 text-xs text-slate-500 lg:flex-row lg:items-center sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 border-t border-slate-100 px-4 py-5 text-xs text-slate-500 lg:flex-row lg:items-center sm:px-6">
         <div>
           <p className="font-bold tracking-tight text-slate-900">
             TRAVEL ROUTE HUB（トラベルルートハブ）
