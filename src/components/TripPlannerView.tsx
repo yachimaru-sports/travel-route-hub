@@ -1646,6 +1646,9 @@ const TransportCard: React.FC<TransportCardProps> = ({
                 >
                   {estimate.headline}
                 </div>
+                <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">
+                  {query.roundTrip ? '往復合計' : '片道'}{query.people > 1 ? `（${query.people}人分）` : '（1人）'}
+                </span>
                 {estimate.isActualPrice ? (
                   <span className="inline-flex items-center rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800">
                     実価格反映中

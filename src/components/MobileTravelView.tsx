@@ -867,6 +867,9 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                   <div className={`tabular-nums text-2xl font-black ${activeMeta.priceColor}`}>
                     {activeEstimate.headline}
                   </div>
+                  <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
+                    {query.roundTrip ? '往復合計' : '片道'}{query.people > 1 ? `（${query.people}人分）` : '（1人）'}
+                  </span>
                   {activeEstimate.isActualPrice ? (
                     <span className="rounded-full border border-emerald-300 bg-emerald-100 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
                       実価格反映中
