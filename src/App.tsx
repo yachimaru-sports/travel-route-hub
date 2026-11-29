@@ -192,6 +192,42 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // 外部から既存タブが再利用（target="travel_route_hub_window"）された際、URLパラメータの変更を即座に検知して同期
+  useEffect(() => {
+    let lastSearch = window.location.search;
+
+    const syncFromUrl = () => {
+      const currentSearch = window.location.search;
+      if (currentSearch && currentSearch !== lastSearch) {
+        lastSearch = currentSearch;
+        const baseDefaults = getDefaultTripQuery(
+          homePlace,
+          carProfile,
+          destinationHistory[0] ?? null
+        );
+        const parsed = parseInitialStateFromUrl(currentSearch, baseDefaults);
+        setQuery(parsed.query);
+        setActiveTab(parsed.tab);
+        if (parsed.query.toPlace) {
+          setDestinationHistory((prev) => pushDestinationHistory(parsed.query.toPlace, prev));
+        }
+      }
+    };
+
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('focus', syncFromUrl);
+    const handleVisibility = () => {
+      if (!document.hidden) syncFromUrl();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('focus', syncFromUrl);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [homePlace, carProfile, destinationHistory]);
+
   // クエリ内の車パラメータが調整されたらローカル保存とバッジ表示も同期
   useEffect(() => {
     const nextProfile: CarProfile = {
