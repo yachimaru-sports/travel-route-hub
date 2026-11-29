@@ -1,0 +1,75 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore(auto):')
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry1_exec.outputs.page_url || steps.deployment_retry2.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build SPA for GitHub Pages
+        run: |
+          npm run build
+          cp dist/index.html dist/404.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+      - name: Wait for Artifact Metadata Propagation
+        run: sleep 10
+
+      - name: Deploy to GitHub Pages (Attempt 1)
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Deploy to GitHub Pages (Retry 1 after 15s)
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        run: sleep 15
+      - name: Execute Deploy Retry 1
+        id: deployment_retry1_exec
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Deploy to GitHub Pages (Retry 2 after 30s)
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry1_exec.outcome == 'failure'
+        run: sleep 30
+      - name: Execute Deploy Retry 2
+        id: deployment_retry2
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry1_exec.outcome == 'failure'
+        uses: actions/deploy-pages@v4

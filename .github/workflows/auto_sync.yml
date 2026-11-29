@@ -1,0 +1,198 @@
+name: "Auto Sync & Deploy (4 Times Daily JST)"
+
+on:
+  schedule:
+    # 05:10 JST（早朝通勤検索向けに5時台完了）
+    - cron: '10 20 * * *'
+    # 12:10 JST（昼のタイムセール発表検知）
+    - cron: '10 3 * * *'
+    # 17:10 JST（夕方の発表検知）
+    - cron: '10 8 * * *'
+    # 20:10 JST（夜開始セール・翌日予告検知）
+    - cron: '10 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  sync-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry1_exec.outputs.page_url || steps.deployment_retry2.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout Repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Set up Node.js 20"
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: "Install Dependencies"
+        run: npm ci
+
+      - name: "Step 1: 国内航空券・高速バス セール自動巡回"
+        id: sync
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/update_sales.mjs
+
+      - name: "Step 1-R: 同期失敗時は前日の正常データに戻す"
+        if: ${{ steps.sync.outcome == 'failure' }}
+        run: git checkout -- src/data/sales.json src/data/meta.json src/data/changelog.json
+
+      - name: "Step 2: データ整合性バリデーション"
+        run: node scripts/validate_data.mjs
+
+      - name: "Step 3: ビルド＆デプロイ要否判定（朝5時回・手動・データ変更時は実行）"
+        id: gate
+        run: |
+          HOUR_JST=$(TZ=Asia/Tokyo date +%H)
+          IS_MORNING=false
+          if [ "$HOUR_JST" = "05" ] || [ "$HOUR_JST" = "04" ]; then
+            IS_MORNING=true
+          fi
+          HAS_DATA_DIFF=false
+          if ! git diff --quiet -- src/data/sales.json src/data/changelog.json; then
+            HAS_DATA_DIFF=true
+          fi
+          echo "is_morning=${IS_MORNING}" >> "$GITHUB_OUTPUT"
+          echo "has_diff=${HAS_DATA_DIFF}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$IS_MORNING" = "true" ] || [ "$HAS_DATA_DIFF" = "true" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            echo "昼・夕・夜回で新着セール差分がないためビルド・デプロイをスキップします"
+          fi
+
+      - name: "Step 4: Build SPA & SEO & RSS"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' }}
+        run: |
+          npm run build
+          cp dist/index.html dist/404.html
+
+      - name: "Step 5: 更新データをコミット＆プッシュ"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' }}
+        continue-on-error: true
+        run: |
+          git config user.name "travel-route-hub-bot"
+          git config user.email "bot@travel-route-hub.local"
+          DATA_FILES="src/data/sales.json src/data/meta.json src/data/changelog.json"
+          TMP_DIR=$(mktemp -d)
+          for f in $DATA_FILES; do
+            if [ -f "$f" ]; then
+              mkdir -p "$TMP_DIR/$(dirname "$f")"
+              cp "$f" "$TMP_DIR/$f"
+              git add -- "$f"
+            fi
+          done
+          if git diff --staged --quiet; then
+            rm -rf "$TMP_DIR"
+            exit 0
+          fi
+          for i in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            for f in $DATA_FILES; do
+              if [ -f "$TMP_DIR/$f" ]; then
+                cp "$TMP_DIR/$f" "$f"
+                git add -- "$f"
+              fi
+            done
+            if git diff --staged --quiet; then
+              rm -rf "$TMP_DIR"
+              exit 0
+            fi
+            git commit -m "chore(auto): 国内セール定期同期"
+            if git push origin main; then
+              rm -rf "$TMP_DIR"
+              exit 0
+            fi
+            sleep 5
+          done
+          rm -rf "$TMP_DIR"
+          exit 1
+
+      - name: "Step 6: Setup Pages"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' }}
+        uses: actions/configure-pages@v5
+
+      - name: "Step 7: Upload Artifact"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+      - name: "Step 7.5: アーティファクト反映待機"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' }}
+        run: sleep 10
+
+      - name: "Step 8: Deploy to GitHub Pages (Attempt 1)"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' }}
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: "Step 8-Retry1: 15秒待機"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' && steps.deployment.outcome == 'failure' }}
+        continue-on-error: true
+        run: sleep 15
+      - name: "Step 8-Retry1: Execute Deploy"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' && steps.deployment.outcome == 'failure' }}
+        id: deployment_retry1_exec
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: "Step 8-Retry2: 30秒待機"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' && steps.deployment.outcome == 'failure' && steps.deployment_retry1_exec.outcome == 'failure' }}
+        run: sleep 30
+      - name: "Step 8-Retry2: Execute Deploy"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' && steps.deployment.outcome == 'failure' && steps.deployment_retry1_exec.outcome == 'failure' }}
+        id: deployment_retry2
+        uses: actions/deploy-pages@v4
+
+      - name: "Step 9: X投稿用テキスト＆メール通知ドラフト生成"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' }}
+        id: x_draft
+        continue-on-error: true
+        env:
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+        run: |
+          if [ "${{ steps.gate.outputs.is_morning }}" = "true" ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            node scripts/post_to_x.mjs --draft-file=/tmp/x_mail_draft.txt
+          else
+            node scripts/post_to_x.mjs --only-on-new --draft-file=/tmp/x_mail_draft.txt
+          fi
+          if [ -n "$MAIL_USERNAME" ] && [ -n "$MAIL_PASSWORD" ] && [ -f /tmp/x_mail_draft.txt ]; then
+            echo "mail_ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "mail_ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "Step 9.5: Gmail SMTP 通知送信"
+        if: ${{ steps.x_draft.outputs.mail_ready == 'true' }}
+        continue-on-error: true
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "✈️【TRAVEL ROUTE HUB】早期割引セール速報・X投稿テキスト"
+          to: ${{ secrets.MAIL_TO || secrets.MAIL_USERNAME }}
+          from: "TRAVEL ROUTE HUB Bot"
+          body: file:///tmp/x_mail_draft.txt

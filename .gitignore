@@ -1,0 +1,17 @@
+# 依存パッケージ・ビルド出力
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# 環境変数・シークレット
+.env
+.env.*
+!.env.example
+
+# エディタ・OS生成物
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

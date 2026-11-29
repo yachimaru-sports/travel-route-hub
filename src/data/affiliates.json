@@ -1,0 +1,83 @@
+[
+  {
+    "id": "rakuten-hotel",
+    "name": "楽天トラベル（宿・ホテル）",
+    "category": "hotel",
+    "enabled": true,
+    "affiliateUrlTemplate": "https://hb.afl.rakuten.co.jp/hgc/58fb598b.0ed2da59.58fb598c.27018da5/?pc={{RAKUTEN_HOTEL_URL}}&link_type=picttext",
+    "badge": "ポイント還元",
+    "description": "目的地周辺エリア・日付・人数を自動入力して空室検索"
+  },
+  {
+    "id": "rakuten-pack",
+    "name": "楽天トラベル（楽パック）",
+    "category": "pack",
+    "enabled": true,
+    "affiliateUrlTemplate": "https://hb.afl.rakuten.co.jp/hgc/58fb598b.0ed2da59.58fb598c.27018da5/?pc={{RAKUTEN_PACK_URL}}&link_type=picttext",
+    "badge": "ANA/JAL",
+    "description": "発着空港・搭乗日・宿泊日・人数を入力済でセット割検索"
+  },
+  {
+    "id": "rakuten-bus",
+    "name": "楽天トラベル（高速バス）",
+    "category": "bus",
+    "enabled": true,
+    "affiliateUrlTemplate": "https://hb.afl.rakuten.co.jp/hgc/58fb598b.0ed2da59.58fb598c.27018da5/?pc={{RAKUTEN_BUS_URL}}&link_type=picttext",
+    "badge": "1,000路線以上",
+    "description": "出発・到着都道府県・乗車日・人数を入力済で空席比較"
+  },
+  {
+    "id": "rakuten-car",
+    "name": "楽天トラベル（レンタカー）",
+    "category": "rental_car",
+    "enabled": true,
+    "affiliateUrlTemplate": "https://hb.afl.rakuten.co.jp/hgc/58fb598b.0ed2da59.58fb598c.27018da5/?pc={{RAKUTEN_CAR_URL}}&link_type=picttext",
+    "badge": "空港・駅受取",
+    "description": "最寄り駅または空港受取・貸出返却日時を入力済で比較"
+  },
+  {
+    "id": "willer",
+    "name": "WILLER TRAVEL",
+    "category": "bus",
+    "enabled": false,
+    "affiliateUrlTemplate": "",
+    "badge": "ASP審査後に有効化",
+    "description": "A8.net / バリューコマース承認後にURLテンプレートを記入してenabledをtrueに変更"
+  },
+  {
+    "id": "jalan",
+    "name": "じゃらんnet",
+    "category": "hotel",
+    "enabled": false,
+    "affiliateUrlTemplate": "",
+    "badge": "ASP審査後に有効化",
+    "description": "バリューコマース等承認後にURLテンプレートを記入してenabledをtrueに変更"
+  },
+  {
+    "id": "tripcom",
+    "name": "Trip.com（国内航空券・ホテル）",
+    "category": "flight_ota",
+    "enabled": false,
+    "affiliateUrlTemplate": "",
+    "badge": "ASP審査後に有効化",
+    "description": "A8.net / アクセストレード承認後にURLテンプレートを記入してenabledをtrueに変更"
+  },
+  {
+    "id": "airtrip",
+    "name": "エアトリ（国内航空券比較）",
+    "category": "flight_ota",
+    "enabled": false,
+    "affiliateUrlTemplate": "",
+    "badge": "ASP審査後に有効化",
+    "description": "ASP承認後にURLテンプレートを記入してenabledをtrueに変更"
+  },
+  {
+    "id": "agoda",
+    "name": "Agoda（ホテル比較）",
+    "category": "hotel",
+    "enabled": false,
+    "affiliateUrlTemplate": "",
+    "badge": "ASP審査後に有効化",
+    "description": "ASP承認後にURLテンプレートを記入してenabledをtrueに変更"
+  }
+]

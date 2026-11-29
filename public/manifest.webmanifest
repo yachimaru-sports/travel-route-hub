@@ -1,0 +1,17 @@
+{
+  "name": "TRAVEL ROUTE HUB - 国内の移動比較と予約開始カレンダー",
+  "short_name": "TRAVEL ROUTE HUB",
+  "description": "飛行機・新幹線・高速バス・車の比較と早期割引セール情報・予約開始カレンダー",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAFAF9",
+  "theme_color": "#0284C7",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
