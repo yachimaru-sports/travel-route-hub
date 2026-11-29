@@ -10,12 +10,36 @@
     "saleEnd": "2026-11-29T23:59:59+09:00",
     "travelPeriod": "2027年1月〜2月搭乗分（対象便限定）",
     "minPriceYen": 7000,
-    "departureHubs": ["全国", "東京", "大阪", "札幌", "福岡", "那覇", "広島"],
+    "departureHubs": [
+      "全国",
+      "東京",
+      "大阪",
+      "札幌",
+      "福岡",
+      "那覇",
+      "広島"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "札幌", "priceYen": 7700 },
-      { "from": "東京", "to": "福岡", "priceYen": 8500 },
-      { "from": "東京", "to": "那覇", "priceYen": 9500 },
-      { "from": "大阪", "to": "札幌", "priceYen": 8200 }
+      {
+        "from": "東京",
+        "to": "札幌",
+        "priceYen": 7700
+      },
+      {
+        "from": "東京",
+        "to": "福岡",
+        "priceYen": 8500
+      },
+      {
+        "from": "東京",
+        "to": "那覇",
+        "priceYen": 9500
+      },
+      {
+        "from": "大阪",
+        "to": "札幌",
+        "priceYen": 8200
+      }
     ],
     "officialUrl": "https://www.ana.co.jp/ja/jp/mycampaign/",
     "sourceType": "regular_rule",
@@ -33,12 +57,36 @@
     "saleEnd": "2026-12-04T23:59:59+09:00",
     "travelPeriod": "2027年1月〜3月搭乗分",
     "minPriceYen": 6600,
-    "departureHubs": ["全国", "東京", "大阪", "札幌", "福岡", "広島", "那覇"],
+    "departureHubs": [
+      "全国",
+      "東京",
+      "大阪",
+      "札幌",
+      "福岡",
+      "広島",
+      "那覇"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "大阪", "priceYen": 6600 },
-      { "from": "東京", "to": "札幌", "priceYen": 7700 },
-      { "from": "東京", "to": "福岡", "priceYen": 8250 },
-      { "from": "東京", "to": "広島", "priceYen": 7700 }
+      {
+        "from": "東京",
+        "to": "大阪",
+        "priceYen": 6600
+      },
+      {
+        "from": "東京",
+        "to": "札幌",
+        "priceYen": 7700
+      },
+      {
+        "from": "東京",
+        "to": "福岡",
+        "priceYen": 8250
+      },
+      {
+        "from": "東京",
+        "to": "広島",
+        "priceYen": 7700
+      }
     ],
     "officialUrl": "https://www.jal.co.jp/jp/ja/dom/special/timesale/",
     "sourceType": "official",
@@ -56,12 +104,36 @@
     "saleEnd": "2026-12-01T23:59:59+09:00",
     "travelPeriod": "2026年12月〜2027年2月搭乗分",
     "minPriceYen": 3990,
-    "departureHubs": ["大阪", "東京", "千葉（成田）", "札幌", "福岡", "仙台", "那覇"],
+    "departureHubs": [
+      "大阪",
+      "東京",
+      "千葉（成田）",
+      "札幌",
+      "福岡",
+      "仙台",
+      "那覇"
+    ],
     "featuredRoutes": [
-      { "from": "大阪", "to": "札幌", "priceYen": 4990 },
-      { "from": "大阪", "to": "福岡", "priceYen": 3990 },
-      { "from": "東京", "to": "札幌", "priceYen": 4690 },
-      { "from": "東京", "to": "那覇", "priceYen": 5890 }
+      {
+        "from": "大阪",
+        "to": "札幌",
+        "priceYen": 4990
+      },
+      {
+        "from": "大阪",
+        "to": "福岡",
+        "priceYen": 3990
+      },
+      {
+        "from": "東京",
+        "to": "札幌",
+        "priceYen": 4690
+      },
+      {
+        "from": "東京",
+        "to": "那覇",
+        "priceYen": 5890
+      }
     ],
     "officialUrl": "https://www.flypeach.com/um/specials/sale/sale",
     "sourceType": "official",
@@ -79,12 +151,38 @@
     "saleEnd": "2026-12-07T16:59:59+09:00",
     "travelPeriod": "2027年1月〜3月搭乗分（一部除外日あり）",
     "minPriceYen": 3980,
-    "departureHubs": ["東京", "千葉（成田）", "大阪", "名古屋", "札幌", "福岡", "高松", "松山", "那覇"],
+    "departureHubs": [
+      "東京",
+      "千葉（成田）",
+      "大阪",
+      "名古屋",
+      "札幌",
+      "福岡",
+      "高松",
+      "松山",
+      "那覇"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "高松", "priceYen": 3980 },
-      { "from": "東京", "to": "札幌", "priceYen": 4580 },
-      { "from": "東京", "to": "福岡", "priceYen": 4980 },
-      { "from": "大阪", "to": "札幌", "priceYen": 4880 }
+      {
+        "from": "東京",
+        "to": "高松",
+        "priceYen": 3980
+      },
+      {
+        "from": "東京",
+        "to": "札幌",
+        "priceYen": 4580
+      },
+      {
+        "from": "東京",
+        "to": "福岡",
+        "priceYen": 4980
+      },
+      {
+        "from": "大阪",
+        "to": "札幌",
+        "priceYen": 4880
+      }
     ],
     "officialUrl": "https://www.jetstar.com/jp/ja/deals",
     "sourceType": "official",
@@ -102,12 +200,38 @@
     "saleEnd": "2026-12-15T23:59:59+09:00",
     "travelPeriod": "2026年12月〜2027年3月搭乗分",
     "minPriceYen": 5500,
-    "departureHubs": ["東京", "神戸", "水戸", "名古屋", "札幌", "福岡", "鹿児島", "長崎", "那覇"],
+    "departureHubs": [
+      "東京",
+      "神戸",
+      "水戸",
+      "名古屋",
+      "札幌",
+      "福岡",
+      "鹿児島",
+      "長崎",
+      "那覇"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "神戸", "priceYen": 6500 },
-      { "from": "神戸", "to": "札幌", "priceYen": 7200 },
-      { "from": "水戸", "to": "札幌", "priceYen": 5500 },
-      { "from": "東京", "to": "福岡", "priceYen": 8400 }
+      {
+        "from": "東京",
+        "to": "神戸",
+        "priceYen": 6500
+      },
+      {
+        "from": "神戸",
+        "to": "札幌",
+        "priceYen": 7200
+      },
+      {
+        "from": "水戸",
+        "to": "札幌",
+        "priceYen": 5500
+      },
+      {
+        "from": "東京",
+        "to": "福岡",
+        "priceYen": 8400
+      }
     ],
     "officialUrl": "https://www.skymark.co.jp/ja/campaign/",
     "sourceType": "official",
@@ -125,11 +249,31 @@
     "saleEnd": "2026-12-02T23:59:59+09:00",
     "travelPeriod": "2027年1月〜3月搭乗分",
     "minPriceYen": 6900,
-    "departureHubs": ["東京", "札幌", "函館", "旭川", "仙台", "名古屋", "神戸"],
+    "departureHubs": [
+      "東京",
+      "札幌",
+      "函館",
+      "旭川",
+      "仙台",
+      "名古屋",
+      "神戸"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "札幌", "priceYen": 6900 },
-      { "from": "東京", "to": "函館", "priceYen": 7200 },
-      { "from": "仙台", "to": "札幌", "priceYen": 6900 }
+      {
+        "from": "東京",
+        "to": "札幌",
+        "priceYen": 6900
+      },
+      {
+        "from": "東京",
+        "to": "函館",
+        "priceYen": 7200
+      },
+      {
+        "from": "仙台",
+        "to": "札幌",
+        "priceYen": 6900
+      }
     ],
     "officialUrl": "https://www.airdo.jp/campaign/",
     "sourceType": "official",
@@ -147,11 +291,29 @@
     "saleEnd": "2026-12-08T23:59:59+09:00",
     "travelPeriod": "2027年1月〜3月搭乗分",
     "minPriceYen": 7800,
-    "departureHubs": ["東京", "大阪", "名古屋", "福岡", "山口・新山口"],
+    "departureHubs": [
+      "東京",
+      "大阪",
+      "名古屋",
+      "福岡",
+      "山口・新山口"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "福岡", "priceYen": 8800 },
-      { "from": "東京", "to": "山口・新山口", "priceYen": 8500 },
-      { "from": "名古屋", "to": "福岡", "priceYen": 7800 }
+      {
+        "from": "東京",
+        "to": "福岡",
+        "priceYen": 8800
+      },
+      {
+        "from": "東京",
+        "to": "山口・新山口",
+        "priceYen": 8500
+      },
+      {
+        "from": "名古屋",
+        "to": "福岡",
+        "priceYen": 7800
+      }
     ],
     "officialUrl": "https://www.starflyer.jp/campaign/",
     "sourceType": "official",
@@ -169,11 +331,33 @@
     "saleEnd": "2026-12-06T23:59:59+09:00",
     "travelPeriod": "2027年1月〜3月搭乗分",
     "minPriceYen": 6800,
-    "departureHubs": ["東京", "名古屋", "神戸", "宮崎", "熊本", "長崎", "鹿児島", "大分", "那覇"],
+    "departureHubs": [
+      "東京",
+      "名古屋",
+      "神戸",
+      "宮崎",
+      "熊本",
+      "長崎",
+      "鹿児島",
+      "大分",
+      "那覇"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "宮崎", "priceYen": 6800 },
-      { "from": "東京", "to": "熊本", "priceYen": 7200 },
-      { "from": "東京", "to": "那覇", "priceYen": 7900 }
+      {
+        "from": "東京",
+        "to": "宮崎",
+        "priceYen": 6800
+      },
+      {
+        "from": "東京",
+        "to": "熊本",
+        "priceYen": 7200
+      },
+      {
+        "from": "東京",
+        "to": "那覇",
+        "priceYen": 7900
+      }
     ],
     "officialUrl": "https://www.solaseedair.jp/campaign/",
     "sourceType": "official",
@@ -190,10 +374,23 @@
     "saleEnd": "2026-12-03T18:00:00+09:00",
     "travelPeriod": "2026年12月〜2027年2月搭乗分",
     "minPriceYen": 3780,
-    "departureHubs": ["東京", "千葉（成田）", "札幌", "広島"],
+    "departureHubs": [
+      "東京",
+      "千葉（成田）",
+      "札幌",
+      "広島"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "広島", "priceYen": 3780 },
-      { "from": "東京", "to": "札幌", "priceYen": 4280 }
+      {
+        "from": "東京",
+        "to": "広島",
+        "priceYen": 3780
+      },
+      {
+        "from": "東京",
+        "to": "札幌",
+        "priceYen": 4280
+      }
     ],
     "officialUrl": "https://jp.ch.com/",
     "sourceType": "official",
@@ -211,11 +408,34 @@
     "saleEnd": "2026-12-20T23:59:59+09:00",
     "travelPeriod": "2026年12月〜2027年3月搭乗分",
     "minPriceYen": 7500,
-    "departureHubs": ["名古屋", "静岡", "長野", "神戸", "福岡", "札幌", "青森", "新潟", "高知", "松江・出雲"],
+    "departureHubs": [
+      "名古屋",
+      "静岡",
+      "長野",
+      "神戸",
+      "福岡",
+      "札幌",
+      "青森",
+      "新潟",
+      "高知",
+      "松江・出雲"
+    ],
     "featuredRoutes": [
-      { "from": "長野", "to": "福岡", "priceYen": 11500 },
-      { "from": "名古屋", "to": "札幌", "priceYen": 8500 },
-      { "from": "静岡", "to": "福岡", "priceYen": 8800 }
+      {
+        "from": "長野",
+        "to": "福岡",
+        "priceYen": 11500
+      },
+      {
+        "from": "名古屋",
+        "to": "札幌",
+        "priceYen": 8500
+      },
+      {
+        "from": "静岡",
+        "to": "福岡",
+        "priceYen": 8800
+      }
     ],
     "officialUrl": "https://www.fujidream.co.jp/campaign/",
     "sourceType": "official",
@@ -232,12 +452,38 @@
     "saleEnd": null,
     "travelPeriod": "通年設定（乗車1ヶ月前10:00発売・一部除外日あり）",
     "minPriceYen": 11200,
-    "departureHubs": ["東京", "横浜", "名古屋", "京都", "大阪", "神戸", "岡山", "広島", "福岡"],
+    "departureHubs": [
+      "東京",
+      "横浜",
+      "名古屋",
+      "京都",
+      "大阪",
+      "神戸",
+      "岡山",
+      "広島",
+      "福岡"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "大阪", "priceYen": 12240 },
-      { "from": "東京", "to": "名古屋", "priceYen": 9800 },
-      { "from": "東京", "to": "広島", "priceYen": 15280 },
-      { "from": "東京", "to": "福岡", "priceYen": 17640 }
+      {
+        "from": "東京",
+        "to": "大阪",
+        "priceYen": 12240
+      },
+      {
+        "from": "東京",
+        "to": "名古屋",
+        "priceYen": 9800
+      },
+      {
+        "from": "東京",
+        "to": "広島",
+        "priceYen": 15280
+      },
+      {
+        "from": "東京",
+        "to": "福岡",
+        "priceYen": 17640
+      }
     ],
     "officialUrl": "https://smart-ex.jp/",
     "sourceType": "regular_rule",
@@ -255,12 +501,37 @@
     "saleEnd": null,
     "travelPeriod": "通年設定（1ヶ月前10:00発売・さらに7日前から事前受付可）",
     "minPriceYen": 5560,
-    "departureHubs": ["東京", "さいたま（大宮）", "仙台", "盛岡", "青森", "新潟", "長野", "金沢"],
+    "departureHubs": [
+      "東京",
+      "さいたま（大宮）",
+      "仙台",
+      "盛岡",
+      "青森",
+      "新潟",
+      "長野",
+      "金沢"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "仙台", "priceYen": 7980 },
-      { "from": "東京", "to": "長野", "priceYen": 5560 },
-      { "from": "東京", "to": "金沢", "priceYen": 10060 },
-      { "from": "東京", "to": "盛岡", "priceYen": 10500 }
+      {
+        "from": "東京",
+        "to": "仙台",
+        "priceYen": 7980
+      },
+      {
+        "from": "東京",
+        "to": "長野",
+        "priceYen": 5560
+      },
+      {
+        "from": "東京",
+        "to": "金沢",
+        "priceYen": 10060
+      },
+      {
+        "from": "東京",
+        "to": "盛岡",
+        "priceYen": 10500
+      }
     ],
     "officialUrl": "https://www.eki-net.com/top/tokudane/",
     "sourceType": "regular_rule",
@@ -278,12 +549,36 @@
     "saleEnd": "2026-12-25T23:59:59+09:00",
     "travelPeriod": "2026年12月〜2027年2月乗車分",
     "minPriceYen": 2400,
-    "departureHubs": ["全国", "東京", "大阪", "名古屋", "仙台", "広島", "福岡"],
+    "departureHubs": [
+      "全国",
+      "東京",
+      "大阪",
+      "名古屋",
+      "仙台",
+      "広島",
+      "福岡"
+    ],
     "featuredRoutes": [
-      { "from": "東京", "to": "大阪", "priceYen": 3200 },
-      { "from": "東京", "to": "名古屋", "priceYen": 2400 },
-      { "from": "大阪", "to": "広島", "priceYen": 2900 },
-      { "from": "東京", "to": "仙台", "priceYen": 2800 }
+      {
+        "from": "東京",
+        "to": "大阪",
+        "priceYen": 3200
+      },
+      {
+        "from": "東京",
+        "to": "名古屋",
+        "priceYen": 2400
+      },
+      {
+        "from": "大阪",
+        "to": "広島",
+        "priceYen": 2900
+      },
+      {
+        "from": "東京",
+        "to": "仙台",
+        "priceYen": 2800
+      }
     ],
     "officialUrl": "https://travel.willer.co.jp/",
     "sourceType": "official",
