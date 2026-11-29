@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-11-30",
+    "timeJst": "05:57",
+    "type": "sale_added",
+    "title": "定期セール自動登録: ANAにキュン！（12月29日 感謝デー）国内線セール",
+    "detail": "ANA（全日空） / 最安¥7000〜",
+    "saleId": "ana-kyun-2026-12"
+  },
+  {
     "date": "2026-11-29",
     "timeJst": "05:10",
     "type": "sync_ok",

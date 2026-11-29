@@ -1,14 +1,14 @@
 [
   {
-    "id": "ana-kyun-2026-11",
+    "id": "ana-kyun-2026-12",
     "carrier": "ana",
     "carrierName": "ANA（全日空）",
     "category": "flight",
-    "title": "ANAにキュン！（毎月29日 感謝デー）国内線セール",
+    "title": "ANAにキュン！（12月29日 感謝デー）国内線セール",
     "summary": "毎月29日0:00〜23:59限定の1日タイムセール。ANA SUPER VALUEセール運賃に加え、宿泊セット（ANAトラベラーズ）クーポンも同時配布。",
-    "saleStart": "2026-11-29T00:00:00+09:00",
-    "saleEnd": "2026-11-29T23:59:59+09:00",
-    "travelPeriod": "2027年1月〜2月搭乗分（対象便限定）",
+    "saleStart": "2026-12-29T00:00:00+09:00",
+    "saleEnd": "2026-12-29T23:59:59+09:00",
+    "travelPeriod": "翌々月以降の搭乗分（対象便限定）",
     "minPriceYen": 7000,
     "departureHubs": [
       "全国",
@@ -34,17 +34,12 @@
         "from": "東京",
         "to": "那覇",
         "priceYen": 9500
-      },
-      {
-        "from": "大阪",
-        "to": "札幌",
-        "priceYen": 8200
       }
     ],
     "officialUrl": "https://www.ana.co.jp/ja/jp/mycampaign/",
     "sourceType": "regular_rule",
-    "verifiedAt": "2026-11-29T05:10:00+09:00",
-    "notes": "毎月29日開催の定期キャンペーン（0時スタートで人気路線は午前中に埋まりやすい）"
+    "verifiedAt": "2026-11-30T05:57:01+09:00",
+    "notes": "毎月29日開催の定期キャンペーン（0時スタート）"
   },
   {
     "id": "jal-timesale-winter-2026",
