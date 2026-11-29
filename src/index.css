@@ -5,7 +5,7 @@
 @layer base {
   html {
     font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
-    background-color: #EDF2F7;
+    background-color: #07162B;
     color: #0F172A;
     scroll-behavior: smooth;
   }
@@ -16,54 +16,77 @@
 }
 
 @layer components {
-  /* ページ全体：淡い空と海を連想させる空気感グラデ＋極薄等高線・航路マップ模様 */
-  .bg-travel-canvas {
-    background-color: #EDF2F7;
+  /* 全画面固定背景（移動比較タブ）：富士山・新幹線パノラマ＋多層トワイライトネイビーグラデーション */
+  .bg-fullscreen-planner {
+    background-color: #07162B;
     background-image:
-      radial-gradient(at 10% 18%, rgba(2, 132, 199, 0.08) 0px, transparent 48%),
-      radial-gradient(at 92% 62%, rgba(15, 118, 110, 0.07) 0px, transparent 46%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%230B2545' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M0 60 Q 60 20 120 60 T 240 60'/%3E%3Cpath d='M0 140 Q 60 100 120 140 T 240 140'/%3E%3Cpath d='M0 215 Q 60 175 120 215 T 240 215'/%3E%3Ccircle cx='60' cy='60' r='22' stroke-dasharray='3 4'/%3E%3Ccircle cx='185' cy='165' r='34' stroke-dasharray='4 5'/%3E%3Cline x1='0' y1='120' x2='240' y2='120' stroke-opacity='0.025' stroke-dasharray='2 6'/%3E%3Cline x1='120' y1='0' x2='120' y2='240' stroke-opacity='0.025' stroke-dasharray='2 6'/%3E%3C/g%3E%3Cg fill='%230062E3' fill-opacity='0.07'%3E%3Ccircle cx='60' cy='60' r='2.2'/%3E%3Ccircle cx='185' cy='165' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 100% 100%, 100% 100%, 240px 240px;
-    background-attachment: fixed, fixed, scroll;
-  }
-
-  /* 移動比較タブヒーロー：富士山・新幹線パノラマ＋左寄り高コントラスト濃紺オーバーレイ */
-  .bg-hero-planner {
-    background-color: #0B2545;
-    background-image:
-      linear-gradient(102deg, rgba(11, 37, 69, 0.94) 0%, rgba(11, 37, 69, 0.80) 46%, rgba(15, 52, 96, 0.44) 100%),
-      linear-gradient(180deg, rgba(11, 37, 69, 0.30) 0%, rgba(11, 37, 69, 0.58) 100%),
+      linear-gradient(
+        180deg,
+        rgba(7, 22, 43, 0.50) 0%,
+        rgba(8, 25, 50, 0.66) 32%,
+        rgba(7, 21, 42, 0.80) 70%,
+        rgba(6, 18, 36, 0.88) 100%
+      ),
+      linear-gradient(
+        100deg,
+        rgba(6, 20, 40, 0.58) 0%,
+        rgba(6, 20, 40, 0.16) 55%,
+        rgba(6, 20, 40, 0.25) 100%
+      ),
+      radial-gradient(at 12% 20%, rgba(56, 189, 248, 0.16) 0px, transparent 48%),
+      radial-gradient(at 88% 72%, rgba(20, 184, 166, 0.14) 0px, transparent 50%),
       url('./assets/hero-planner.jpg');
     background-size: cover;
-    background-position: center 42%;
+    background-position: center 32%;
+    background-repeat: no-repeat;
   }
 
-  /* セールタブヒーロー：夕暮れ空港・飛行機シルエット＋高コントラスト濃紺オーバーレイ */
-  .bg-hero-sales {
-    background-color: #0B2545;
+  /* 全画面固定背景（セールタブ）：夕暮れ空港パノラマ＋ディープインディゴ＆ほのかな夕焼け光彩 */
+  .bg-fullscreen-sales {
+    background-color: #07162B;
     background-image:
-      linear-gradient(102deg, rgba(11, 37, 69, 0.94) 0%, rgba(11, 37, 69, 0.79) 46%, rgba(19, 58, 99, 0.46) 100%),
-      linear-gradient(180deg, rgba(11, 37, 69, 0.25) 0%, rgba(11, 37, 69, 0.55) 100%),
+      linear-gradient(
+        180deg,
+        rgba(10, 22, 46, 0.48) 0%,
+        rgba(10, 24, 52, 0.68) 36%,
+        rgba(8, 20, 42, 0.82) 74%,
+        rgba(6, 16, 34, 0.90) 100%
+      ),
+      radial-gradient(at 82% 24%, rgba(251, 146, 60, 0.16) 0px, transparent 46%),
+      radial-gradient(at 16% 74%, rgba(56, 189, 248, 0.14) 0px, transparent 48%),
       url('./assets/hero-sales.jpg');
     background-size: cover;
-    background-position: center 55%;
+    background-position: center 45%;
+    background-repeat: no-repeat;
   }
 
-  .bg-hero-navy {
-    background-color: #0B2545;
-    background-image:
-      radial-gradient(at 85% 15%, rgba(56, 189, 248, 0.18) 0px, transparent 52%),
-      radial-gradient(at 15% 80%, rgba(13, 148, 136, 0.14) 0px, transparent 50%),
-      radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-      linear-gradient(160deg, #0B2545 0%, #133A63 100%);
-    background-size: 100% 100%, 100% 100%, 22px 22px, 100% 100%;
+  /* 全画面背景上の極薄・白線等高線＆航路ドット模様 */
+  .bg-fullscreen-grid {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M0 60 Q 60 20 120 60 T 240 60'/%3E%3Cpath d='M0 140 Q 60 100 120 140 T 240 140'/%3E%3Cpath d='M0 215 Q 60 175 120 215 T 240 215'/%3E%3Ccircle cx='60' cy='60' r='22' stroke-dasharray='3 4'/%3E%3Ccircle cx='185' cy='165' r='34' stroke-dasharray='4 5'/%3E%3Cline x1='0' y1='120' x2='240' y2='120' stroke-opacity='0.025' stroke-dasharray='2 6'/%3E%3Cline x1='120' y1='0' x2='120' y2='240' stroke-opacity='0.025' stroke-dasharray='2 6'/%3E%3C/g%3E%3Cg fill='%237DD3FC' fill-opacity='0.08'%3E%3Ccircle cx='60' cy='60' r='2.2'/%3E%3Ccircle cx='185' cy='165' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 240px 240px;
   }
 
+  /* 上質なフロストグラス・パールホワイト立体カード */
   .surface-card {
-    @apply rounded-2xl border border-slate-200/90 bg-white;
+    @apply rounded-2xl border border-white/70;
+    background: rgba(255, 255, 255, 0.91);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
     box-shadow:
-      0 2px 6px rgba(15, 23, 42, 0.06),
-      0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 4px 12px rgba(4, 14, 30, 0.18),
+      0 20px 44px -14px rgba(4, 14, 30, 0.45);
+  }
+
+  /* 交通・セール個別カード用のすりガラス立体ベース */
+  .surface-glass-card {
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.88),
+      0 8px 22px -6px rgba(4, 14, 30, 0.34),
+      0 22px 46px -16px rgba(4, 14, 30, 0.48);
   }
 
   .surface-card-hover {
@@ -71,10 +94,11 @@
   }
 
   .surface-card-hover:hover {
-    @apply border-slate-300;
+    @apply border-white;
     box-shadow:
-      0 4px 10px rgba(15, 23, 42, 0.08),
-      0 16px 32px -10px rgba(15, 23, 42, 0.12);
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 8px 20px rgba(4, 14, 30, 0.24),
+      0 24px 48px -12px rgba(4, 14, 30, 0.52);
   }
 }
 

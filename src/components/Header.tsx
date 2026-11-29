@@ -45,10 +45,10 @@ export const Header: React.FC<HeaderProps> = ({
     },
   ];
 
-  // スマホ専用モード時は下部ボトムナビでタブ切替するため、スリムな1段ヘッダーを表示
+  // スマホ専用モード時は下部ボトムナビでタブ切替するため、スリムな1段ダークガラスヘッダーを表示
   if (!isPcView) {
     return (
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0B2545]/95 text-white backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-white/15 bg-[#071830]/95 text-white shadow-[0_8px_28px_rgba(4,12,28,0.42)] backdrop-blur-xl">
         <div className="flex items-center justify-between gap-2 px-3 py-2.5">
           <button
             type="button"
@@ -104,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0B2545]/95 text-white backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-white/15 bg-[#071830]/95 text-white shadow-[0_8px_28px_rgba(4,12,28,0.42)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-2 xl:gap-3">
         {/* ブランドロゴ */}
         <div className="flex shrink-0 items-center justify-between gap-2">

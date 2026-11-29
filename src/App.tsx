@@ -258,11 +258,30 @@ export function App() {
   const isSimulatedPhoneFrame = !isPcView && !isNarrowScreen;
 
   return (
-    <div className={isSimulatedPhoneFrame ? 'min-h-screen bg-slate-200/80' : ''}>
+    <div
+      className={`relative min-h-screen ${
+        isSimulatedPhoneFrame ? 'bg-[#040D1C]/45 backdrop-blur-[2px]' : ''
+      }`}
+    >
+      {/* ページ全画面を覆うシネマティック固定背景（タブ切替でクロスフェード） */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div
+          className={`bg-fullscreen-planner absolute inset-0 transition-opacity duration-500 ${
+            activeTab === 'planner' ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+        <div
+          className={`bg-fullscreen-sales absolute inset-0 transition-opacity duration-500 ${
+            activeTab === 'sales' ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+        <div className="bg-fullscreen-grid absolute inset-0 opacity-85" />
+      </div>
+
       <div
-        className={`bg-travel-canvas flex min-h-screen flex-col text-slate-900 ${
+        className={`relative z-10 flex min-h-screen flex-col text-slate-900 ${
           isSimulatedPhoneFrame
-            ? 'mx-auto w-full max-w-[430px] border-x border-slate-300 shadow-2xl'
+            ? 'mx-auto w-full max-w-[430px] border-x border-white/20 shadow-[0_24px_80px_rgba(0,0,0,0.65)]'
             : ''
         }`}
       >
@@ -337,11 +356,11 @@ export function App() {
           isMobileMode={!isPcView}
         />
 
-        {/* スマホ専用モード：画面下部固定ボトムナビゲーション */}
+        {/* スマホ専用モード：画面下部固定ダークガラスボトムナビゲーション */}
         {!isPcView && (
           <nav
             aria-label="スマホ専用メニュー"
-            className={`fixed bottom-0 left-1/2 z-40 grid w-full -translate-x-1/2 grid-cols-4 border-t border-slate-200 bg-white/95 text-[11px] font-bold shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur-md ${
+            className={`fixed bottom-0 left-1/2 z-40 grid w-full -translate-x-1/2 grid-cols-4 border-t border-white/15 bg-[#071830]/95 text-[11px] font-bold text-slate-300 shadow-[0_-8px_28px_rgba(3,10,24,0.5)] backdrop-blur-xl ${
               isSimulatedPhoneFrame ? 'max-w-[430px]' : ''
             }`}
           >
@@ -351,8 +370,8 @@ export function App() {
                 setActiveTab('planner');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 ${
-                activeTab === 'planner' ? 'text-[#0062E3]' : 'text-slate-600'
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 transition-colors ${
+                activeTab === 'planner' ? 'text-sky-300' : 'text-slate-300/85 hover:text-white'
               }`}
             >
               <Compass className="h-4 w-4" />
@@ -365,8 +384,8 @@ export function App() {
                 setActiveTab('sales');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`relative flex flex-col items-center justify-center gap-0.5 py-2 ${
-                activeTab === 'sales' ? 'text-[#0062E3]' : 'text-slate-600'
+              className={`relative flex flex-col items-center justify-center gap-0.5 py-2 transition-colors ${
+                activeTab === 'sales' ? 'text-sky-300' : 'text-slate-300/85 hover:text-white'
               }`}
             >
               <div className="relative">
@@ -383,7 +402,7 @@ export function App() {
             <button
               type="button"
               onClick={handleManualRefresh}
-              className="flex flex-col items-center justify-center gap-0.5 py-2 text-emerald-700 hover:bg-emerald-50/60"
+              className="flex flex-col items-center justify-center gap-0.5 py-2 text-emerald-300 transition-colors hover:bg-white/5"
             >
               <RefreshCw className="h-4 w-4" />
               <span>最新更新</span>
@@ -392,9 +411,9 @@ export function App() {
             <button
               type="button"
               onClick={toggleDisplayMode}
-              className="flex flex-col items-center justify-center gap-0.5 py-2 text-slate-700 hover:bg-slate-50"
+              className="flex flex-col items-center justify-center gap-0.5 py-2 text-slate-200 transition-colors hover:bg-white/5"
             >
-              <Monitor className="h-4 w-4 text-amber-600" />
+              <Monitor className="h-4 w-4 text-amber-300" />
               <span>PC版</span>
             </button>
           </nav>

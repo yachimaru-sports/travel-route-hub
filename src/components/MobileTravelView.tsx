@@ -302,17 +302,17 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
 
   return (
     <div className="pb-2">
-      {/* スマホ専用・コンパクトヒーロー＆ルート要約 */}
-      <section className="bg-hero-planner relative overflow-hidden px-3 pb-7 pt-2.5 text-white">
+      {/* スマホ専用・シネマティック透過ヒーロー＆ルート要約 */}
+      <section className="relative overflow-hidden px-3 pb-7 pt-2.5 text-white">
         <HeroBackdrop watermarkText="MOBILE ROUTE" />
         <div className="relative z-10 space-y-1.5">
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-sky-100 ring-1 ring-white/20 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#071A33]/55 px-2 py-0.5 text-sky-100 ring-1 ring-white/25 backdrop-blur-md">
               <MapPin className="h-3 w-3 text-sky-300" />
               <span className="tabular-nums">直線 {straightKm.toLocaleString()}km</span>
             </span>
             {nextUpcomingRelease && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-teal-400/20 px-2 py-0.5 text-teal-100 ring-1 ring-teal-300/35 backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#071A33]/55 px-2 py-0.5 text-teal-100 ring-1 ring-teal-300/40 backdrop-blur-md">
                 <CalendarClock className="h-3 w-3 text-teal-300" />
                 <span className="tabular-nums">
                   予約開始まで あと{nextUpcomingRelease.daysUntilOpen}日
@@ -323,7 +323,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
 
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <h1 className="truncate text-base font-extrabold tracking-tight text-white drop-shadow-sm">
+              <h1 className="truncate text-base font-extrabold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(4,14,30,0.55)]">
                 {fromPlace.name} ⇄ {toPlace.name}
               </h1>
               <p className="tabular-nums text-[11px] font-semibold text-sky-100/95">
@@ -794,8 +794,12 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
         </section>
 
         {/* 選択中交通手段の詳細＆拠点切替＆予約アクションカード */}
-        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className={`flex items-center justify-between gap-2 px-3.5 py-2 text-white ${activeEstimate.available ? activeMeta.headerBg : 'bg-slate-500'}`}>
+        <section className="surface-glass-card overflow-hidden rounded-2xl border border-white/65">
+          <div
+            className={`flex items-center justify-between gap-2 px-3.5 py-2 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] ${
+              activeEstimate.available ? activeMeta.headerBg : 'bg-slate-500'
+            }`}
+          >
             <div className="flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15">
                 {activeMeta.whiteIcon}
