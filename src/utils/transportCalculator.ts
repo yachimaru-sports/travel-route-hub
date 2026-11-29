@@ -844,6 +844,14 @@ export function calculateHubTransportEstimates(
   // 3. 新幹線・JR特急（最寄り出発駅 ⇄ 最寄り到着駅 + ラストワンマイル）
   const fromSt = hubs.fromStation.node;
   const toSt = hubs.toStation.node;
+  const directTripStraightKm = calcDistanceKm(fromPlace, toPlace);
+  const railKm = Math.max(10, calcDistanceKm(fromSt, toSt));
+  const isSameStation = fromSt.id === toSt.id;
+  const isTooShortForShinkansen =
+    isSameStation ||
+    directTripStraightKm < 50 ||
+    (fromPlace.prefecture === toPlace.prefecture && railKm < 45);
+
   let shinkansenEstimate: TransportEstimate;
   if (involvesOkinawa) {
     shinkansenEstimate = {
@@ -860,8 +868,29 @@ export function calculateHubTransportEstimates(
       routeSummary: '対象外',
       highlights: ['沖縄発着'],
     };
+  } else if (isTooShortForShinkansen) {
+    shinkansenEstimate = {
+      mode: 'shinkansen',
+      label: '新幹線・JR特急',
+      available: false,
+      unavailableReason: isSameStation
+        ? `最寄り主要駅が同一（${fromSt.name}）のため新幹線・特急の利用区間外です`
+        : `区間距離 約${Math.round(directTripStraightKm)}kmの近距離エリアのため新幹線の対象外です（自家用車またはJR在来線をご利用ください）`,
+      totalPriceYen: 0,
+      perPersonPriceYen: 0,
+      durationMinutes: 0,
+      durationLabel: '—',
+      headline: '近距離・新幹線対象外',
+      subline: isSameStation
+        ? '自家用車またはJR在来線のご利用が便利です'
+        : 'この距離は新幹線に乗る区間外です。自家用車での直行またはJR在来線が現実的です',
+      routeSummary: '近距離・新幹線利用なし',
+      highlights: [
+        `区間距離 約${Math.round(directTripStraightKm)}km（新幹線利用不要）`,
+        '自家用車（マイカー）またはJR在来線＋ローカルアクセスが最適です',
+      ],
+    };
   } else {
-    const railKm = Math.max(10, calcDistanceKm(fromSt, toSt));
     const bothShinkansen = fromSt.isShinkansen && toSt.isShinkansen;
     const isEastNorth = /東北|秋田|山形|上越|北陸|北海道/.test(fromSt.line + toSt.line);
     const earlyBrandName = isEastNorth ? 'えきねっとトクだ値' : 'EX早特21/28（スマートEX）';
@@ -1016,6 +1045,7 @@ export function calculateHubTransportEstimates(
   const toBus = hubs.toBusHub.node;
   const rawBusKm = calcDistanceKm(fromBus, toBus);
   const isSameBusHub = fromBus.id === toBus.id;
+  const isTooShortForBus = isSameBusHub || directTripStraightKm < 50;
   const busKm = Math.max(10, rawBusKm);
   const busRoadKm = Math.round(busKm * 1.25);
   const fromBusPref =
@@ -1026,7 +1056,7 @@ export function calculateHubTransportEstimates(
     toPlace.prefecture && toPlace.prefecture !== '日本'
       ? toPlace.prefecture
       : toBus.prefecture;
-  const hasDirectBus = !isSameBusHub && hasDirectHighwayBus(fromBusPref, toBusPref, busKm);
+  const hasDirectBus = !isTooShortForBus && hasDirectHighwayBus(fromBusPref, toBusPref, busKm);
 
   let busEstimate: TransportEstimate;
   if (!hasDirectBus) {
@@ -1036,6 +1066,8 @@ export function calculateHubTransportEstimates(
       available: false,
       unavailableReason: isSameBusHub
         ? `最寄りバスターミナルが同一（${fromBus.name}）のため都市間高速バスの対象外です（JR在来線または自家用車をご利用ください）`
+        : directTripStraightKm < 50
+        ? `区間距離 約${Math.round(directTripStraightKm)}kmの近距離エリアのため都市間高速バスの運行はありません（自家用車またはJR在来線をご利用ください）`
         : involvesOkinawa
         ? '沖縄発着の本土直通高速バスはありません'
         : involvesHokkaidoCross
@@ -1045,14 +1077,14 @@ export function calculateHubTransportEstimates(
       perPersonPriceYen: 0,
       durationMinutes: 0,
       durationLabel: '—',
-      headline: isSameBusHub ? '近距離・在来線推奨区間' : '直通高速バスなし',
-      subline: isSameBusHub
-        ? '近距離のため都市間高速バスは運行されていません。JR山陽本線（在来線）やマイカーの利用が便利です'
+      headline: isTooShortForBus ? '近距離・在来線/マイカー推奨' : '直通高速バスなし',
+      subline: isTooShortForBus
+        ? '近距離のため都市間高速バスは運行されていません。自家用車（マイカー）またはJR在来線のご利用が最適です'
         : '大阪・東京・名古屋等での乗り継ぎ、または新幹線・自家用車をご検討ください',
-      routeSummary: isSameBusHub ? '都市間高速バスなし' : '直通路線なし',
+      routeSummary: isTooShortForBus ? '近距離・高速バスなし' : '直通路線なし',
       highlights: [
-        isSameBusHub
-          ? '同一バスターミナル拠点エリア（在来線・一般道推奨）'
+        isTooShortForBus
+          ? `区間距離 約${Math.round(directTripStraightKm)}km（都市間高速バス運行外）`
           : involvesOkinawa || involvesHokkaidoCross
           ? '海越え長距離区間'
           : `${fromBusPref}⇄${toBusPref}間の定期直通路線なし`,

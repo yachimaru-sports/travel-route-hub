@@ -39,60 +39,71 @@ function estimateAccessMinutes(distKm: number): number {
   return Math.max(8, Math.round((roadKm / 40) * 60 + 5));
 }
 
+function calcPrefecturePenalty(place: PlacePoint, nodePrefecture?: string): number {
+  if (!place.prefecture || place.prefecture === '日本' || !nodePrefecture) return 0;
+  // 同一都道府県内のハブを強く優先。他県ハブには海越え・陸路迂回ペナルティ
+  return place.prefecture === nodePrefecture ? 0 : 35;
+}
+
 /**
  * 任意の場所（自宅・観光地・市町村）から最寄り主要駅・最寄り空港・最寄り高速バス拠点を上位3候補特定する
  */
 export function resolveNearestHubs(place: PlacePoint): SideHubResolution {
-  // 1. 主要駅候補（同じ島グループ内を優先。新幹線駅・ランク1駅をわずかに優遇）
+  // 1. 主要駅候補（同じ島グループ内を優先。新幹線駅・ランク1駅を優遇、同一都道府県を優先）
   const sameIslandStations = stations.filter((s) => s.islandGroup === place.islandGroup);
   const stationPool = sameIslandStations.length > 0 ? sameIslandStations : stations;
   const stationCandidates: HubCandidate<RailStationNode>[] = stationPool
     .map((node) => {
       const distanceKm = Math.round(calcDistanceKm(place, node));
       const bonus = (node.isShinkansen ? 8 : 0) + (node.hubRank === 1 ? 6 : 0);
+      const prefPenalty = calcPrefecturePenalty(place, node.prefecture);
       return {
         node,
         distanceKm,
         accessMinutes: estimateAccessMinutes(distanceKm),
-        score: distanceKm - bonus,
+        score: distanceKm - bonus + prefPenalty,
       };
     })
     .sort((a, b) => a.score - b.score)
     .slice(0, 3)
     .map(({ node, distanceKm, accessMinutes }) => ({ node, distanceKm, accessMinutes }));
 
-  // 2. 主要空港候補（同じ島グループ内を優先。大規模幹線空港をわずかに優遇）
+  // 2. 主要空港候補（同じ島グループ内を優先。大規模幹線空港を優遇、同一都道府県を優先）
   const sameIslandAirports = airports.filter((a) => a.islandGroup === place.islandGroup);
   const airportPool = sameIslandAirports.length > 0 ? sameIslandAirports : airports;
   const airportCandidates: HubCandidate<AirportNode>[] = airportPool
     .map((node) => {
       const distanceKm = Math.round(calcDistanceKm(place, node));
       const penalty = node.hubRank === 3 ? 18 : node.hubRank === 2 ? 6 : 0;
+      const prefPenalty = calcPrefecturePenalty(place, node.prefecture);
       return {
         node,
         distanceKm,
         accessMinutes: estimateAccessMinutes(distanceKm),
-        score: distanceKm + penalty,
+        score: distanceKm + penalty + prefPenalty,
       };
     })
     .sort((a, b) => a.score - b.score)
     .slice(0, 3)
     .map(({ node, distanceKm, accessMinutes }) => ({ node, distanceKm, accessMinutes }));
 
-  // 3. 高速バス拠点候補
+  // 3. 高速バス拠点候補（同一都道府県を優先）
   const sameIslandBuses = busHubs.filter((b) => b.islandGroup === place.islandGroup);
   const busPool = sameIslandBuses.length > 0 ? sameIslandBuses : busHubs;
   const busCandidates: HubCandidate<BusHubNode>[] = busPool
     .map((node) => {
       const distanceKm = Math.round(calcDistanceKm(place, node));
+      const prefPenalty = calcPrefecturePenalty(place, node.prefecture);
       return {
         node,
         distanceKm,
         accessMinutes: estimateAccessMinutes(distanceKm),
+        score: distanceKm + prefPenalty,
       };
     })
-    .sort((a, b) => a.distanceKm - b.distanceKm)
-    .slice(0, 3);
+    .sort((a, b) => a.score - b.score)
+    .slice(0, 3)
+    .map(({ node, distanceKm, accessMinutes }) => ({ node, distanceKm, accessMinutes }));
 
   return {
     stations: stationCandidates,

@@ -1210,6 +1210,21 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
             </div>
           </div>
 
+          {/* 近距離・車推奨判定バナー（飛行機・新幹線・バスが対象外で車のみ利用可能な場合） */}
+          {estimates.filter((e) => e.mode !== 'car' && e.available).length === 0 && (
+            <div className="mb-4 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50/90 p-4 text-amber-900 shadow-xs">
+              <Car className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+              <div className="text-sm">
+                <div className="font-extrabold text-amber-950">
+                  近距離エリア判定：自家用車（マイカー）またはJR在来線での直行が最適です
+                </div>
+                <div className="mt-0.5 text-xs font-medium leading-relaxed text-amber-800">
+                  出発地（{fromPlace.name}）から目的地（{toPlace.name}）までは新幹線・飛行機・都市間高速バスの運行区間外です。自家用車での直行、またはJR在来線＋ローカル交通のご利用が最も現実的でスムーズです。
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* 4手段カード */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {sortedEstimates.map((est) => {

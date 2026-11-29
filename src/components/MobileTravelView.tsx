@@ -793,6 +793,21 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
           </div>
         </section>
 
+        {/* 近距離・車推奨判定バナー（飛行機・新幹線・バスが対象外で車のみ利用可能な場合） */}
+        {estimates.filter((e) => e.mode !== 'car' && e.available).length === 0 && (
+          <div className="flex items-start gap-2.5 rounded-2xl border border-amber-300 bg-amber-50/95 p-3 text-amber-900 shadow-xs">
+            <Car className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <div className="text-xs">
+              <div className="font-extrabold text-amber-950">
+                近距離エリア判定：自家用車またはJR在来線が最適です
+              </div>
+              <div className="mt-0.5 text-[11px] font-medium leading-relaxed text-amber-800">
+                新幹線・飛行機・高速バスの運行区間外です。自家用車（マイカー）での直行が最もスムーズです。
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* 選択中交通手段の詳細＆拠点切替＆予約アクションカード */}
         <section className="surface-glass-card overflow-hidden rounded-2xl border border-white/65">
           <div
