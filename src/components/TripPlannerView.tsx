@@ -778,25 +778,60 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
               <span className="rounded-full bg-[#0062E3] px-2.5 py-0.5 text-xs font-extrabold text-white">
                 STEP 2
               </span>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-bold text-[#0369A1] ring-1 ring-sky-200/80">
-                <Plane className="h-3.5 w-3.5 shrink-0" />
-                <span>
-                  {hubs.fromAirport.node.shortName}({hubs.fromAirport.node.code}) ⇄{' '}
-                  {hubs.toAirport.node.shortName}({hubs.toAirport.node.code})
+              {/* 飛行機ピル */}
+              {hubs.isFlightApplicable ? (
+                <span className="inline-flex items-center gap-1 rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-bold text-[#0369A1] ring-1 ring-sky-200/80">
+                  <Plane className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    {hubs.fromAirport.node.shortName}({hubs.fromAirport.node.code}) ⇄{' '}
+                    {hubs.toAirport.node.shortName}({hubs.toAirport.node.code})
+                  </span>
                 </span>
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-[#0F766E] ring-1 ring-teal-200/80">
-                <Train className="h-3.5 w-3.5 shrink-0" />
-                <span>
-                  {hubs.fromStation.node.name} ⇄ {hubs.toStation.node.name}
+              ) : (
+                <span
+                  className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-500 ring-1 ring-slate-200"
+                  title={hubs.flightInapplicableReason}
+                >
+                  <Plane className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <span>飛行機：対象なし</span>
                 </span>
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-[#4338CA] ring-1 ring-indigo-200/80">
-                <Bus className="h-3.5 w-3.5 shrink-0" />
-                <span>
-                  {hubs.fromBusHub.node.city} ⇄ {hubs.toBusHub.node.city}
+              )}
+
+              {/* 新幹線ピル */}
+              {hubs.isShinkansenApplicable ? (
+                <span className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-[#0F766E] ring-1 ring-teal-200/80">
+                  <Train className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    {hubs.fromStation.node.name} ⇄ {hubs.toStation.node.name}
+                  </span>
                 </span>
-              </span>
+              ) : (
+                <span
+                  className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-500 ring-1 ring-slate-200"
+                  title={hubs.shinkansenInapplicableReason}
+                >
+                  <Train className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <span>新幹線：近距離のため対象外</span>
+                </span>
+              )}
+
+              {/* 高速バスピル */}
+              {hubs.isBusApplicable ? (
+                <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-[#4338CA] ring-1 ring-indigo-200/80">
+                  <Bus className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    {hubs.fromBusHub.node.city} ⇄ {hubs.toBusHub.node.city}
+                  </span>
+                </span>
+              ) : (
+                <span
+                  className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-500 ring-1 ring-slate-200"
+                  title={hubs.busInapplicableReason}
+                >
+                  <Bus className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <span>高速バス：近距離のため対象外</span>
+                </span>
+              )}
             </div>
 
             <button
@@ -818,9 +853,16 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
             <div className="animate-fadeIn mt-3 grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 lg:grid-cols-3">
             {/* 飛行機 拠点 */}
             <div className="rounded-xl border border-sky-200 bg-sky-50/55 p-4">
-              <div className="mb-2.5 flex items-center gap-1.5 text-sm font-extrabold text-[#0369A1]">
-                <Plane className="h-4 w-4" />
-                <span>空港ルート</span>
+              <div className="mb-2.5 flex items-center justify-between gap-1.5 text-sm font-extrabold text-[#0369A1]">
+                <div className="flex items-center gap-1.5">
+                  <Plane className="h-4 w-4" />
+                  <span>空港ルート</span>
+                </div>
+                {!hubs.isFlightApplicable && (
+                  <span className="rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
+                    対象なし
+                  </span>
+                )}
               </div>
               <div className="space-y-2.5">
                 <div>
@@ -872,9 +914,16 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
 
             {/* 新幹線・主要駅 拠点 */}
             <div className="rounded-xl border border-teal-200 bg-teal-50/55 p-4">
-              <div className="mb-2.5 flex items-center gap-1.5 text-sm font-extrabold text-[#0F766E]">
-                <Train className="h-4 w-4" />
-                <span>新幹線・主要JR駅ルート</span>
+              <div className="mb-2.5 flex items-center justify-between gap-1.5 text-sm font-extrabold text-[#0F766E]">
+                <div className="flex items-center gap-1.5">
+                  <Train className="h-4 w-4" />
+                  <span>新幹線・主要JR駅ルート</span>
+                </div>
+                {!hubs.isShinkansenApplicable && (
+                  <span className="rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
+                    近距離対象外
+                  </span>
+                )}
               </div>
               <div className="space-y-2.5">
                 <div>
@@ -930,9 +979,16 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
 
             {/* 高速バス拠点 */}
             <div className="rounded-xl border border-indigo-200 bg-indigo-50/55 p-4">
-              <div className="mb-2.5 flex items-center gap-1.5 text-sm font-extrabold text-[#4338CA]">
-                <Bus className="h-4 w-4" />
-                <span>高速バスターミナル</span>
+              <div className="mb-2.5 flex items-center justify-between gap-1.5 text-sm font-extrabold text-[#4338CA]">
+                <div className="flex items-center gap-1.5">
+                  <Bus className="h-4 w-4" />
+                  <span>高速バスターミナル</span>
+                </div>
+                {!hubs.isBusApplicable && (
+                  <span className="rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
+                    近距離対象外
+                  </span>
+                )}
               </div>
               <div className="space-y-2.5">
                 <div>

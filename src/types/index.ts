@@ -145,6 +145,12 @@ export interface ResolvedRouteHubs {
   toBusHub: HubCandidate<BusHubNode>;
   fromCandidates: SideHubResolution;
   toCandidates: SideHubResolution;
+  isFlightApplicable: boolean;
+  isShinkansenApplicable: boolean;
+  isBusApplicable: boolean;
+  flightInapplicableReason?: string;
+  shinkansenInapplicableReason?: string;
+  busInapplicableReason?: string;
 }
 
 export type AffiliateCategory = 'hotel' | 'bus' | 'flight_ota' | 'pack' | 'rental_car';

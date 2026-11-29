@@ -120,8 +120,34 @@ export function selectActiveHubs(
   toPlace: PlacePoint,
   overrides: SelectedHubOverrides
 ): ResolvedRouteHubs {
+  const tripStraightKm = calcDistanceKm(fromPlace, toPlace);
   const fromCandidates = resolveNearestHubs(fromPlace);
-  const toCandidates = resolveNearestHubs(toPlace);
+  const toCandidatesRaw = resolveNearestHubs(toPlace);
+
+  // 目的地側ハブのフィルタリング：
+  // 出発地からの距離の方が出発地よりも手前にある（dFrom < dTo）拠点は、手前逆行のため優先度を下げる
+  const filterToCandidates = <T extends { lat: number; lng: number }>(
+    list: HubCandidate<T>[]
+  ): HubCandidate<T>[] => {
+    return [...list].sort((a, b) => {
+      const aFromD = calcDistanceKm(fromPlace, a.node);
+      const aToD = calcDistanceKm(toPlace, a.node);
+      const bFromD = calcDistanceKm(fromPlace, b.node);
+      const bToD = calcDistanceKm(toPlace, b.node);
+      const aIsBackward = aFromD < aToD;
+      const bIsBackward = bFromD < bToD;
+      if (aIsBackward !== bIsBackward) {
+        return aIsBackward ? 1 : -1;
+      }
+      return a.distanceKm - b.distanceKm;
+    });
+  };
+
+  const toCandidates: SideHubResolution = {
+    stations: filterToCandidates(toCandidatesRaw.stations),
+    airports: filterToCandidates(toCandidatesRaw.airports),
+    busHubs: filterToCandidates(toCandidatesRaw.busHubs),
+  };
 
   const fromStation =
     fromCandidates.stations.find((c) => c.node.id === overrides.fromStationId) ||
@@ -144,6 +170,35 @@ export function selectActiveHubs(
     toCandidates.busHubs.find((c) => c.node.id === overrides.toBusHubId) ||
     toCandidates.busHubs[0];
 
+  // 1. 飛行機適用判定：直線距離200km以上（または海越え別島）かつ直行便あり
+  const airKm = calcDistanceKm(fromAirport.node, toAirport.node);
+  const involvesSeaCross = fromAirport.node.islandGroup !== toAirport.node.islandGroup;
+  const isFlightApplicable =
+    tripStraightKm >= 200 &&
+    (airKm >= 200 || involvesSeaCross) &&
+    fromAirport.node.code !== toAirport.node.code;
+  const flightInapplicableReason = !isFlightApplicable
+    ? `区間距離 約${Math.round(tripStraightKm)}km（近距離のため国内線対象外・陸路推奨）`
+    : undefined;
+
+  // 2. 新幹線適用判定：直線距離50km以上かつ同一駅でなく駅間40km以上
+  const railKm = calcDistanceKm(fromStation.node, toStation.node);
+  const isShinkansenApplicable =
+    tripStraightKm >= 50 &&
+    railKm >= 40 &&
+    fromStation.node.id !== toStation.node.id;
+  const shinkansenInapplicableReason = !isShinkansenApplicable
+    ? `区間距離 約${Math.round(tripStraightKm)}km（近距離のため新幹線対象外・在来線や車推奨）`
+    : undefined;
+
+  // 3. 高速バス適用判定：直線距離50km以上かつ同一バスターミナルでない
+  const isBusApplicable =
+    tripStraightKm >= 50 &&
+    fromBusHub.node.id !== toBusHub.node.id;
+  const busInapplicableReason = !isBusApplicable
+    ? `区間距離 約${Math.round(tripStraightKm)}km（近距離のため都市間高速バス運行外）`
+    : undefined;
+
   return {
     fromStation,
     toStation,
@@ -153,5 +208,11 @@ export function selectActiveHubs(
     toBusHub,
     fromCandidates,
     toCandidates,
+    isFlightApplicable,
+    isShinkansenApplicable,
+    isBusApplicable,
+    flightInapplicableReason,
+    shinkansenInapplicableReason,
+    busInapplicableReason,
   };
 }
