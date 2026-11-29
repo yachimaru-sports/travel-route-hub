@@ -39,8 +39,10 @@ import {
 } from '../utils/carProfile';
 import { calcDistanceKm, selectActiveHubs } from '../utils/hubResolver';
 import {
+  BOOKING_ADVICE_STYLE,
   calculateHubTransportEstimates,
   formatYen,
+  getQuickLeadDateOptions,
 } from '../utils/transportCalculator';
 import {
   addDaysYmd,
@@ -218,7 +220,8 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
     [query.departDate, query.nights]
   );
 
-  const upcomingHolidays = useMemo(() => getUpcomingHolidayPeaks().slice(0, 4), []);
+  const quickLeadDates = useMemo(() => getQuickLeadDateOptions(), []);
+  const upcomingHolidays = useMemo(() => getUpcomingHolidayPeaks().slice(0, 3), []);
 
   const releaseDates = useMemo(
     () =>
@@ -607,32 +610,47 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                 </select>
               </div>
 
-              {upcomingHolidays.length > 0 && (
-                <div className="col-span-12 flex flex-wrap items-center gap-1">
-                  <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-slate-600">
-                    <CalendarDays className="h-3 w-3 text-[#0F766E]" />
-                    連休：
-                  </span>
-                  {upcomingHolidays.map((peak) => {
-                    const [, mStr, dStr] = peak.targetDate.split('-');
-                    const active = query.departDate === peak.targetDate;
-                    return (
-                      <button
-                        key={peak.id}
-                        type="button"
-                        onClick={() =>
-                          onChangeQuery((prev) => ({ ...prev, departDate: peak.targetDate }))
-                        }
-                        className={`tabular-nums rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                          active ? 'bg-[#0062E3] text-white' : 'bg-slate-100 text-slate-700'
-                        }`}
-                      >
-                        {peak.seasonTag} {Number(mStr)}/{Number(dStr)}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+              <div className="col-span-12 flex flex-wrap items-center gap-1">
+                <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-slate-600">
+                  <CalendarDays className="h-3 w-3 text-[#0F766E]" />
+                  時期：
+                </span>
+                {quickLeadDates.map((opt) => {
+                  const active = query.departDate === opt.date;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => onChangeQuery((prev) => ({ ...prev, departDate: opt.date }))}
+                      className={`tabular-nums rounded-full border px-2 py-0.5 text-[11px] font-extrabold ${
+                        active
+                          ? 'border-[#0B2545] bg-[#0B2545] text-white'
+                          : 'border-sky-200 bg-sky-50 text-[#0369A1]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+                {upcomingHolidays.map((peak) => {
+                  const [, mStr, dStr] = peak.targetDate.split('-');
+                  const active = query.departDate === peak.targetDate;
+                  return (
+                    <button
+                      key={peak.id}
+                      type="button"
+                      onClick={() =>
+                        onChangeQuery((prev) => ({ ...prev, departDate: peak.targetDate }))
+                      }
+                      className={`tabular-nums rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                        active ? 'bg-[#0062E3] text-white' : 'bg-slate-100 text-slate-700'
+                      }`}
+                    >
+                      {peak.seasonTag} {Number(mStr)}/{Number(dStr)}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <button
@@ -738,20 +756,31 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="mt-1">
+                  <div className="mt-1 space-y-1">
                     {est.available ? (
-                      <div className="flex items-baseline justify-between gap-1">
-                        <span
-                          className={`tabular-nums text-sm font-black leading-tight ${meta.priceColor}`}
-                        >
-                          {est.isActualPrice
-                            ? formatYen(est.totalPriceYen)
-                            : `${formatYen(est.totalPriceYen)}〜`}
-                        </span>
-                        <span className="tabular-nums text-[10px] font-semibold text-slate-600">
-                          {est.durationLabel}
-                        </span>
-                      </div>
+                      <>
+                        <div className="flex items-baseline justify-between gap-1">
+                          <span
+                            className={`tabular-nums text-sm font-black leading-tight ${meta.priceColor}`}
+                          >
+                            {est.isActualPrice
+                              ? formatYen(est.totalPriceYen)
+                              : `${formatYen(est.totalPriceYen)}〜`}
+                          </span>
+                          <span className="tabular-nums text-[10px] font-semibold text-slate-600">
+                            {est.durationLabel}
+                          </span>
+                        </div>
+                        {est.bookingAdvice && (
+                          <div className="flex items-center">
+                            <span
+                              className={`max-w-full truncate rounded border px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${BOOKING_ADVICE_STYLE[est.bookingAdvice.action].tile}`}
+                            >
+                              {est.bookingAdvice.verdictBadge}
+                            </span>
+                          </div>
+                        )}
+                      </>
                     ) : (
                       <div className="text-[11px] font-extrabold text-slate-500">
                         {est.headline}
@@ -815,20 +844,38 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
 
             {activeEstimate.available ? (
               <>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-baseline gap-1.5">
                   <div className={`tabular-nums text-2xl font-black ${activeMeta.priceColor}`}>
                     {activeEstimate.headline}
                   </div>
-                  {activeEstimate.isActualPrice && (
+                  {activeEstimate.isActualPrice ? (
                     <span className="rounded-full border border-emerald-300 bg-emerald-100 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
                       実価格反映中
                     </span>
+                  ) : (
+                    activeEstimate.priceTierLabel && (
+                      <span className="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-extrabold text-slate-700">
+                        {activeEstimate.priceTierLabel}
+                      </span>
+                    )
                   )}
                 </div>
+                {activeEstimate.regularTotalPriceYen &&
+                  activeEstimate.regularTotalPriceYen - activeEstimate.totalPriceYen >= 1000 &&
+                  !activeEstimate.isActualPrice && (
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                      <span className="tabular-nums text-slate-400 line-through">
+                        通常目安 {formatYen(activeEstimate.regularTotalPriceYen)}
+                      </span>
+                      <span className="tabular-nums rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                        約{formatYen(activeEstimate.regularTotalPriceYen - activeEstimate.totalPriceYen)}お得
+                      </span>
+                    </div>
+                  )}
                 <p className="text-xs font-bold text-slate-700">{activeEstimate.subline}</p>
                 {activeEstimate.pricingBasisLabel && (
                   <div className="rounded-lg border border-sky-200/80 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-900">
-                    相場根拠：{activeEstimate.pricingBasisLabel}
+                    算出根拠：{activeEstimate.pricingBasisLabel}
                   </div>
                 )}
               </>
@@ -1142,47 +1189,75 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
               </ul>
             )}
 
-            {/* 参考：セール情報分離枠 */}
-            {activeEstimate.mode === 'flight' &&
-              activeEstimate.matchedSale &&
-              activeEstimate.available && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-xs font-extrabold text-rose-700">
-                      <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                      参考：期間限定セール（{activeEstimate.matchedSale.carrierName}）
+            {/* 買い時ジャッジ＆セール・発売情報統合ボックス */}
+            {activeEstimate.bookingAdvice && activeEstimate.available && (
+              <div
+                className={`rounded-xl border p-2.5 ${BOOKING_ADVICE_STYLE[activeEstimate.bookingAdvice.action].box}`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-extrabold ${BOOKING_ADVICE_STYLE[activeEstimate.bookingAdvice.action].badge}`}
+                  >
+                    <Sparkles className="h-3 w-3 shrink-0" />
+                    {activeEstimate.bookingAdvice.verdictBadge}
+                  </span>
+                  {activeEstimate.mode === 'flight' && activeEstimate.matchedSale?.minPriceYen && (
+                    <span className="tabular-nums shrink-0 rounded bg-rose-600 px-2 py-0.5 text-[10px] font-extrabold text-white">
+                      セール片道{formatYen(activeEstimate.matchedSale.minPriceYen)}〜
                     </span>
-                    {activeEstimate.matchedSale.minPriceYen && (
-                      <span className="tabular-nums shrink-0 rounded bg-rose-600 px-2 py-0.5 text-[11px] font-extrabold text-white">
-                        片道{formatYen(activeEstimate.matchedSale.minPriceYen)}〜
-                      </span>
+                  )}
+                </div>
+                <p className="mt-1 text-xs font-extrabold leading-snug text-slate-900">
+                  {activeEstimate.bookingAdvice.headline}
+                </p>
+                <p className="mt-0.5 text-[11px] leading-snug text-slate-700">
+                  {activeEstimate.bookingAdvice.reason}
+                </p>
+
+                {(activeEstimate.bookingAdvice.nextTimingIso || activeEstimate.matchedSale) && (
+                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-black/5 pt-1.5 text-[11px]">
+                    {activeEstimate.bookingAdvice.nextTimingIso &&
+                      activeEstimate.bookingAdvice.nextTimingTitle && (
+                        <CalendarAddButton
+                          compact
+                          placement="up"
+                          label="開始通知を登録"
+                          filename={`mobile-advice-${activeEstimate.mode}-${query.departDate}.ics`}
+                          event={{
+                            title: activeEstimate.bookingAdvice.nextTimingTitle,
+                            startIso: activeEstimate.bookingAdvice.nextTimingIso,
+                            durationMinutes: 25,
+                            alarmMinutesBefore: 10,
+                            description: `${activeEstimate.bookingAdvice.headline}\n${activeEstimate.bookingAdvice.reason}`,
+                            url:
+                              activeEstimate.bookingAdvice.nextTimingUrl ??
+                              activeEstimate.matchedSale?.officialUrl,
+                          }}
+                        />
+                      )}
+                    {activeEstimate.matchedSale && (
+                      <div className="ml-auto flex items-center gap-2.5 font-bold">
+                        <button
+                          type="button"
+                          onClick={onJumpToSales}
+                          className="text-rose-700 underline"
+                        >
+                          セール一覧 →
+                        </button>
+                        <a
+                          href={activeEstimate.matchedSale.officialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 text-slate-700 underline"
+                        >
+                          公式 <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
                     )}
                   </div>
-                  <p className="mt-0.5 line-clamp-1 text-xs font-bold text-slate-800">
-                    {activeEstimate.matchedSale.title}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-slate-600">
-                    ※数席限定のため上の通常比較には含めていません
-                  </p>
-                  <div className="mt-1 flex items-center gap-3 text-xs font-bold">
-                    <button
-                      type="button"
-                      onClick={onJumpToSales}
-                      className="text-rose-700 underline"
-                    >
-                      セール一覧で見る →
-                    </button>
-                    <a
-                      href={activeEstimate.matchedSale.officialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5 text-slate-700 underline"
-                    >
-                      公式 <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </div>
-                </div>
-              )}
+                )}
+              </div>
+            )}
 
             {/* 条件入力済みの検索ボタン群 */}
             {activeEstimate.available && (

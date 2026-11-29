@@ -43,14 +43,18 @@ import {
 } from '../utils/carProfile';
 import { calcDistanceKm, selectActiveHubs } from '../utils/hubResolver';
 import {
+  BOOKING_ADVICE_STYLE,
   calculateHubTransportEstimates,
   formatDuration,
   formatYen,
+  getQuickLeadDateOptions,
 } from '../utils/transportCalculator';
 import {
   addDaysYmd,
   calculateReleaseDates,
+  diffDaysYmd,
   formatJpDateWithWeekday,
+  getTodayJstYmd,
   getUpcomingHolidayPeaks,
 } from '../utils/releaseDateCalculator';
 import { getEnabledAffiliateLinks } from '../utils/affiliateLinks';
@@ -255,7 +259,44 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
     [query.departDate, query.nights]
   );
 
-  const upcomingHolidays = useMemo(() => getUpcomingHolidayPeaks().slice(0, 4), []);
+  const quickLeadDates = useMemo(() => getQuickLeadDateOptions(), []);
+  const upcomingHolidays = useMemo(() => getUpcomingHolidayPeaks().slice(0, 3), []);
+
+  const daysUntilDepart = useMemo(() => {
+    const today = getTodayJstYmd();
+    return /^\d{4}-\d{2}-\d{2}$/.test(query.departDate)
+      ? Math.max(0, diffDaysYmd(today, query.departDate))
+      : 35;
+  }, [query.departDate]);
+
+  const leadSummaryBadge = useMemo(() => {
+    if (daysUntilDepart <= 13) {
+      return {
+        tone: 'border-slate-200 bg-slate-100 text-slate-800',
+        pill: 'bg-slate-700 text-white',
+        text: '直前・通常価格帯：セール対象外のため待たずに今すぐ確保が最安です',
+      };
+    }
+    if (daysUntilDepart >= 55) {
+      return {
+        tone: 'border-amber-200 bg-amber-50/90 text-amber-950',
+        pill: 'bg-amber-600 text-white',
+        text: '早割＆セール待ち有利期（2ヶ月以上先）：今契約せずセール・発売開始を待つ選択も有効',
+      };
+    }
+    if (daysUntilDepart >= 28) {
+      return {
+        tone: 'border-emerald-200 bg-emerald-50/90 text-emerald-950',
+        pill: 'bg-emerald-600 text-white',
+        text: '早割ベスト期：早割枠・タイムセールを確認して今のうちに確保がおすすめ',
+      };
+    }
+    return {
+      tone: 'border-sky-200 bg-sky-50/90 text-sky-950',
+      pill: 'bg-[#0062E3] text-white',
+      text: '早割終盤期：出発21日前・14日前を切ると段階的に通常運賃へ上がります',
+    };
+  }, [daysUntilDepart]);
 
   const releaseDates = useMemo(
     () =>
@@ -572,37 +613,52 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
             </div>
           </div>
 
-          {/* 連休クイック選択（1タップでピーク日を比較・予約開始算出） */}
-          {upcomingHolidays.length > 0 && (
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600">
-                <CalendarDays className="h-3.5 w-3.5 text-[#0F766E]" />
-                <span>次の連休：</span>
-              </span>
-              {upcomingHolidays.map((peak) => {
-                const [, mStr, dStr] = peak.targetDate.split('-');
-                const shortMd = `${Number(mStr)}/${Number(dStr)}`;
-                const isSelected = query.departDate === peak.targetDate;
-                return (
-                  <button
-                    key={peak.id}
-                    type="button"
-                    title={peak.name}
-                    onClick={() =>
-                      onChangeQuery((prev) => ({ ...prev, departDate: peak.targetDate }))
-                    }
-                    className={`tabular-nums rounded-full px-2.5 py-0.5 text-xs font-bold transition-colors ${
-                      isSelected
-                        ? 'bg-[#0062E3] text-white shadow-sm'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
-                  >
-                    {peak.seasonTag} {shortMd}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          {/* 日程クイック切替（直前/早割比較 ＋ 次の連休） */}
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600">
+              <CalendarDays className="h-3.5 w-3.5 text-[#0F766E]" />
+              <span>時期を比較：</span>
+            </span>
+            {quickLeadDates.map((opt) => {
+              const isSelected = query.departDate === opt.date;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onChangeQuery((prev) => ({ ...prev, departDate: opt.date }))}
+                  className={`tabular-nums rounded-full border px-2.5 py-0.5 text-xs font-extrabold transition-colors ${
+                    isSelected
+                      ? 'border-[#0B2545] bg-[#0B2545] text-white shadow-sm'
+                      : 'border-sky-200 bg-sky-50 text-[#0369A1] hover:bg-sky-100'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+            {upcomingHolidays.map((peak) => {
+              const [, mStr, dStr] = peak.targetDate.split('-');
+              const shortMd = `${Number(mStr)}/${Number(dStr)}`;
+              const isSelected = query.departDate === peak.targetDate;
+              return (
+                <button
+                  key={peak.id}
+                  type="button"
+                  title={peak.name}
+                  onClick={() =>
+                    onChangeQuery((prev) => ({ ...prev, departDate: peak.targetDate }))
+                  }
+                  className={`tabular-nums rounded-full px-2.5 py-0.5 text-xs font-bold transition-colors ${
+                    isSelected
+                      ? 'bg-[#0062E3] text-white shadow-sm'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {peak.seasonTag} {shortMd}
+                </button>
+              );
+            })}
+          </div>
 
           {/* 日程・泊数連動フィードバック帯 */}
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-200/80 bg-sky-50/75 px-3 py-1.5">
@@ -965,6 +1021,17 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
 
           {/* 視覚比較サマリーボード */}
           <div className="surface-card p-3.5 sm:p-4">
+            <div
+              className={`mb-2.5 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-bold ${leadSummaryBadge.tone}`}
+            >
+              <span
+                className={`tabular-nums shrink-0 rounded-full px-2 py-0.5 text-[11px] font-extrabold ${leadSummaryBadge.pill}`}
+              >
+                出発まであと{daysUntilDepart}日
+              </span>
+              <span>{leadSummaryBadge.text}</span>
+            </div>
+
             <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-12 lg:items-center">
               <div className="space-y-2 lg:col-span-5 lg:border-r lg:border-slate-200 lg:pr-4">
                 <div className="grid grid-cols-2 gap-2.5">
@@ -1087,14 +1154,21 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                       : Math.max(10, Math.round((est.durationMinutes / maxDuration) * 100));
 
                     return (
-                      <div key={est.mode} className="grid grid-cols-12 items-center gap-2.5 text-sm">
-                        <div className="col-span-4 flex items-center gap-2 sm:col-span-3">
+                      <div key={est.mode} className="grid grid-cols-12 items-center gap-2 text-sm">
+                        <div className="col-span-5 flex items-center gap-1.5 sm:col-span-4">
                           <span className="shrink-0">{meta.icon}</span>
-                          <span className="truncate text-sm font-bold text-slate-800">
+                          <span className="truncate text-xs font-bold text-slate-800 sm:text-sm">
                             {meta.short}
                           </span>
+                          {est.available && est.bookingAdvice && (
+                            <span
+                              className={`shrink-0 whitespace-nowrap rounded border px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${BOOKING_ADVICE_STYLE[est.bookingAdvice.action].tile}`}
+                            >
+                              {est.bookingAdvice.tileShortBadge}
+                            </span>
+                          )}
                         </div>
-                        <div className="col-span-5 sm:col-span-6">
+                        <div className="col-span-4 sm:col-span-5">
                           <div className="h-3.5 w-full overflow-hidden rounded-full bg-slate-100">
                             {est.available && (
                               <div
@@ -1468,22 +1542,40 @@ const TransportCard: React.FC<TransportCardProps> = ({
 
           {estimate.available ? (
             <>
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-baseline gap-2">
                 <div
                   className={`tabular-nums text-3xl font-black leading-tight tracking-tight sm:text-[34px] ${meta.priceColor}`}
                 >
                   {estimate.headline}
                 </div>
-                {estimate.isActualPrice && (
+                {estimate.isActualPrice ? (
                   <span className="inline-flex items-center rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800">
                     実価格反映中
                   </span>
+                ) : (
+                  estimate.priceTierLabel && (
+                    <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-slate-700">
+                      {estimate.priceTierLabel}
+                    </span>
+                  )
                 )}
               </div>
-              <p className="mt-1.5 text-sm font-bold text-slate-700">{estimate.subline}</p>
+              {estimate.regularTotalPriceYen &&
+                estimate.regularTotalPriceYen - estimate.totalPriceYen >= 1000 &&
+                !estimate.isActualPrice && (
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
+                    <span className="tabular-nums text-slate-400 line-through">
+                      通常目安 {formatYen(estimate.regularTotalPriceYen)}
+                    </span>
+                    <span className="tabular-nums rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
+                      約{formatYen(estimate.regularTotalPriceYen - estimate.totalPriceYen)}お得
+                    </span>
+                  </div>
+                )}
+              <p className="mt-1 text-sm font-bold text-slate-700">{estimate.subline}</p>
               {estimate.pricingBasisLabel && (
                 <div className="mt-2 rounded-lg border border-sky-200/80 bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-900">
-                  相場根拠：{estimate.pricingBasisLabel}
+                  算出根拠：{estimate.pricingBasisLabel}
                 </div>
               )}
             </>
@@ -1603,42 +1695,91 @@ const TransportCard: React.FC<TransportCardProps> = ({
             </div>
           )}
 
-          {estimate.mode === 'flight' && estimate.matchedSale && estimate.available && (
-            <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50/80 p-3.5 sm:p-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-rose-700 sm:text-sm">
-                  <Sparkles className="h-4 w-4 shrink-0" />
-                  参考：期間限定セール情報（{estimate.matchedSale.carrierName}・空席/日時限定）
-                </span>
-                {estimate.matchedSale.minPriceYen && (
-                  <span className="tabular-nums shrink-0 rounded bg-rose-600 px-2.5 py-0.5 text-xs font-extrabold text-white">
-                    片道{formatYen(estimate.matchedSale.minPriceYen)}〜
+          {estimate.bookingAdvice && estimate.available && (
+            <div
+              className={`mt-3 rounded-xl border p-3 ${BOOKING_ADVICE_STYLE[estimate.bookingAdvice.action].box}`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${BOOKING_ADVICE_STYLE[estimate.bookingAdvice.action].badge}`}
+                  >
+                    <Sparkles className="h-3 w-3 shrink-0" />
+                    {estimate.bookingAdvice.verdictBadge}
+                  </span>
+                  {estimate.bookingAdvice.estimatedSavingsYen &&
+                    estimate.bookingAdvice.estimatedSavingsYen >= 1000 && (
+                      <span className="tabular-nums rounded bg-white/90 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800 ring-1 ring-emerald-200">
+                        約{formatYen(estimate.bookingAdvice.estimatedSavingsYen)}お得見込
+                      </span>
+                    )}
+                </div>
+                {estimate.mode === 'flight' && estimate.matchedSale?.minPriceYen && (
+                  <span className="tabular-nums shrink-0 rounded bg-rose-600 px-2 py-0.5 text-[11px] font-extrabold text-white">
+                    セール片道{formatYen(estimate.matchedSale.minPriceYen)}〜
                   </span>
                 )}
               </div>
-              <p className="mt-1.5 line-clamp-1 text-sm font-bold text-slate-800">
-                {estimate.matchedSale.title}
+
+              <p className="mt-1.5 text-xs font-extrabold leading-snug text-slate-900 sm:text-sm">
+                {estimate.bookingAdvice.headline}
               </p>
-              <p className="mt-1 text-xs text-slate-600">
-                ※セール枠は数席限定・売り切れの場合があるため、上の通常比較には含めていません
+              <p className="mt-1 text-xs leading-relaxed text-slate-700">
+                {estimate.bookingAdvice.reason}
               </p>
-              <div className="mt-2 flex items-center gap-3 text-xs font-bold sm:text-sm">
-                <button
-                  type="button"
-                  onClick={onJumpToSales}
-                  className="text-rose-700 hover:underline"
-                >
-                  早期割引セール情報で詳しく見る →
-                </button>
-                <a
-                  href={estimate.matchedSale.officialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-slate-700 hover:text-slate-900 hover:underline"
-                >
-                  公式 <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
+
+              {(estimate.bookingAdvice.nextTimingIso ||
+                estimate.matchedSale ||
+                estimate.bookingAdvice.nextTimingLabel) && (
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-black/5 pt-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {estimate.bookingAdvice.nextTimingIso &&
+                      estimate.bookingAdvice.nextTimingTitle && (
+                        <CalendarAddButton
+                          compact
+                          placement="up"
+                          label="開始通知を登録"
+                          filename={`advice-${estimate.mode}-${query.departDate}.ics`}
+                          event={{
+                            title: estimate.bookingAdvice.nextTimingTitle,
+                            startIso: estimate.bookingAdvice.nextTimingIso,
+                            durationMinutes: 25,
+                            alarmMinutesBefore: 10,
+                            description: `${estimate.bookingAdvice.headline}\n${estimate.bookingAdvice.reason}`,
+                            url:
+                              estimate.bookingAdvice.nextTimingUrl ??
+                              estimate.matchedSale?.officialUrl,
+                          }}
+                        />
+                      )}
+                    {estimate.bookingAdvice.nextTimingLabel && (
+                      <span className="tabular-nums font-bold text-slate-700">
+                        {estimate.bookingAdvice.nextTimingLabel}
+                      </span>
+                    )}
+                  </div>
+
+                  {estimate.matchedSale && (
+                    <div className="flex items-center gap-2.5 font-bold">
+                      <button
+                        type="button"
+                        onClick={onJumpToSales}
+                        className="text-rose-700 hover:underline"
+                      >
+                        セール一覧へ →
+                      </button>
+                      <a
+                        href={estimate.matchedSale.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 text-slate-700 hover:text-slate-900 hover:underline"
+                      >
+                        公式 <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           )}
 

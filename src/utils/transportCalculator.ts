@@ -8,17 +8,69 @@ import {
 import { hasDirectHighwayBus } from '../data/busRoutes';
 import {
   AirportNode,
+  BookingAdvice,
+  BookingAdviceAction,
   EtcDiscountMode,
   FlightCarrierTier,
   PlacePoint,
+  RailStationNode,
   ResolvedRouteHubs,
   TravelSale,
   TransportEstimate,
   TripQuery,
 } from '../types';
+
+export const BOOKING_ADVICE_STYLE: Record<
+  BookingAdviceAction,
+  { box: string; badge: string; tile: string }
+> = {
+  buy_now: {
+    box: 'border-slate-200 bg-slate-50/90',
+    badge: 'bg-slate-700 text-white',
+    tile: 'border-slate-300 bg-slate-100 text-slate-700',
+  },
+  buy_early: {
+    box: 'border-emerald-200 bg-emerald-50/85',
+    badge: 'bg-emerald-600 text-white',
+    tile: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  },
+  sale_live: {
+    box: 'border-rose-200 bg-rose-50/85',
+    badge: 'bg-rose-600 text-white',
+    tile: 'border-rose-200 bg-rose-50 text-rose-700',
+  },
+  wait_sale: {
+    box: 'border-amber-200 bg-amber-50/85',
+    badge: 'bg-amber-600 text-white',
+    tile: 'border-amber-200 bg-amber-50 text-amber-800',
+  },
+  wait_release: {
+    box: 'border-indigo-200 bg-indigo-50/85',
+    badge: 'bg-[#4338CA] text-white',
+    tile: 'border-indigo-200 bg-indigo-50 text-[#4338CA]',
+  },
+};
+
+export function getQuickLeadDateOptions(
+  nowMs: number = Date.now()
+): { id: string; label: string; date: string }[] {
+  const today = getTodayJstYmd(nowMs);
+  return [
+    { id: 'lead-5', label: '5日後(直前)', date: addDaysYmd(today, 5) },
+    { id: 'lead-75', label: '75日後(早割)', date: addDaysYmd(today, 75) },
+  ];
+}
 import { calcDistanceKm } from './hubResolver';
 import { FUEL_TYPE_META, VEHICLE_CLASS_META } from './carProfile';
-import { diffDaysYmd, getTodayJstYmd, parseIsoDateParts } from './releaseDateCalculator';
+import {
+  addDaysYmd,
+  diffDaysYmd,
+  formatJpDateWithWeekday,
+  getTodayJstYmd,
+  parseIsoDateParts,
+  subtractMonthsJrRule,
+} from './releaseDateCalculator';
+import { formatSaleDateRange, getSaleStatus } from './salesStatus';
 
 function clampNum(val: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, val));
@@ -57,35 +109,130 @@ function getLeadTimeFactor(daysUntilDepart: number): {
   minMul: number;
   maxMul: number;
   label: string;
+  priceTierLabel: string;
 } {
   if (daysUntilDepart >= 55) {
-    return { minMul: 1.0, maxMul: 0.85, label: '早割75/55帯' };
+    return {
+      minMul: 0.96,
+      maxMul: 0.84,
+      label: '早割75/55帯',
+      priceTierLabel: '早割75/55 割引価格',
+    };
   }
   if (daysUntilDepart >= 28) {
-    return { minMul: 1.12, maxMul: 0.95, label: '早割45/28帯' };
+    return {
+      minMul: 1.08,
+      maxMul: 0.94,
+      label: '早割45/28帯',
+      priceTierLabel: '早割45/28 割引価格',
+    };
   }
   if (daysUntilDepart >= 14) {
-    return { minMul: 1.3, maxMul: 1.08, label: '早割21〜直前手前' };
+    return {
+      minMul: 1.28,
+      maxMul: 1.08,
+      label: '直前手前・準早割',
+      priceTierLabel: '直前手前・準早割',
+    };
   }
-  return { minMul: 1.6, maxMul: 1.25, label: '直前運賃帯' };
+  return {
+    minMul: 1.55,
+    maxMul: 1.25,
+    label: '直前・通常運賃帯',
+    priceTierLabel: '通常・直前価格',
+  };
 }
 
-function getSeasonFactor(departDate: string): { mul: number; label: string } {
+type SeasonType = 'peak' | 'weekend' | 'normal';
+
+function getSeasonFactor(departDate: string): { mul: number; label: string; type: SeasonType } {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(departDate)) {
-    return { mul: 1.0, label: '通常平日' };
+    return { mul: 1.0, label: '通常平日', type: 'normal' };
   }
   const { year, month, day } = parseIsoDateParts(departDate);
   const isGw = (month === 4 && day >= 28) || (month === 5 && day <= 6);
   const isObon = month === 8 && day >= 9 && day <= 17;
   const isNewYear = (month === 12 && day >= 26) || (month === 1 && day <= 5);
   if (isGw || isObon || isNewYear) {
-    return { mul: 1.38, label: '繁忙期ピーク' };
+    return { mul: 1.38, label: '繁忙期ピーク', type: 'peak' };
   }
   const dow = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
   if (dow === 5 || dow === 6 || dow === 0) {
-    return { mul: 1.1, label: '週末需要' };
+    return { mul: 1.1, label: '週末需要', type: 'weekend' };
   }
-  return { mul: 1.0, label: '通常平日' };
+  return { mul: 1.0, label: '通常平日', type: 'normal' };
+}
+
+/** YYYY-MM-DD を「12/03(木)」形式へ短縮 */
+function formatShortMd(ymd: string): string {
+  const full = formatJpDateWithWeekday(ymd); // e.g. 2026/12/03 (木)
+  const parts = full.split('/');
+  if (parts.length !== 3) return full;
+  return `${Number(parts[1])}/${parts[2].replace(' (', '(')}`;
+}
+
+/** ISO日時文字列を JST の「12/3 00:00」形式へ整形 */
+function formatIsoMdHmJst(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const jst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+  const m = jst.getUTCMonth() + 1;
+  const day = jst.getUTCDate();
+  const hh = String(jst.getUTCHours()).padStart(2, '0');
+  const mm = String(jst.getUTCMinutes()).padStart(2, '0');
+  return `${m}/${day} ${hh}:${mm}`;
+}
+
+/** 指定日がセールの対象搭乗・乗車期間内に含まれるか判定 */
+function isDepartDateInSalePeriod(departDate: string, travelPeriod: string): boolean {
+  if (!travelPeriod || travelPeriod.includes('通年')) return true;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(departDate)) return true;
+
+  const m = travelPeriod.match(/(\d{4})年(\d{1,2})月\s*[〜～\-]\s*(?:(\d{4})年)?(\d{1,2})月/);
+  if (!m) return true;
+
+  const startY = Number(m[1]);
+  const startM = Number(m[2]);
+  const endM = Number(m[4]);
+  const endY = m[3] ? Number(m[3]) : endM < startM ? startY + 1 : startY;
+
+  const { year, month } = parseIsoDateParts(departDate);
+  const ym = year * 12 + month;
+  return ym >= startY * 12 + startM && ym <= endY * 12 + endM;
+}
+
+/** 次回の「ANAにキュン！（毎月29日 0:00 JST）」開始予定を算出 */
+function getNextAnaKyunSale(nowMs: number): {
+  ymd: string;
+  iso: string;
+  label: string;
+  daysUntil: number;
+} {
+  const today = getTodayJstYmd(nowMs);
+  const { year, month, day } = parseIsoDateParts(today);
+
+  let targetY = year;
+  let targetM = month;
+  if (day > 29 || (targetM === 2 && new Date(Date.UTC(targetY, 2, 0)).getUTCDate() < 29)) {
+    targetM += 1;
+    if (targetM > 12) {
+      targetM = 1;
+      targetY += 1;
+    }
+    if (targetM === 2 && new Date(Date.UTC(targetY, 2, 0)).getUTCDate() < 29) {
+      targetM = 3;
+    }
+  }
+
+  const ymd = `${String(targetY).padStart(4, '0')}-${String(targetM).padStart(2, '0')}-29`;
+  const iso = `${ymd}T00:00:00+09:00`;
+  const daysUntil = Math.max(0, diffDaysYmd(today, ymd));
+  return {
+    ymd,
+    iso,
+    label: `${targetM}/29 00:00`,
+    daysUntil,
+  };
 }
 
 /** 4要素（キャリア区分・残り日数・季節曜日・距離）で片道実勢相場と説明ラベルを算出 */
@@ -99,6 +246,11 @@ export function estimateMarketFlightRange(
   tier: FlightCarrierTier;
   minOneWay: number;
   maxOneWay: number;
+  regularOneWay: number;
+  daysUntilDepart: number;
+  seasonType: SeasonType;
+  seasonLabel: string;
+  priceTierLabel: string;
   pricingBasisLabel: string;
 } {
   const tier = getFlightCarrierTier(fromCode, toCode);
@@ -119,12 +271,21 @@ export function estimateMarketFlightRange(
     minOneWay + 2500,
     roundTo100(baseMax * lead.maxMul * season.mul)
   );
+  const regularOneWay = Math.max(
+    maxOneWay,
+    roundTo100(baseMax * 1.15 * season.mul)
+  );
 
   return {
     tier,
     minOneWay,
     maxOneWay,
-    pricingBasisLabel: `${tierMeta.label} / ${daysUntilDepart}日前（${lead.label}） / ${season.label}`,
+    regularOneWay,
+    daysUntilDepart,
+    seasonType: season.type,
+    seasonLabel: season.label,
+    priceTierLabel: lead.priceTierLabel,
+    pricingBasisLabel: `${tierMeta.label} / あと${daysUntilDepart}日（${lead.label}） / ${season.label}`,
   };
 }
 
@@ -147,8 +308,46 @@ const ETC_DISCOUNT_MULTIPLIER: Record<EtcDiscountMode, { rate: number; label: st
   night: { rate: 0.7, label: 'ETC深夜割引（約30%OFF）' },
 };
 
+function expandAirportCityAliases(ap: AirportNode, place: PlacePoint): string[] {
+  const keys = [place.name, ap.shortName, ap.prefecture.replace(/[都道府県]$/, '')];
+  if (ap.code === 'HND') keys.push('羽田', '東京');
+  if (ap.code === 'NRT') keys.push('成田', '千葉', '東京');
+  if (ap.code === 'ITM') keys.push('伊丹', '大阪', '関西');
+  if (ap.code === 'KIX') keys.push('関空', '関西空港', '大阪', '関西');
+  if (ap.code === 'UKB') keys.push('神戸');
+  if (ap.code === 'NGO' || ap.code === 'NKM') keys.push('名古屋', '中部', '小牧');
+  if (ap.code === 'CTS') keys.push('札幌', '新千歳');
+  if (ap.code === 'OKA') keys.push('沖縄', '那覇');
+  return keys.filter(Boolean);
+}
+
+function matchAirportCityText(text: string, keys: string[], ap: AirportNode): boolean {
+  if (text.includes('成田') && ap.code !== 'NRT') return false;
+  if (text.includes('羽田') && ap.code !== 'HND') return false;
+  if (text.includes('伊丹') && ap.code !== 'ITM') return false;
+  if (text.includes('関空') && ap.code !== 'KIX') return false;
+  return keys.some((k) => k && (text.includes(k) || k.includes(text)));
+}
+
+function getFlightSaleRoutePrice(
+  sale: TravelSale,
+  fromKeys: string[],
+  toKeys: string[],
+  fromAirport: AirportNode,
+  toAirport: AirportNode
+): number | null {
+  const hit = sale.featuredRoutes.find(
+    (r) =>
+      (matchAirportCityText(r.from, fromKeys, fromAirport) &&
+        matchAirportCityText(r.to, toKeys, toAirport)) ||
+      (matchAirportCityText(r.from, toKeys, toAirport) &&
+        matchAirportCityText(r.to, fromKeys, fromAirport))
+  );
+  return hit?.priceYen ?? sale.minPriceYen ?? null;
+}
+
 /**
- * 該当ルートに合致する開催中または近日開催の早期割引セールを抽出。
+ * 該当ルートと出発時期に合致する開催中または近日開催の早期割引セールを抽出。
  * 1) 直行便あり 2) 当該航空会社が選択中の発着空港ペアへ実際に定期就航している
  * の両方を満たすセールのみ採用（羽田HNDへ成田NRTのLCCセールを混同しない）。
  */
@@ -158,7 +357,8 @@ export function findMatchedFlightSale(
   fromAirport: AirportNode,
   toAirport: AirportNode,
   sales: TravelSale[],
-  nowMs: number = Date.now()
+  nowMs: number = Date.now(),
+  departDate: string = ''
 ): TravelSale | null {
   if (!hasDirectFlight(fromAirport.code, toAirport.code)) {
     return null;
@@ -167,48 +367,87 @@ export function findMatchedFlightSale(
   const activeFlightSales = sales.filter((s) => {
     if (s.category !== 'flight') return false;
     if (s.saleEnd && new Date(s.saleEnd).getTime() < nowMs) return false;
-    return carrierOperatesRoute(s.carrier, fromAirport.code, toAirport.code);
+    if (!carrierOperatesRoute(s.carrier, fromAirport.code, toAirport.code)) return false;
+    if (departDate && !isDepartDateInSalePeriod(departDate, s.travelPeriod)) return false;
+    return true;
   });
 
-  const expandCityAliases = (ap: AirportNode, place: PlacePoint): string[] => {
-    const keys = [
-      place.name,
-      ap.shortName,
-      ap.prefecture.replace(/[都道府県]$/, ''),
-    ];
-    if (ap.code === 'HND') keys.push('羽田', '東京');
-    if (ap.code === 'NRT') keys.push('成田', '千葉', '東京');
-    if (ap.code === 'ITM') keys.push('伊丹', '大阪', '関西');
-    if (ap.code === 'KIX') keys.push('関空', '関西空港', '大阪', '関西');
-    if (ap.code === 'UKB') keys.push('神戸');
-    if (ap.code === 'NGO' || ap.code === 'NKM') keys.push('名古屋', '中部', '小牧');
-    if (ap.code === 'CTS') keys.push('札幌', '新千歳');
-    if (ap.code === 'OKA') keys.push('沖縄', '那覇');
-    return keys.filter(Boolean);
-  };
+  if (activeFlightSales.length === 0) return null;
 
-  const fromKeys = expandCityAliases(fromAirport, fromPlace);
-  const toKeys = expandCityAliases(toAirport, toPlace);
+  const fromKeys = expandAirportCityAliases(fromAirport, fromPlace);
+  const toKeys = expandAirportCityAliases(toAirport, toPlace);
 
-  const matchCity = (text: string, keys: string[], ap: AirportNode) => {
-    if (text.includes('成田') && ap.code !== 'NRT') return false;
-    if (text.includes('羽田') && ap.code !== 'HND') return false;
-    if (text.includes('伊丹') && ap.code !== 'ITM') return false;
-    if (text.includes('関空') && ap.code !== 'KIX') return false;
-    return keys.some((k) => k && (text.includes(k) || k.includes(text)));
+  const sortByPriority = (a: TravelSale, b: TravelSale) => {
+    const statusOrder = (s: TravelSale) => {
+      const st = getSaleStatus(s, nowMs);
+      if (st === 'live') return 0;
+      if (st === 'upcoming') return 1;
+      return 2;
+    };
+    const sa = statusOrder(a);
+    const sb = statusOrder(b);
+    if (sa !== sb) return sa - sb;
+    return (a.minPriceYen ?? 99999) - (b.minPriceYen ?? 99999);
   };
 
   const routeExact = activeFlightSales
     .filter((s) =>
       s.featuredRoutes.some(
         (r) =>
-          (matchCity(r.from, fromKeys, fromAirport) && matchCity(r.to, toKeys, toAirport)) ||
-          (matchCity(r.from, toKeys, toAirport) && matchCity(r.to, fromKeys, fromAirport))
+          (matchAirportCityText(r.from, fromKeys, fromAirport) &&
+            matchAirportCityText(r.to, toKeys, toAirport)) ||
+          (matchAirportCityText(r.from, toKeys, toAirport) &&
+            matchAirportCityText(r.to, fromKeys, fromAirport))
       )
     )
-    .sort((a, b) => (a.minPriceYen ?? 99999) - (b.minPriceYen ?? 99999));
+    .sort(sortByPriority);
 
-  return routeExact[0] ?? null;
+  if (routeExact.length > 0) return routeExact[0];
+
+  const hubMatches = activeFlightSales
+    .filter(
+      (s) =>
+        s.departureHubs.includes('全国') ||
+        s.departureHubs.some((h) => fromKeys.some((k) => h.includes(k) || k.includes(h)))
+    )
+    .sort(sortByPriority);
+
+  return hubMatches[0] ?? activeFlightSales.sort(sortByPriority)[0] ?? null;
+}
+
+/** 該当新幹線・特急ルートに適合する早特・トクだ値セール情報を抽出 */
+function findMatchedRailSale(
+  fromSt: RailStationNode,
+  toSt: RailStationNode,
+  sales: TravelSale[],
+  nowMs: number
+): TravelSale | null {
+  const railSales = sales.filter((s) => {
+    if (s.category !== 'shinkansen') return false;
+    if (s.saleEnd && new Date(s.saleEnd).getTime() < nowMs) return false;
+    return true;
+  });
+  if (railSales.length === 0) return null;
+
+  const isEastNorth = /東北|秋田|山形|上越|北陸|北海道/.test(fromSt.line + toSt.line);
+  const preferredId = isEastNorth ? 'jr-ekinet-tokudane' : 'jr-ex-hayatoku';
+  return railSales.find((s) => s.id.includes(preferredId)) ?? railSales[0] ?? null;
+}
+
+/** 該当高速バス区間・乗車時期に適合するセール情報を抽出 */
+function findMatchedBusSale(
+  sales: TravelSale[],
+  departDate: string,
+  nowMs: number
+): TravelSale | null {
+  return (
+    sales.find((s) => {
+      if (s.category !== 'bus') return false;
+      if (s.saleEnd && new Date(s.saleEnd).getTime() < nowMs) return false;
+      if (departDate && !isDepartDateInSalePeriod(departDate, s.travelPeriod)) return false;
+      return true;
+    }) ?? null
+  );
 }
 
 /**
@@ -227,6 +466,12 @@ export function calculateHubTransportEstimates(
 ): TransportEstimate[] {
   const tripFactor = query.roundTrip ? 2 : 1;
   const people = Math.max(1, query.people);
+  const todayJst = getTodayJstYmd(nowMs);
+  const safeDepartDate = /^\d{4}-\d{2}-\d{2}$/.test(query.departDate)
+    ? query.departDate
+    : addDaysYmd(todayJst, 35);
+  const daysUntilDepart = Math.max(0, diffDaysYmd(todayJst, safeDepartDate));
+  const season = getSeasonFactor(safeDepartDate);
   const directKm = Math.max(10, calcDistanceKm(fromPlace, toPlace));
   const directRoadKm = Math.max(15, Math.round(directKm * 1.28));
 
@@ -341,7 +586,7 @@ export function calculateHubTransportEstimates(
   const flightAllowed =
     hasDirectAir && (airKm >= 230 || involvesOkinawa || involvesHokkaidoCross);
   const matchedSale = flightAllowed
-    ? findMatchedFlightSale(fromPlace, toPlace, fromAp, toAp, sales, nowMs)
+    ? findMatchedFlightSale(fromPlace, toPlace, fromAp, toAp, sales, nowMs, safeDepartDate)
     : null;
 
   let flightEstimate: TransportEstimate;
@@ -398,7 +643,7 @@ export function calculateHubTransportEstimates(
       airKm,
       fromAp.code,
       toAp.code,
-      query.departDate,
+      safeDepartDate,
       nowMs
     );
     const lccAlt = findAlternativeLccFlightPair(
@@ -425,13 +670,126 @@ export function calculateHubTransportEstimates(
       Number.isFinite(actualFlightTotalYen) &&
       actualFlightTotalYen > 0;
 
-    // 確定実価格が入力されている場合はその値で比較し、未入力時はセール上書きなしの通常実勢相場を算出
+    // 確定実価格が入力されている場合はその値で比較し、未入力時は指定日連動の実勢相場を算出
     const perPersonMin = hasActualPrice
       ? Math.round(actualFlightTotalYen! / people)
       : market.minOneWay * tripFactor;
     const perPersonMax = market.maxOneWay * tripFactor;
     const totalMin = hasActualPrice ? Math.round(actualFlightTotalYen!) : perPersonMin * people;
     const totalMax = hasActualPrice ? undefined : perPersonMax * people;
+    const regularTotalCandidate = market.regularOneWay * tripFactor * people;
+    const regularTotalPriceYen =
+      !hasActualPrice && daysUntilDepart >= 21 && regularTotalCandidate - totalMin >= 1000
+        ? regularTotalCandidate
+        : undefined;
+
+    const fromKeys = expandAirportCityAliases(fromAp, fromPlace);
+    const toKeys = expandAirportCityAliases(toAp, toPlace);
+    const saleOneWay = matchedSale
+      ? getFlightSaleRoutePrice(matchedSale, fromKeys, toKeys, fromAp, toAp) ?? 7700
+      : null;
+    const saleTotalEst = saleOneWay !== null ? saleOneWay * tripFactor * people : null;
+    const saleSavingsYen =
+      saleTotalEst !== null ? Math.max(0, totalMin - saleTotalEst) : 0;
+
+    let flightAdvice: BookingAdvice;
+    if (daysUntilDepart <= 13) {
+      flightAdvice = {
+        action: 'buy_now',
+        verdictBadge: '通常価格・今すぐ確保',
+        tileShortBadge: '今確保',
+        headline: '直前・通常運賃帯。セールを待たず今すぐ予約が最安',
+        reason: `出発まであと${daysUntilDepart}日のためタイムセール対象外です。直前ほど運賃上昇・満席になりやすいため、今のうちに確保するのが安全です。`,
+      };
+    } else if (matchedSale && getSaleStatus(matchedSale, nowMs) === 'live') {
+      const endLabel = matchedSale.saleEnd ? `${formatIsoMdHmJst(matchedSale.saleEnd)}まで` : '期間限定';
+      flightAdvice = {
+        action: 'sale_live',
+        verdictBadge: 'セール開催中・今が買い時',
+        tileShortBadge: 'セール中',
+        headline: `${matchedSale.carrierName}セール実施中！（片道${formatYen(saleOneWay!)}〜）`,
+        reason: `${endLabel}販売中。数席限定の枠が残っていれば通常相場より約${formatYen(saleSavingsYen)}安くなるため、まず公式セール確認がおすすめです。`,
+        estimatedSavingsYen: saleSavingsYen > 0 ? saleSavingsYen : undefined,
+        nextTimingLabel: `販売期間: ${formatSaleDateRange(matchedSale.saleStart, matchedSale.saleEnd)}`,
+        nextTimingUrl: matchedSale.officialUrl,
+      };
+    } else if (
+      matchedSale &&
+      getSaleStatus(matchedSale, nowMs) === 'upcoming' &&
+      matchedSale.saleStart &&
+      daysUntilDepart >= 21
+    ) {
+      const startHm = formatIsoMdHmJst(matchedSale.saleStart);
+      const daysToSale = Math.max(0, diffDaysYmd(todayJst, matchedSale.saleStart.slice(0, 10)));
+      if (season.type === 'peak') {
+        flightAdvice = {
+          action: 'buy_early',
+          verdictBadge: '繁忙期は早割確保推奨',
+          tileShortBadge: '早割時',
+          headline: `連休ピーク期のため早割確保推奨（参考: ${matchedSale.carrierName} ${startHm}開始）`,
+          reason: `GW・お盆・年末年始はセール対象外・即完売が多いため早割確保が安全です。念のため${startHm}開始のセール通知も登録できます。`,
+          nextTimingLabel: `セール開始予定: ${startHm}（あと${daysToSale}日）`,
+          nextTimingIso: matchedSale.saleStart,
+          nextTimingTitle: `【セール開始】${matchedSale.carrierName} ${matchedSale.title}`,
+          nextTimingUrl: matchedSale.officialUrl,
+        };
+      } else {
+        flightAdvice = {
+          action: 'wait_sale',
+          verdictBadge: '今は待ってセール狙い',
+          tileShortBadge: 'セール待',
+          headline: `今は契約せず、${startHm}の${matchedSale.carrierName}セール待ちがお得`,
+          reason: `あと${daysToSale}日で片道${formatYen(saleOneWay!)}〜のセールが開始予定。通常相場より約${formatYen(saleSavingsYen)}安くなる見込みのため、開始通知を登録して待つのがおすすめです。`,
+          estimatedSavingsYen: saleSavingsYen > 0 ? saleSavingsYen : undefined,
+          nextTimingLabel: `セール開始: ${startHm}（あと${daysToSale}日）`,
+          nextTimingIso: matchedSale.saleStart,
+          nextTimingTitle: `【セール開始】${matchedSale.carrierName} ${matchedSale.title}`,
+          nextTimingUrl: matchedSale.officialUrl,
+        };
+      }
+    } else if (daysUntilDepart >= 55) {
+      if (season.type === 'peak') {
+        flightAdvice = {
+          action: 'buy_early',
+          verdictBadge: '繁忙期は早割確保推奨',
+          tileShortBadge: '早割時',
+          headline: '連休ピークはセール除外が多いため、早割75/55で今確保が安全',
+          reason: 'GW・お盆・年末年始はタイムセール対象外や争奪戦になりやすいため、早割帯のうちに予約する方が結果的に安くなりやすいです。',
+        };
+      } else {
+        const nextKyun = getNextAnaKyunSale(nowMs);
+        const targetSaleTotal = (market.tier === 'lcc' ? 5000 : 7700) * tripFactor * people;
+        const estSave = Math.max(2000, totalMin - targetSaleTotal);
+        flightAdvice = {
+          action: 'wait_sale',
+          verdictBadge: '今は待ってセール狙い',
+          tileShortBadge: 'セール待',
+          headline: `2ヶ月以上先のため今すぐ通常契約せず、次回セール待ち（${nextKyun.label}頃〜）がおすすめ`,
+          reason: `出発まであと${daysUntilDepart}日あります。毎月のANAにキュン！（次回 ${nextKyun.label}）やJAL・LCCタイムセール（出発2〜3ヶ月前）で片道6,600〜8,500円前後まで下がる可能性が高いため、通常契約は待ってセールを狙うのがお得です。`,
+          estimatedSavingsYen: estSave,
+          nextTimingLabel: `次回定期セール目安: ${nextKyun.label}（あと${nextKyun.daysUntil}日）`,
+          nextTimingIso: nextKyun.iso,
+          nextTimingTitle: '【定期セール】ANAにキュン！毎月29日国内線セール確認',
+          nextTimingUrl: 'https://www.ana.co.jp/ja/jp/mycampaign/',
+        };
+      }
+    } else if (daysUntilDepart >= 28) {
+      flightAdvice = {
+        action: 'buy_early',
+        verdictBadge: '早割で今のうち確保',
+        tileShortBadge: '早割時',
+        headline: '早割45/28の割引価格帯。28日前を切る前に確保がおすすめ',
+        reason: `出発まであと${daysUntilDepart}日。28日前を過ぎると運賃が大きく上がるため、目立ったタイムセール予定がなければ早割での確保が有利です。`,
+      };
+    } else {
+      flightAdvice = {
+        action: 'buy_now',
+        verdictBadge: '早めの確保推奨',
+        tileShortBadge: '今確保',
+        headline: '早割28は締切済み。直前値上がり前に確保が安全',
+        reason: `出発まであと${daysUntilDepart}日のため割引枠が限られています。残席減少による値上がり前の予約がおすすめです。`,
+      };
+    }
 
     const modeTitle =
       market.tier === 'fsc_only'
@@ -458,17 +816,21 @@ export function calculateHubTransportEstimates(
           ? `Googleフライト等 実価格反映中（1人あたり ${formatYen(perPersonMin)}）`
           : 'Googleフライト等で確認した実価格で比較中'
         : people > 1
-        ? `通常実勢相場 1人 ${formatYen(perPersonMin)}〜（${fromAp.code} ⇄ ${toAp.code}）`
-        : '通常買える早割〜直前運賃の実勢相場目安',
+        ? `${market.priceTierLabel} 1人 ${formatYen(perPersonMin)}〜（${fromAp.code} ⇄ ${toAp.code}）`
+        : `${market.priceTierLabel}（${fromAp.code} ⇄ ${toAp.code} の指定日相場目安）`,
       routeSummary: `${fromAp.name} (${fromAp.code}) ⇄ ${toAp.name} (${toAp.code})`,
       lastMileNote: `出発側: ${fromPlace.name}→${fromAp.shortName}空港(約${hubs.fromAirport.accessMinutes}分) / 到着側: ${toAp.shortName}空港→${toPlace.name}(約${hubs.toAirport.accessMinutes}分)`,
       pricingBasisLabel: market.pricingBasisLabel,
+      daysUntilDepart,
+      priceTierLabel: hasActualPrice ? '実価格反映中' : market.priceTierLabel,
+      regularTotalPriceYen,
+      bookingAdvice: flightAdvice,
       isActualPrice: hasActualPrice,
       lccAlternativePair,
       highlights: [
         hasActualPrice
-          ? `通常相場目安 ${formatYen(market.minOneWay * tripFactor * people)}〜（実価格で上書き比較中）`
-          : `通常相場目安 ${formatYen(market.minOneWay)}〜${formatYen(market.maxOneWay)}/片道`,
+          ? `指定日相場目安 ${formatYen(market.minOneWay * tripFactor * people)}〜（実価格で上書き比較中）`
+          : `指定日相場目安 ${formatYen(market.minOneWay)}〜${formatYen(market.maxOneWay)}/片道`,
         `空港間距離 約${Math.round(airKm)}km（フライト+検査 約${formatDuration(airMinutes)}）`,
       ],
       matchedSale,
@@ -501,15 +863,117 @@ export function calculateHubTransportEstimates(
   } else {
     const railKm = Math.max(10, calcDistanceKm(fromSt, toSt));
     const bothShinkansen = fromSt.isShinkansen && toSt.isShinkansen;
+    const isEastNorth = /東北|秋田|山形|上越|北陸|北海道/.test(fromSt.line + toSt.line);
+    const earlyBrandName = isEastNorth ? 'えきねっとトクだ値' : 'EX早特21/28（スマートEX）';
+    const earlyBrandUrl = isEastNorth
+      ? 'https://www.eki-net.com/top/tokudane/'
+      : 'https://smart-ex.jp/';
+
     const baseRailOneWay = Math.min(
       29500,
       Math.max(1600, Math.round((1500 + railKm * 23.5) / 100) * 100)
     );
-    const discountedRailOneWay = Math.round((baseRailOneWay * 0.85) / 100) * 100;
-    const perPersonMin = discountedRailOneWay * tripFactor;
-    const perPersonMax = baseRailOneWay * tripFactor;
+    const seasonAdd = season.type === 'peak' ? 400 : season.type === 'weekend' ? 200 : 0;
+    const regularOneWay = baseRailOneWay + seasonAdd;
+    const regularTotal = regularOneWay * tripFactor * people;
+
+    const releaseDateStr = subtractMonthsJrRule(safeDepartDate, 1);
+    const preDateStr = addDaysYmd(releaseDateStr, -7);
+    const releaseAtIso = `${releaseDateStr}T10:00:00+09:00`;
+    const preAtIso = `${preDateStr}T14:00:00+09:00`;
+    const releaseAtMs = new Date(releaseAtIso).getTime();
+    const preAtMs = new Date(preAtIso).getTime();
+    const daysUntilRelease = Math.max(0, diffDaysYmd(todayJst, releaseDateStr));
+    const isBeforeRelease = daysUntilDepart >= 31 && releaseAtMs > nowMs;
+
+    let minRailOneWay: number;
+    let maxRailOneWay: number = regularOneWay;
+    let railTierLabel: string;
+    let railBasisLabel: string;
+    let railAdvice: BookingAdvice;
+    const matchedRailSale =
+      daysUntilDepart >= 14 ? findMatchedRailSale(fromSt, toSt, sales, nowMs) : null;
+
+    if (daysUntilDepart <= 6) {
+      minRailOneWay = Math.max(1600, regularOneWay - 200);
+      railTierLabel = '通常指定席価格（早特締切）';
+      railBasisLabel = `あと${daysUntilDepart}日（早特締切・通常指定席） / ${season.label}`;
+      railAdvice = {
+        action: 'buy_now',
+        verdictBadge: '通常価格・今すぐ予約',
+        tileShortBadge: '通常価格',
+        headline: '早特は締切済み。通常指定席での予約が必要です',
+        reason: `乗車まであと${daysUntilDepart}日のため早特割引は終了しています。希望時間帯の窓側席から埋まるため、今すぐ確保が確実です。`,
+      };
+    } else if (daysUntilDepart <= 13) {
+      minRailOneWay = roundTo100(regularOneWay * 0.94);
+      railTierLabel = '準早特〜通常価格';
+      railBasisLabel = `あと${daysUntilDepart}日（早特14締切・通常中心） / ${season.label}`;
+      railAdvice = {
+        action: 'buy_now',
+        verdictBadge: '早めの確保推奨',
+        tileShortBadge: '今確保',
+        headline: '大幅早特（14〜21日前）は終了。今すぐ予約がおすすめ',
+        reason: `トクだ値14やEX早特21は締切済みです。直前になって安くなる割引はないため、今のうちに予約するのが安心です。`,
+      };
+    } else if (daysUntilDepart <= 20) {
+      minRailOneWay = roundTo100(regularOneWay * (season.type === 'peak' ? 0.93 : 0.87));
+      railTierLabel = '早特14 割引価格';
+      railBasisLabel = `あと${daysUntilDepart}日（早特14適用帯） / ${season.label}`;
+      const savings = Math.max(0, regularTotal - minRailOneWay * tripFactor * people);
+      railAdvice = {
+        action: 'buy_early',
+        verdictBadge: '早特受付中・今が買い時',
+        tileShortBadge: '早特時',
+        headline: `${earlyBrandName}の締切間近！通常より約${formatYen(savings)}安く今予約がお得`,
+        reason: `出発14日前を切ると通常指定席（${formatYen(regularTotal)}）に戻ります。割引席数には限りがあるため、今のうちの予約がおすすめです。`,
+        estimatedSavingsYen: savings > 0 ? savings : undefined,
+        nextTimingUrl: earlyBrandUrl,
+      };
+    } else if (!isBeforeRelease) {
+      minRailOneWay = roundTo100(regularOneWay * (season.type === 'peak' ? 0.9 : 0.82));
+      railTierLabel = '早特21/28 割引価格';
+      railBasisLabel = `あと${daysUntilDepart}日（発売中・早特21/28帯） / ${season.label}`;
+      const savings = Math.max(0, regularTotal - minRailOneWay * tripFactor * people);
+      railAdvice = {
+        action: 'buy_early',
+        verdictBadge: '早特受付中・今が買い時',
+        tileShortBadge: '早特時',
+        headline: `発売中＆${earlyBrandName}が狙えるベスト期間！今すぐ予約がお得`,
+        reason: `通常指定席より約${formatYen(savings)}安くなる早特が利用可能な時期です。早特枠は先着で埋まるため早めの予約がおすすめです。`,
+        estimatedSavingsYen: savings > 0 ? savings : undefined,
+        nextTimingUrl: earlyBrandUrl,
+      };
+    } else {
+      minRailOneWay = roundTo100(regularOneWay * (season.type === 'peak' ? 0.9 : 0.8));
+      railTierLabel = '発売前（早特見込み価格）';
+      railBasisLabel = `あと${daysUntilDepart}日（発売前・${formatShortMd(releaseDateStr)} 10:00発売） / ${season.label}`;
+      const savings = Math.max(0, regularTotal - minRailOneWay * tripFactor * people);
+      const notifyPre = preAtMs > nowMs;
+      railAdvice = {
+        action: 'wait_release',
+        verdictBadge: '発売開始待ち（予約前）',
+        tileShortBadge: '発売待',
+        headline: `まだ発売前！${formatShortMd(preDateStr)} 14:00事前申込・${formatShortMd(releaseDateStr)} 10:00発売待ち`,
+        reason: `JR指定席は1ヶ月前10:00発売（あと${daysUntilRelease}日）。まだ購入できないため、事前申込・発売開始に合わせて${earlyBrandName}を狙うと通常より約${formatYen(savings)}お得です。`,
+        estimatedSavingsYen: savings > 0 ? savings : undefined,
+        nextTimingLabel: notifyPre
+          ? `事前申込開始: ${formatShortMd(preDateStr)} 14:00`
+          : `一般発売開始: ${formatShortMd(releaseDateStr)} 10:00`,
+        nextTimingIso: notifyPre ? preAtIso : releaseAtIso,
+        nextTimingTitle: notifyPre
+          ? `【新幹線事前申込】${fromSt.name}→${toSt.name}（${earlyBrandName}狙い）`
+          : `【新幹線10時打ち】${fromSt.name}→${toSt.name} 指定席発売開始`,
+        nextTimingUrl: earlyBrandUrl,
+      };
+    }
+
+    const perPersonMin = minRailOneWay * tripFactor;
+    const perPersonMax = maxRailOneWay * tripFactor;
     const totalMin = perPersonMin * people;
     const totalMax = perPersonMax * people;
+    const railRegularDisplay =
+      daysUntilDepart >= 14 && regularTotal - totalMin >= 1000 ? regularTotal : undefined;
     const speedKmh = bothShinkansen ? 210 : 125;
     const rideMinutes = Math.round((railKm * 1.12 / speedKmh) * 60 + (bothShinkansen ? 18 : 35));
     const totalMinutes =
@@ -525,18 +989,25 @@ export function calculateHubTransportEstimates(
       perPersonPriceMaxYen: perPersonMax,
       durationMinutes: totalMinutes,
       durationLabel: formatDuration(totalMinutes),
-      headline: `${formatYen(totalMin)}〜${formatYen(totalMax)}`,
+      headline:
+        totalMin === totalMax ? formatYen(totalMin) : `${formatYen(totalMin)}〜${formatYen(totalMax)}`,
       subline:
         people > 1
-          ? `1人あたり ${formatYen(perPersonMin)}〜（早特〜通常指定席）`
-          : '1ヶ月前10:00発売・事前申込はさらに7日前から',
+          ? `${railTierLabel} 1人あたり ${formatYen(perPersonMin)}〜`
+          : `${railTierLabel}（${formatShortMd(releaseDateStr)} 10:00発売対象）`,
       routeSummary: `${fromSt.name} ⇄ ${toSt.name}`,
       lastMileNote: `出発側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 到着側: ${toSt.name}→${toPlace.name}(約${hubs.toStation.accessMinutes}分)`,
+      pricingBasisLabel: railBasisLabel,
+      daysUntilDepart,
+      priceTierLabel: railTierLabel,
+      regularTotalPriceYen: railRegularDisplay,
+      bookingAdvice: railAdvice,
+      matchedSale: matchedRailSale,
       highlights: [
         `${fromSt.line.split('・')[0]} ⇄ ${toSt.line.split('・')[0]}`,
-        `早特・EX早特目安 ${formatYen(discountedRailOneWay)}〜/片道`,
+        `指定日片道目安 ${formatYen(minRailOneWay)}${minRailOneWay !== maxRailOneWay ? `〜${formatYen(maxRailOneWay)}` : ''}/片道`,
       ],
-      cautionNote: '繁忙期は通常期＋200〜400円変動。駅からのバス・在来線運賃は別途',
+      cautionNote: '繁忙期は指定席＋200〜400円変動。駅からのバス・在来線運賃は別途',
     };
   }
 
@@ -580,18 +1051,113 @@ export function calculateHubTransportEstimates(
       ],
     };
   } else {
-    const busMinOneWay = Math.min(
+    const baseBusMinOneWay = Math.min(
       11500,
       Math.max(1800, Math.round((1300 + busRoadKm * 9.5) / 100) * 100)
     );
-    const busMaxOneWay = Math.min(
+    const baseBusMaxOneWay = Math.min(
       16500,
-      Math.max(busMinOneWay + 2000, Math.round((2400 + busRoadKm * 15.5) / 100) * 100)
+      Math.max(baseBusMinOneWay + 2000, Math.round((2400 + busRoadKm * 15.5) / 100) * 100)
     );
+    const busSeasonMul = season.type === 'peak' ? 1.38 : season.type === 'weekend' ? 1.16 : 1.0;
+    const regularBusOneWay = roundTo100(baseBusMinOneWay * 1.25 * busSeasonMul);
+    const regularBusTotal = regularBusOneWay * tripFactor * people;
+
+    const willerDateStr = subtractMonthsJrRule(safeDepartDate, 2);
+    const jrBusDateStr = addDaysYmd(subtractMonthsJrRule(safeDepartDate, 1), -1);
+    const willerAtIso = `${willerDateStr}T10:00:00+09:00`;
+    const willerAtMs = new Date(willerAtIso).getTime();
+    const daysUntilWiller = Math.max(0, diffDaysYmd(todayJst, willerDateStr));
+    const isBusBeforeRelease = daysUntilDepart >= 61 && willerAtMs > nowMs;
+
+    let busMinOneWay: number;
+    let busMaxOneWay: number;
+    let busTierLabel: string;
+    let busBasisLabel: string;
+    let busAdvice: BookingAdvice;
+    const matchedBusSale =
+      daysUntilDepart >= 14 ? findMatchedBusSale(sales, safeDepartDate, nowMs) : null;
+
+    if (daysUntilDepart <= 6) {
+      busMinOneWay = roundTo100(baseBusMinOneWay * 1.25 * busSeasonMul);
+      busMaxOneWay = Math.max(
+        busMinOneWay + 2000,
+        roundTo100(baseBusMaxOneWay * 1.2 * busSeasonMul)
+      );
+      busTierLabel = '直前・通常価格';
+      busBasisLabel = `あと${daysUntilDepart}日（早割締切・直前運賃帯） / ${season.label}`;
+      busAdvice = {
+        action: 'buy_now',
+        verdictBadge: '通常価格・今すぐ確保',
+        tileShortBadge: '今確保',
+        headline: '早割終了＆直前値上がり帯。空席があるうちに確保推奨',
+        reason: `出発まであと${daysUntilDepart}日は直前変動で運賃が上がりやすく、3列独立シート等から順に満席になります。`,
+      };
+    } else if (daysUntilDepart <= 20) {
+      busMinOneWay = roundTo100(baseBusMinOneWay * 1.06 * busSeasonMul);
+      busMaxOneWay = Math.max(
+        busMinOneWay + 2000,
+        roundTo100(baseBusMaxOneWay * 1.06 * busSeasonMul)
+      );
+      busTierLabel = '通常〜準早割価格';
+      busBasisLabel = `あと${daysUntilDepart}日（準早割〜通常帯） / ${season.label}`;
+      busAdvice = {
+        action: 'buy_now',
+        verdictBadge: '値上がり前に確保',
+        tileShortBadge: '今確保',
+        headline: '早割枠が減少中。直前値上がり前の予約がおすすめ',
+        reason: `出発日が近づくほど段階的に値上がりする傾向があるため、予定が決まっていれば早めの予約が安心です。`,
+      };
+    } else if (!isBusBeforeRelease) {
+      busMinOneWay = roundTo100(baseBusMinOneWay * 0.82 * busSeasonMul);
+      busMaxOneWay = Math.max(
+        busMinOneWay + 2000,
+        roundTo100(baseBusMaxOneWay * 0.92 * busSeasonMul)
+      );
+      busTierLabel = '早割適用価格';
+      busBasisLabel = `あと${daysUntilDepart}日（早割ベスト帯） / ${season.label}`;
+      const savings = Math.max(0, regularBusTotal - busMinOneWay * tripFactor * people);
+      const isBusSaleLive = matchedBusSale && getSaleStatus(matchedBusSale, nowMs) === 'live';
+      busAdvice = {
+        action: isBusSaleLive ? 'sale_live' : 'buy_early',
+        verdictBadge: isBusSaleLive ? '早割セール実施中' : '早割受付中・今が買い時',
+        tileShortBadge: isBusSaleLive ? 'セール中' : '早割時',
+        headline: `早割で直前通常より約${formatYen(savings)}お得！今が予約の狙い目`,
+        reason: isBusSaleLive
+          ? `${matchedBusSale!.carrierName}で早割企画が公開中。人気座席ランクは早割から埋まるため、今のうちに予約するのがベストです。`
+          : `WILLERやJR高速バスの早割枠が予約可能な時期です。直前になると段階的に高くなるため早めの確保がお得です。`,
+        estimatedSavingsYen: savings > 0 ? savings : undefined,
+        nextTimingUrl: matchedBusSale?.officialUrl ?? 'https://travel.willer.co.jp/',
+      };
+    } else {
+      busMinOneWay = roundTo100(baseBusMinOneWay * 0.78 * busSeasonMul);
+      busMaxOneWay = Math.max(
+        busMinOneWay + 2000,
+        roundTo100(baseBusMaxOneWay * 0.88 * busSeasonMul)
+      );
+      busTierLabel = '発売前（早割見込み価格）';
+      busBasisLabel = `あと${daysUntilDepart}日（発売前・WILLER ${formatShortMd(willerDateStr)}頃発売） / ${season.label}`;
+      const savings = Math.max(0, regularBusTotal - busMinOneWay * tripFactor * people);
+      busAdvice = {
+        action: 'wait_release',
+        verdictBadge: '発売開始待ちが最安',
+        tileShortBadge: '発売待',
+        headline: `今は待って、${formatShortMd(willerDateStr)}頃のWILLER発売・早割枠を狙うのがお得`,
+        reason: `主要高速バスは2ヶ月前（WILLERあと${daysUntilWiller}日）・1ヶ月と1日前（JRバス ${formatShortMd(jrBusDateStr)} 10:00）から発売開始。発売直後の早割枠なら通常より約${formatYen(savings)}安くなります。`,
+        estimatedSavingsYen: savings > 0 ? savings : undefined,
+        nextTimingLabel: `WILLER発売目安: ${formatShortMd(willerDateStr)} 10:00（あと${daysUntilWiller}日）`,
+        nextTimingIso: willerAtIso,
+        nextTimingTitle: `【予約開始】WILLER高速バス発売開始（${fromBus.city}→${toBus.city}）`,
+        nextTimingUrl: 'https://travel.willer.co.jp/',
+      };
+    }
+
     const perPersonMin = busMinOneWay * tripFactor;
     const perPersonMax = busMaxOneWay * tripFactor;
     const totalMin = perPersonMin * people;
     const totalMax = perPersonMax * people;
+    const busRegularDisplay =
+      daysUntilDepart >= 21 && regularBusTotal - totalMin >= 1000 ? regularBusTotal : undefined;
     const busMinutes =
       Math.round((busRoadKm / 65) * 60 + 20) +
       hubs.fromBusHub.accessMinutes +
@@ -610,10 +1176,16 @@ export function calculateHubTransportEstimates(
       headline: `${formatYen(totalMin)}〜${formatYen(totalMax)}`,
       subline:
         people > 1
-          ? `1人あたり ${formatYen(perPersonMin)}〜（早割〜通常）`
-          : 'バスターミナル間の早割〜通常運賃目安',
+          ? `${busTierLabel} 1人 ${formatYen(perPersonMin)}〜`
+          : `${busTierLabel}（ターミナル間目安）`,
       routeSummary: `${fromBus.name} ⇄ ${toBus.name}`,
       lastMileNote: `出発側: ${fromPlace.name}→${fromBus.city}(約${hubs.fromBusHub.accessMinutes}分) / 到着側: ${toBus.city}→${toPlace.name}(約${hubs.toBusHub.accessMinutes}分)`,
+      pricingBasisLabel: busBasisLabel,
+      daysUntilDepart,
+      priceTierLabel: busTierLabel,
+      regularTotalPriceYen: busRegularDisplay,
+      bookingAdvice: busAdvice,
+      matchedSale: matchedBusSale,
       highlights: [
         busRoadKm >= 380 ? '夜行便なら現地1泊分の宿代を節約可能' : '乗り換えなしで中心部へ直行',
         'WILLERは2ヶ月前 / JRバスは1ヶ月と1日前10:00発売',

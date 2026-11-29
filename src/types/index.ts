@@ -206,6 +206,26 @@ export interface CarCostBreakdown {
   fuelUnitLabel: string;
 }
 
+export type BookingAdviceAction =
+  | 'buy_now' // 短納期・通常運賃帯：待たずに今すぐ確保推奨
+  | 'buy_early' // 早割受付中：枠が埋まる前に今すぐ予約がベスト
+  | 'sale_live' // セール開催中：今すぐセール確認が狙い目
+  | 'wait_sale' // セール開始待ち：今は通常契約せずセール開始を待つのがお得
+  | 'wait_release'; // 予約開始前：発売開始・事前申込を待つ
+
+export interface BookingAdvice {
+  action: BookingAdviceAction;
+  verdictBadge: string;
+  tileShortBadge: string;
+  headline: string;
+  reason: string;
+  estimatedSavingsYen?: number;
+  nextTimingLabel?: string;
+  nextTimingIso?: string;
+  nextTimingTitle?: string;
+  nextTimingUrl?: string;
+}
+
 export interface TransportEstimate {
   mode: TransportMode;
   label: string;
@@ -232,6 +252,10 @@ export interface TransportEstimate {
   } | null;
   isActualPrice?: boolean;
   pricingBasisLabel?: string;
+  daysUntilDepart?: number;
+  priceTierLabel?: string;
+  regularTotalPriceYen?: number;
+  bookingAdvice?: BookingAdvice;
   lccAlternativePair?: {
     fromCode: string;
     fromName: string;
