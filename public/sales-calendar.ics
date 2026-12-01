@@ -9,23 +9,218 @@ X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:sale-ana-kyun-2026-11@travel-route-hub
-DTSTAMP:20261129T115419Z
-DTSTART:20261128T150000Z
-DTEND:20261128T153000Z
-SUMMARY:【セール開始】ANA（全日空） ANAにキュン！（毎月29日 感謝デー）国内線セール（¥7\,000〜）
-URL:https://www.ana.co.jp/ja/jp/mycampaign/
-LOCATION:https://www.ana.co.jp/ja/jp/mycampaign/
-DESCRIPTION:公式セールページ: https://www.ana.co.jp/ja/jp/mycampaign/\n対象期間: 2027年1月〜2月搭乗分（対象便限定）\n最安目安: ¥7\,000〜\n概要: 毎月29日0:00〜23:59限定の1日タイムセール。ANA SUPER VALUEセール運賃に加え、宿泊セット（ANAトラベラーズ）クーポンも同時配布。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+UID:sale-jr-tokai-hayatoku-yearend-newyear-2026-2027@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261105T000000Z
+DTEND:20261105T003000Z
+SUMMARY:【セール開始】JR東海・JR西日本・JR九州 EX早特☆期間限定セール！（¥7\,500〜）
+URL:https://smart-ex.jp/
+LOCATION:https://smart-ex.jp/
+DESCRIPTION:公式セールページ: https://smart-ex.jp/\n対象期間: 2026年12月25日～12月31日（上り）、2027年1月2日～1月4日（下り）\n最安目安: ¥7\,500〜\n概要: 年末年始期間の一部乗車日・方面を対象に、2名以上で東海道・山陽・九州新幹線がお得になるセール。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:【セール開始】ANA（全日空） ANAにキュン！（毎月29日 感謝デー）国内線セール（¥7\,000〜）（10分前）
+DESCRIPTION:【セール開始】JR東海・JR西日本・JR九州 EX早特☆期間限定セール！（¥7\,500〜）（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-jr-tokai-child-35-off-yearend-newyear-2026-2027@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261119T000000Z
+DTEND:20261119T003000Z
+SUMMARY:【セール開始】JR東海ツアーズ 東海道新幹線 子連れ35%割引 年末年始クーポン（EX会員）（¥8\,500〜）
+URL:https://www.jrtours.co.jp/
+LOCATION:https://www.jrtours.co.jp/
+DESCRIPTION:公式セールページ: https://www.jrtours.co.jp/\n対象期間: 2026年12月25日～12月31日（上り）、2027年1月2日～1月4日（下り）\n最安目安: ¥8\,500〜\n概要: EX会員限定、子連れで東海道新幹線片道プランが35%割引になるクーポン。年末は東京方面、年始は大阪方面が対象。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】JR東海ツアーズ 東海道新幹線 子連れ35%割引 年末年始クーポン（EX会員）（¥8\,500〜）（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-fda-blackfriday-members-2026@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261125T020000Z
+DTEND:20261125T023000Z
+SUMMARY:【セール開始】FDA ブラックフライデーセール メンバーズプライス運賃（¥5\,800〜）
+URL:https://www.fujidream.co.jp/campaign/blackfriday2026/
+LOCATION:https://www.fujidream.co.jp/campaign/blackfriday2026/
+DESCRIPTION:公式セールページ: https://www.fujidream.co.jp/campaign/blackfriday2026/\n対象期間: 2026-12-14T00:00:00+09:00～2027-02-28T23:59:59+09:00 ※年末年始除く\n最安目安: ¥5\,800〜\n概要: FDA会員限定の割引運賃。国内線全22路線が対象で、片道5\,800円から。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】FDA ブラックフライデーセール メンバーズプライス運賃（¥5\,800〜）（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-jal-itami-obihiro-new-route-2026-12-campaign@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261024T150000Z
+DTEND:20261024T153000Z
+SUMMARY:【セール開始】日本航空 JAL 伊丹＝帯広線 新規就航記念キャンペーン
+URL:https://www.jal.co.jp/jp/ja/dom/campaign/newroute_itami_hokkaido/
+LOCATION:https://www.jal.co.jp/jp/ja/dom/campaign/newroute_itami_hokkaido/
+DESCRIPTION:公式セールページ: https://www.jal.co.jp/jp/ja/dom/campaign/newroute_itami_hokkaido/\n対象期間: 2026-12-01T00:00:00+09:00〜2027-03-27T23:59:59+09:00\n概要: 2026年12月1日より新規就航する伊丹＝帯広線の就航記念キャンペーン。マイル山分けやクーポン。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】日本航空 JAL 伊丹＝帯広線 新規就航記念キャンペーン（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-solaseed-blackfriday-rentacar-2026@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261115T150000Z
+DTEND:20261115T153000Z
+SUMMARY:【セール開始】ソラシドエア BLACK FRIDAYレンタカーSALE
+URL:https://www.solaseedair.jp/campaign/
+LOCATION:https://www.solaseedair.jp/campaign/
+DESCRIPTION:公式セールページ: https://www.solaseedair.jp/campaign/\n対象期間: 2026-11-17～2027-03-27\n概要: ソラシドエア航空券の予約番号入力でレンタカーが最大55%OFF。九州エリア限定で乗り捨て料金半額キャンペーンも実施中！\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】ソラシドエア BLACK FRIDAYレンタカーSALE（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-fda-blackfriday-2026-extended@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261125T020000Z
+DTEND:20261125T023000Z
+SUMMARY:【セール開始】フジドリームエアラインズ BLACK FRIDAY 2026 11月のお得なプレミアムセール（¥6\,500〜）
+URL:https://www.fujidream.co.jp/campaign/
+LOCATION:https://www.fujidream.co.jp/campaign/
+DESCRIPTION:公式セールページ: https://www.fujidream.co.jp/campaign/\n対象期間: 2026-12-14～2027-02-28 (年末年始除く)\n最安目安: ¥6\,500〜\n概要: FDA会員限定の割引運賃「メンバーズプライス」や「ユース割」、航空券とホテルセットプランの「タイムセール」など、お得なプランが満載です。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】フジドリームエアラインズ BLACK FRIDAY 2026 11月のお得なプレミアムセール（¥6\,500〜）（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-jal-furusato-hiroshima-2026-12@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261125T150000Z
+DTEND:20261125T153000Z
+SUMMARY:【セール開始】日本航空 JALふるさと応援割「冬の広島へ」
+URL:https://www.jal.co.jp/jp/ja/dom/campaign/furusato_hiroshima/
+LOCATION:https://www.jal.co.jp/jp/ja/dom/campaign/furusato_hiroshima/
+DESCRIPTION:公式セールページ: https://www.jal.co.jp/jp/ja/dom/campaign/furusato_hiroshima/\n対象期間: 2026-12-01T00:00:00+09:00〜2027-03-10T23:59:59+09:00\n概要: 羽田・札幌発の広島行き航空券＋宿泊が1人10\,000円割引。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】日本航空 JALふるさと応援割「冬の広島へ」（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-rakuten-supersale-2026-winter@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261204T110000Z
+DTEND:20261204T113000Z
+SUMMARY:【セール開始】楽天トラベル 楽天トラベル スーパーSALE
+URL:https://travel.rakuten.co.jp/bus/coupon/
+LOCATION:https://travel.rakuten.co.jp/bus/coupon/
+DESCRIPTION:公式セールページ: https://travel.rakuten.co.jp/bus/coupon/\n対象期間: 2026-12-01T00:00:00+09:00〜2027-05-31T23:59:59+09:00\n概要: 高速バス最大1\,000円割引クーポン配布\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】楽天トラベル 楽天トラベル スーパーSALE（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-jal-itami-obihiro-new-route-2026-12@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261130T150000Z
+DTEND:20261130T153000Z
+SUMMARY:【セール開始】日本航空 JAL 伊丹＝帯広線 新規就航
+URL:https://www.jal.co.jp/
+LOCATION:https://www.jal.co.jp/
+DESCRIPTION:公式セールページ: https://www.jal.co.jp/\n対象期間: 2026-12-01T00:00:00+09:00〜\n概要: JALグループが伊丹＝帯広線を新規開設。約32年ぶりの定期便復活。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】日本航空 JAL 伊丹＝帯広線 新規就航（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-willer-blackfriday-2026@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261118T030000Z
+DTEND:20261118T033000Z
+SUMMARY:【セール開始】WILLER EXPRESS WILLERブラックフライデーセール
+URL:https://travel.willer.co.jp/campaign/blackfriday/
+LOCATION:https://travel.willer.co.jp/campaign/blackfriday/
+DESCRIPTION:公式セールページ: https://travel.willer.co.jp/campaign/blackfriday/\n対象期間: 公式サイトをご確認ください\n概要: 高速バス「WILLER EXPRESS」の対象路線が最大48%割引になるセール。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】WILLER EXPRESS WILLERブラックフライデーセール（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-fda-blackfriday-2026@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261125T020000Z
+DTEND:20261125T023000Z
+SUMMARY:【セール開始】フジドリームエアラインズ (FDA) FDA ブラックフライデーセール（¥5\,800〜）
+URL:https://www.fujidream.co.jp/campaign/blackfriday2026/
+LOCATION:https://www.fujidream.co.jp/campaign/blackfriday2026/
+DESCRIPTION:公式セールページ: https://www.fujidream.co.jp/campaign/blackfriday2026/\n対象期間: 2026年12月1日(火)～2027年2月28日(日)搭乗分 ※年末年始、3連休を除く\n最安目安: ¥5\,800〜\n概要: FDA会員限定割引運賃「メンバーズプライス」の販売に加え、飛行機＋ホテルの旅行商品タイムセールを実施。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】フジドリームエアラインズ (FDA) FDA ブラックフライデーセール（¥5\,800〜）（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-jal-kumamoto-campaign-2027-01@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261202T020000Z
+DTEND:20261202T023000Z
+SUMMARY:【セール開始】JAL（日本航空） くまもとみんなで行くばい！キャンペーン
+URL:https://www.jal.co.jp/jp/ja/dom/campaign/kumamoto-minna-de-ikubai/
+LOCATION:https://www.jal.co.jp/jp/ja/dom/campaign/kumamoto-minna-de-ikubai/
+DESCRIPTION:公式セールページ: https://www.jal.co.jp/jp/ja/dom/campaign/kumamoto-minna-de-ikubai/\n対象期間: 2027-01-06T00:00:00+09:00〜2027-03-31T23:59:59+09:00\n概要: 令和8年熊本地震からの復旧・復興を観光面から後押しするキャンペーン。JALの旅行商品が最大15\,000円割引。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】JAL（日本航空） くまもとみんなで行くばい！キャンペーン（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-jal-amami-5th-anniversary-timesale-2026-12@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261208T150000Z
+DTEND:20261208T153000Z
+SUMMARY:【セール開始】JAL（日本航空） 奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール
+URL:https://www.jal.co.jp/jp/ja/dom/campaign/amami-5th-anniversary/
+LOCATION:https://www.jal.co.jp/jp/ja/dom/campaign/amami-5th-anniversary/
+DESCRIPTION:公式セールページ: https://www.jal.co.jp/jp/ja/dom/campaign/amami-5th-anniversary/\n対象期間: 2027-01-05T00:00:00+09:00〜2027-03-27T23:59:59+09:00\n概要: 奄美群島の世界自然遺産登録5周年を記念したタイムセール。東京/羽田・大阪/伊丹・福岡・鹿児島と奄美大島を結ぶ直行便などが対象。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】JAL（日本航空） 奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-ana-kyun-2026-12@travel-route-hub
+DTSTAMP:20261201T125336Z
+DTSTART:20261228T150000Z
+DTEND:20261228T153000Z
+SUMMARY:【セール開始】ANA（全日空） ANAにキュン！（12月29日 感謝デー）国内線セール（¥7\,000〜）
+URL:https://www.ana.co.jp/ja/jp/mycampaign/
+LOCATION:https://www.ana.co.jp/ja/jp/mycampaign/
+DESCRIPTION:公式セールページ: https://www.ana.co.jp/ja/jp/mycampaign/\n対象期間: 翌々月以降の搭乗分（対象便限定）\n最安目安: ¥7\,000〜\n概要: 毎月29日0:00〜23:59限定の1日タイムセール。ANA SUPER VALUEセール運賃に加え、宿泊セット（ANAトラベラーズ）クーポンも同時配布。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】ANA（全日空） ANAにキュン！（12月29日 感謝デー）国内線セール（¥7\,000〜）（10分前）
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-jal-timesale-winter-2026@travel-route-hub
-DTSTAMP:20261129T115419Z
+DTSTAMP:20261201T125336Z
 DTSTART:20261202T150000Z
 DTEND:20261202T153000Z
 SUMMARY:【セール開始】JAL（日本航空） JAL 国内線航空券タイムセール（冬・春先取り）（¥6\,600〜）
@@ -40,7 +235,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-peach-sale-2026-11@travel-route-hub
-DTSTAMP:20261129T115419Z
+DTSTAMP:20261201T125336Z
 DTSTART:20261128T030000Z
 DTEND:20261128T033000Z
 SUMMARY:【セール開始】Peach Aviation Peach 国内線タイムセール（関西・成田・新千歳・福岡発着）（¥3\,990〜）
@@ -55,22 +250,22 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-jetstar-friday-sale-2026@travel-route-hub
-DTSTAMP:20261129T115419Z
+DTSTAMP:20261201T125336Z
 DTSTART:20261204T030000Z
 DTEND:20261204T033000Z
-SUMMARY:【セール開始】Jetstar（ジェットスター） スーパースターセール（成田・関空・中部発 国内線）（¥3\,980〜）
+SUMMARY:【セール開始】Jetstar（ジェットスター） スーパースターセール（成田・関空・中部発 国内線）（¥3\,696〜）
 URL:https://www.jetstar.com/jp/ja/deals
 LOCATION:https://www.jetstar.com/jp/ja/deals
-DESCRIPTION:公式セールページ: https://www.jetstar.com/jp/ja/deals\n対象期間: 2027年1月〜3月搭乗分（一部除外日あり）\n最安目安: ¥3\,980〜\n概要: 成田発着の札幌・福岡・高松・松山・那覇など国内各路線が特別価格で登場。Club Jetstar会員は先行アクセスあり。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+DESCRIPTION:公式セールページ: https://www.jetstar.com/jp/ja/deals\n対象期間: 2027-01-01〜2027-09-30\n最安目安: ¥3\,696〜\n概要: 成田発着の札幌・福岡・高松・松山・那覇など国内各路線が特別価格で登場。Club Jetstar会員は先行アクセスあり。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:【セール開始】Jetstar（ジェットスター） スーパースターセール（成田・関空・中部発 国内線）（¥3\,980〜）（10分前）
+DESCRIPTION:【セール開始】Jetstar（ジェットスター） スーパースターセール（成田・関空・中部発 国内線）（¥3\,696〜）（10分前）
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-skymark-campaign-2026@travel-route-hub
-DTSTAMP:20261129T115419Z
+DTSTAMP:20261201T125336Z
 DTSTART:20261124T220000Z
 DTEND:20261124T223000Z
 SUMMARY:【セール開始】スカイマーク スカイマーク 冬の乗継・早割キャンペーン（たす得・いま得）（¥5\,500〜）
@@ -85,7 +280,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-airdo-do-sale-2026@travel-route-hub
-DTSTAMP:20261129T115419Z
+DTSTAMP:20261201T125336Z
 DTSTART:20261126T150000Z
 DTEND:20261126T153000Z
 SUMMARY:【セール開始】AIRDO（エア・ドゥ） AIRDO 北海道スペシャル（DOセール / AIRDOスペシャル75）（¥6\,900〜）
@@ -100,7 +295,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-starflyer-campaign-2026@travel-route-hub
-DTSTAMP:20261129T115419Z
+DTSTAMP:20261201T125336Z
 DTSTART:20261125T150000Z
 DTEND:20261125T153000Z
 SUMMARY:【セール開始】スターフライヤー スターフライヤー STAR LIMITED / そら旅 早割セール（¥7\,800〜）
@@ -115,7 +310,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-solaseed-special-2026@travel-route-hub
-DTSTAMP:20261129T115419Z
+DTSTAMP:20261201T125336Z
 DTSTART:20261201T010000Z
 DTEND:20261201T013000Z
 SUMMARY:【セール開始】ソラシドエア ソラシドスペシャル（九州・沖縄方面タイムセール）（¥6\,800〜）
@@ -130,7 +325,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-spring-japan-sale-2026@travel-route-hub
-DTSTAMP:20261129T115419Z
+DTSTAMP:20261201T125336Z
 DTSTART:20261128T010000Z
 DTEND:20261128T013000Z
 SUMMARY:【セール開始】スプリング・ジャパン SPRING JAPAN 国内線737スペシャル（成田⇔新千歳・広島）（¥3\,780〜）
@@ -145,7 +340,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-fda-waribiki-2026@travel-route-hub
-DTSTAMP:20261129T115419Z
+DTSTAMP:20261201T125336Z
 DTSTART:20261125T000000Z
 DTEND:20261125T003000Z
 SUMMARY:【セール開始】フジドリームエアラインズ (FDA) FDA ひょいとe割・ドリーム割（地方都市直結路線）（¥7\,500〜）
@@ -160,7 +355,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-willer-early-bird-2026@travel-route-hub
-DTSTAMP:20261129T115419Z
+DTSTAMP:20261201T125336Z
 DTSTART:20261124T010000Z
 DTEND:20261124T013000Z
 SUMMARY:【セール開始】WILLER EXPRESS / 高速バス 高速バス 年末年始・冬旅 早割＆座席ランク割キャンペーン（¥2\,400〜）

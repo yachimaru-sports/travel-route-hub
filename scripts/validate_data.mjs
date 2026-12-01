@@ -12,6 +12,8 @@ const BUS_HUBS_PATH = 'src/data/busHubs.json';
 const SPOTS_PATH = 'src/data/popularSpots.json';
 const AFFILIATES_PATH = 'src/data/affiliates.json';
 const META_PATH = 'src/data/meta.json';
+const SEO_GUIDE_PATH = 'src/data/seo_guide.json';
+const GEMINI_USAGE_PATH = 'src/data/gemini_usage.json';
 
 const ALLOWED_CARRIERS = new Set([
   'jal',
@@ -127,6 +129,32 @@ function main() {
 
   if (!meta || !meta.lastSyncedJst) {
     fail('meta.json に lastSyncedJst がありません');
+  }
+
+  if (fs.existsSync(SEO_GUIDE_PATH)) {
+    try {
+      const guide = JSON.parse(fs.readFileSync(SEO_GUIDE_PATH, 'utf-8'));
+      if (!guide.generatedAt || !guide.weeklyHeadline || !guide.hubTips) {
+        fail('seo_guide.json に必須項目（generatedAt / weeklyHeadline / hubTips）がありません');
+      }
+    } catch (err) {
+      fail(`seo_guide.json のJSON解析に失敗しました: ${err.message}`);
+    }
+  }
+
+  if (fs.existsSync(GEMINI_USAGE_PATH)) {
+    try {
+      const usage = JSON.parse(fs.readFileSync(GEMINI_USAGE_PATH, 'utf-8'));
+      if (typeof usage.estimatedCostYen !== 'number' || typeof usage.hardMaxYen !== 'number') {
+        fail('gemini_usage.json のコスト項目が不正です');
+      } else if (usage.estimatedCostYen > usage.hardMaxYen) {
+        console.warn(
+          `⚠️ Gemini API 月間累計が絶対上限に到達しています: ¥${usage.estimatedCostYen} / ¥${usage.hardMaxYen}`
+        );
+      }
+    } catch (err) {
+      fail(`gemini_usage.json のJSON解析に失敗しました: ${err.message}`);
+    }
   }
 
   if (process.exitCode === 1) {

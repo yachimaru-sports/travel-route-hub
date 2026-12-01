@@ -1,11 +1,179 @@
 [
   {
-    "date": "2026-11-30",
-    "timeJst": "05:57",
+    "date": "2026-12-01",
+    "timeJst": "21:52",
+    "type": "sale_added",
+    "title": "新着セール検知: JAL 伊丹＝帯広線 新規就航記念キャンペーン",
+    "detail": "日本航空 / 最安¥—〜",
+    "saleId": "jal-itami-obihiro-new-route-2026-12-campaign"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:52",
+    "type": "sale_updated",
+    "title": "セール情報更新: 年末年始・冬期追加運航便",
+    "detail": "Jetstar / 対象期間更新",
+    "saleId": "jetstar-winter-extra-flights-2026"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:52",
+    "type": "sale_added",
+    "title": "新着セール検知: ブラックフライデーセール メンバーズプライス運賃",
+    "detail": "FDA / 最安¥5800〜",
+    "saleId": "fda-blackfriday-members-2026"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:52",
+    "type": "sale_added",
+    "title": "新着セール検知: 新幹線・特急列車 平日限定50%OFF（えきねっとトクだ値スペシャル28）",
+    "detail": "JR東日本・JR北海道 / 最安¥5550〜",
+    "saleId": "jr-east-50-off-dec2026"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:52",
+    "type": "sale_added",
+    "title": "新着セール検知: 東海道新幹線 子連れ35%割引 年末年始クーポン（EX会員）",
+    "detail": "JR東海ツアーズ / 最安¥8500〜",
+    "saleId": "jr-tokai-child-35-off-yearend-newyear-2026-2027"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:52",
+    "type": "sale_added",
+    "title": "新着セール検知: EX早特☆期間限定セール！",
+    "detail": "JR東海・JR西日本・JR九州 / 最安¥7500〜",
+    "saleId": "jr-tokai-hayatoku-yearend-newyear-2026-2027"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:52",
+    "type": "sale_updated",
+    "title": "セール情報更新: 楽天トラベル スーパーSALE",
+    "detail": "楽天トラベル / 対象期間更新",
+    "saleId": "rakuten-supersale-2026-winter"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:51",
+    "type": "sale_updated",
+    "title": "セール情報更新: JAL 伊丹＝帯広線 新規就航",
+    "detail": "日本航空 / 開始日時補完",
+    "saleId": "jal-itami-obihiro-new-route-2026-12"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:51",
+    "type": "sale_added",
+    "title": "新着セール検知: JALふるさと応援割「冬の広島へ」",
+    "detail": "日本航空 / 最安¥—〜",
+    "saleId": "jal-furusato-hiroshima-2026-12"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:51",
+    "type": "sale_added",
+    "title": "新着セール検知: 年末年始・冬期追加運航便",
+    "detail": "Jetstar / 最安¥3920〜",
+    "saleId": "jetstar-winter-extra-flights-2026"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:51",
+    "type": "sale_added",
+    "title": "新着セール検知: BLACK FRIDAY 2026 11月のお得なプレミアムセール",
+    "detail": "フジドリームエアラインズ / 最安¥6500〜",
+    "saleId": "fda-blackfriday-2026-extended"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:51",
+    "type": "sale_added",
+    "title": "新着セール検知: BLACK FRIDAYレンタカーSALE",
+    "detail": "ソラシドエア / 最安¥—〜",
+    "saleId": "solaseed-blackfriday-rentacar-2026"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:51",
+    "type": "sale_updated",
+    "title": "セール情報更新: 奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール",
+    "detail": "JAL（日本航空） / 対象期間更新",
+    "saleId": "jal-amami-5th-anniversary-timesale-2026-12"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:51",
+    "type": "sale_added",
+    "title": "新着セール検知: JAL 伊丹＝帯広線 新規就航",
+    "detail": "日本航空 / 最安¥—〜",
+    "saleId": "jal-itami-obihiro-new-route-2026-12"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:51",
+    "type": "sale_updated",
+    "title": "セール情報更新: くまもとみんなで行くばい！キャンペーン",
+    "detail": "JAL（日本航空） / 終了日時更新・対象期間更新",
+    "saleId": "jal-kumamoto-campaign-2027-01"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:51",
+    "type": "sale_added",
+    "title": "新着セール検知: 楽天トラベル スーパーSALE",
+    "detail": "楽天トラベル / 最安¥—〜",
+    "saleId": "rakuten-supersale-2026-winter"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:43",
     "type": "sale_added",
     "title": "定期セール自動登録: ANAにキュン！（12月29日 感謝デー）国内線セール",
     "detail": "ANA（全日空） / 最安¥7000〜",
     "saleId": "ana-kyun-2026-12"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:43",
+    "type": "sale_added",
+    "title": "新着セール検知: 奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール",
+    "detail": "JAL（日本航空） / 最安¥—〜",
+    "saleId": "jal-amami-5th-anniversary-timesale-2026-12"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:43",
+    "type": "sale_added",
+    "title": "新着セール検知: くまもとみんなで行くばい！キャンペーン",
+    "detail": "JAL（日本航空） / 最安¥—〜",
+    "saleId": "jal-kumamoto-campaign-2027-01"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:43",
+    "type": "sale_updated",
+    "title": "セール情報更新: スーパースターセール（成田・関空・中部発 国内線）",
+    "detail": "Jetstar（ジェットスター） / 終了日時更新・最安¥3,696・対象期間更新",
+    "saleId": "jetstar-friday-sale-2026"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:43",
+    "type": "sale_added",
+    "title": "新着セール検知: FDA ブラックフライデーセール",
+    "detail": "フジドリームエアラインズ (FDA) / 最安¥5800〜",
+    "saleId": "fda-blackfriday-2026"
+  },
+  {
+    "date": "2026-12-01",
+    "timeJst": "21:43",
+    "type": "sale_added",
+    "title": "新着セール検知: WILLERブラックフライデーセール",
+    "detail": "WILLER EXPRESS / 最安¥—〜",
+    "saleId": "willer-blackfriday-2026"
   },
   {
     "date": "2026-11-29",

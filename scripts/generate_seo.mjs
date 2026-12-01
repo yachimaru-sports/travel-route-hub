@@ -12,6 +12,7 @@ const PUBLIC_DIR = 'public';
 const SALES_PATH = 'src/data/sales.json';
 const CITIES_PATH = 'src/data/cities.json';
 const META_PATH = 'src/data/meta.json';
+const SEO_GUIDE_PATH = 'src/data/seo_guide.json';
 
 const HUB_PAGES = [
   { slug: 'tokyo', cityId: 'tokyo', label: '東京発' },
@@ -136,6 +137,14 @@ function main() {
   const sales = JSON.parse(fs.readFileSync(SALES_PATH, 'utf-8'));
   const cities = JSON.parse(fs.readFileSync(CITIES_PATH, 'utf-8'));
   const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf-8'));
+  let seoGuide = null;
+  try {
+    if (fs.existsSync(SEO_GUIDE_PATH)) {
+      seoGuide = JSON.parse(fs.readFileSync(SEO_GUIDE_PATH, 'utf-8'));
+    }
+  } catch {
+    seoGuide = null;
+  }
 
   const urls = [`${SITE_URL}/`];
 
@@ -172,12 +181,22 @@ function main() {
     const canonical = `${SITE_URL}/from/${hub.slug}/`;
     urls.push(canonical);
 
+    const hubTip = seoGuide?.hubTips?.[hub.slug];
+    const hubGuideHtml = hubTip
+      ? `<div class="card">
+  <h2>今週の${esc(hub.label)} 狙い目アドバイス（${esc(seoGuide?.weekLabel || '週次')}更新）</h2>
+  <p><strong>${esc(seoGuide?.weeklyHeadline || '')}</strong></p>
+  <p>${esc(hubTip)}</p>
+</div>`
+      : '';
+
     const body = `<div class="card">
   <h1>${esc(hub.label)}の早期割引セール＆移動比較（新幹線・高速バス・車）</h1>
   <p>${esc(city?.prefecture || hub.label)}を出発地として、飛行機・新幹線・高速バス・自家用車（高速代＋ガソリン代）の料金目安と、乗車日の1ヶ月前10時などの予約開始日を10秒で算出できます。</p>
   <p><span class="tag">最寄空港: ${esc(city?.airportName || '主要駅利用')}</span><span class="tag">新幹線: ${esc(city?.shinkansenStation || '乗継')}</span><span class="tag">高速バス: ${esc(city?.busHubName || '')}</span></p>
   <a class="btn" href="${SITE_URL}/?from=${esc(hub.cityId)}">${esc(hub.label)}で比較ツールを開く</a>
 </div>
+${hubGuideHtml}
 <div class="card">
   <h2>${esc(hub.label)}で狙える早期割引・セール（${matchingSales.length}件）</h2>
   <ul>${matchingSales
@@ -206,6 +225,17 @@ function main() {
     const canonical = `${SITE_URL}/airlines/${airline.id}/`;
     urls.push(canonical);
 
+    const trendCardHtml =
+      seoGuide?.topPicks?.length > 0
+        ? `<div class="card">
+  <h2>今週の注目セールの動き（${esc(seoGuide.weekLabel || '週次')}更新）</h2>
+  <p>${esc(seoGuide.weeklyHeadline || '')}</p>
+  <ul>${seoGuide.topPicks
+    .map((p) => `<li><strong>${esc(p.label)}</strong>: ${esc(p.title)}（${esc(p.tip)}）</li>`)
+    .join('')}</ul>
+</div>`
+        : '';
+
     const body = `<div class="card">
   <h1>${esc(airline.name)} 早期割引・セール・予約開始情報</h1>
   <p>${esc(airline.name)}の最新セール・キャンペーン動向と、他交通機関（新幹線・高速バス・車）との料金比較を行えます。</p>
@@ -223,7 +253,8 @@ function main() {
           .join('')}</ul>`
       : '<p>現在掲載中のセールはありません。次回の発表を毎日4回自動巡回しています。</p>'
   }
-</div>`;
+</div>
+${trendCardHtml}`;
 
     writeStaticPage(
       `airlines/${airline.id}`,
@@ -239,6 +270,19 @@ function main() {
   // 4. 連休ガイドページ（旧URL互換のため維持し、移動比較ツールへ案内）
   const holidaysCanonical = `${SITE_URL}/holidays/`;
   urls.push(holidaysCanonical);
+  const holidayGuideHtml = seoGuide?.nextHolidayGuide
+    ? `<div class="card">
+  <h2>直近の注目シーズン：${esc(seoGuide.nextHolidayGuide.holidayName)}（${esc(seoGuide.weekLabel || '週次')}更新）</h2>
+  <p>${esc(seoGuide.nextHolidayGuide.bookingAdvice)}</p>
+  ${
+    Array.isArray(seoGuide.nextHolidayGuide.checklist) &&
+    seoGuide.nextHolidayGuide.checklist.length > 0
+      ? `<ul>${seoGuide.nextHolidayGuide.checklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`
+      : ''
+  }
+  ${seoGuide.weeklySummary ? `<p>${esc(seoGuide.weeklySummary)}</p>` : ''}
+</div>`
+    : '';
   writeStaticPage(
     'holidays',
     layoutHtml({
@@ -250,7 +294,8 @@ function main() {
   <h1>GW・お盆・年末年始の予約開始日（1ヶ月前10時）逆算ガイド</h1>
   <p>帰省や大会遠征のピーク日は発売直後に早割席・指定席が埋まります。移動比較ツールの連休クイック選択から、各社予約開始日時とGoogleカレンダー用リマインダーを作成できます。</p>
   <a class="btn" href="${SITE_URL}/">移動比較ツールで連休の予約開始日を逆算する</a>
-</div>`,
+</div>
+${holidayGuideHtml}`,
     })
   );
 

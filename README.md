@@ -72,7 +72,8 @@ npm run x:draft
 
 | Secret名 | 用途 | 必須度 |
 | :--- | :--- | :---: |
-| `GEMINI_API_KEY` | Google検索連動の最新セール抽出（Free Tier 20回/日以内で省エネ運用） | 推奨 |
+| `GEMINI_FREE_API_KEY` | 無料枠プロジェクトのAPIキー（設定時は最優先で使用し、上限時のみ有料枠へ自動切替） | 任意 |
+| `GEMINI_API_KEY` | 有料枠／フォールバック用APIキー（月¥1,200自動停止リミッター付き） | 推奨 |
 | `MAIL_USERNAME` | Gmail SMTP送信元メールアドレス（新着セール・X投稿ドラフト通知用） | 任意 |
 | `MAIL_PASSWORD` | Gmailアプリパスワード | 任意 |
 | `MAIL_TO` | 通知先メールアドレス（未設定時は `MAIL_USERNAME` 宛て） | 任意 |

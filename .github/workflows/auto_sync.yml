@@ -42,16 +42,31 @@ jobs:
       - name: "Install Dependencies"
         run: npm ci
 
-      - name: "Step 1: 国内航空券・高速バス セール自動巡回"
+      - name: "Step 1: 国内航空券・新幹線・高速バス セール自動巡回"
         id: sync
         continue-on-error: true
         env:
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/update_sales.mjs
+        run: |
+          HOUR_JST=$(TZ=Asia/Tokyo date +%H)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$HOUR_JST" = "05" ] || [ "$HOUR_JST" = "04" ]; then
+            SYNC_MODE=full node scripts/update_sales.mjs
+          else
+            SYNC_MODE=smart node scripts/update_sales.mjs
+          fi
+
+      - name: "Step 1.5: 週次SEO・連休予約ガイド自動更新（週1回のみAPI実行）"
+        id: sync_seo
+        continue-on-error: true
+        env:
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/update_seo_guide.mjs
 
       - name: "Step 1-R: 同期失敗時は前日の正常データに戻す"
         if: ${{ steps.sync.outcome == 'failure' }}
-        run: git checkout -- src/data/sales.json src/data/meta.json src/data/changelog.json
+        run: git checkout -- src/data/sales.json src/data/meta.json src/data/changelog.json src/data/seo_guide.json
 
       - name: "Step 2: データ整合性バリデーション"
         run: node scripts/validate_data.mjs
@@ -65,7 +80,7 @@ jobs:
             IS_MORNING=true
           fi
           HAS_DATA_DIFF=false
-          if ! git diff --quiet -- src/data/sales.json src/data/changelog.json; then
+          if ! git diff --quiet -- src/data/sales.json src/data/changelog.json src/data/seo_guide.json; then
             HAS_DATA_DIFF=true
           fi
           echo "is_morning=${IS_MORNING}" >> "$GITHUB_OUTPUT"
@@ -83,13 +98,13 @@ jobs:
           npm run build
           cp dist/index.html dist/404.html
 
-      - name: "Step 5: 更新データをコミット＆プッシュ"
-        if: ${{ steps.gate.outputs.should_deploy == 'true' }}
+      - name: "Step 5: 更新データ・API利用実績をコミット＆プッシュ"
+        if: ${{ steps.gate.outputs.should_deploy == 'true' || always() }}
         continue-on-error: true
         run: |
           git config user.name "travel-route-hub-bot"
           git config user.email "bot@travel-route-hub.local"
-          DATA_FILES="src/data/sales.json src/data/meta.json src/data/changelog.json"
+          DATA_FILES="src/data/sales.json src/data/meta.json src/data/changelog.json src/data/seo_guide.json src/data/gemini_usage.json"
           TMP_DIR=$(mktemp -d)
           for f in $DATA_FILES; do
             if [ -f "$f" ]; then

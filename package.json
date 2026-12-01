@@ -10,6 +10,9 @@
     "build": "node scripts/validate_data.mjs && tsc && vite build && node scripts/generate_seo.mjs",
     "preview": "vite preview",
     "sync:sales": "node scripts/update_sales.mjs",
+    "sync:sales:full": "node scripts/update_sales.mjs --full",
+    "sync:sales:smart": "node scripts/update_sales.mjs --smart",
+    "sync:seo-guide": "node scripts/update_seo_guide.mjs",
     "x:draft": "node scripts/post_to_x.mjs --dry-run"
   },
   "dependencies": {

@@ -1,5 +1,386 @@
 [
   {
+    "id": "jr-tokai-hayatoku-yearend-newyear-2026-2027",
+    "carrier": "jr_shinkansen",
+    "carrierName": "JR東海・JR西日本・JR九州",
+    "category": "shinkansen",
+    "title": "EX早特☆期間限定セール！",
+    "summary": "年末年始期間の一部乗車日・方面を対象に、2名以上で東海道・山陽・九州新幹線がお得になるセール。",
+    "saleStart": "2026-11-05",
+    "saleEnd": "2026-12-21",
+    "travelPeriod": "2026年12月25日～12月31日（上り）、2027年1月2日～1月4日（下り）",
+    "minPriceYen": 7500,
+    "departureHubs": [
+      "東京",
+      "新大阪",
+      "名古屋",
+      "岡山",
+      "広島"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "東京",
+        "to": "広島",
+        "priceYen": 15000
+      },
+      {
+        "from": "東京",
+        "to": "新大阪",
+        "priceYen": 12000
+      }
+    ],
+    "officialUrl": "https://smart-ex.jp/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:52:27+09:00"
+  },
+  {
+    "id": "jr-tokai-child-35-off-yearend-newyear-2026-2027",
+    "carrier": "jr_shinkansen",
+    "carrierName": "JR東海ツアーズ",
+    "category": "shinkansen",
+    "title": "東海道新幹線 子連れ35%割引 年末年始クーポン（EX会員）",
+    "summary": "EX会員限定、子連れで東海道新幹線片道プランが35%割引になるクーポン。年末は東京方面、年始は大阪方面が対象。",
+    "saleStart": "2026-11-19",
+    "saleEnd": "2026-12-28",
+    "travelPeriod": "2026年12月25日～12月31日（上り）、2027年1月2日～1月4日（下り）",
+    "minPriceYen": 8500,
+    "departureHubs": [
+      "東京",
+      "新大阪",
+      "名古屋"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "新大阪",
+        "to": "東京",
+        "priceYen": 24540
+      },
+      {
+        "from": "名古屋",
+        "to": "東京",
+        "priceYen": 18900
+      }
+    ],
+    "officialUrl": "https://www.jrtours.co.jp/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:52:27+09:00"
+  },
+  {
+    "id": "jr-east-50-off-dec2026",
+    "carrier": "jr_shinkansen",
+    "carrierName": "JR東日本・JR北海道",
+    "category": "shinkansen",
+    "title": "新幹線・特急列車 平日限定50%OFF（えきねっとトクだ値スペシャル28）",
+    "summary": "JR東日本・JR北海道の新幹線・特急列車が平日限定で50%割引。えきねっとで28日前までの購入が必要です。",
+    "saleStart": null,
+    "saleEnd": null,
+    "travelPeriod": "2026年12月7日～12月17日の平日",
+    "minPriceYen": 5550,
+    "departureHubs": [
+      "全国"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "東京",
+        "to": "新函館北斗",
+        "priceYen": 11990
+      },
+      {
+        "from": "東京",
+        "to": "仙台",
+        "priceYen": 5550
+      }
+    ],
+    "officialUrl": "https://www.eki-net.com/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:52:27+09:00"
+  },
+  {
+    "id": "fda-blackfriday-members-2026",
+    "carrier": "fda",
+    "carrierName": "FDA",
+    "category": "flight",
+    "title": "ブラックフライデーセール メンバーズプライス運賃",
+    "summary": "FDA会員限定の割引運賃。国内線全22路線が対象で、片道5,800円から。",
+    "saleStart": "2026-11-25T11:00:00+09:00",
+    "saleEnd": "2026-12-01T23:59:59+09:00",
+    "travelPeriod": "2026-12-14T00:00:00+09:00～2027-02-28T23:59:59+09:00 ※年末年始除く",
+    "minPriceYen": 5800,
+    "departureHubs": [
+      "全国"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "新潟",
+        "to": "新千歳",
+        "priceYen": 5800
+      },
+      {
+        "from": "松本",
+        "to": "神戸",
+        "priceYen": 6500
+      }
+    ],
+    "officialUrl": "https://www.fujidream.co.jp/campaign/blackfriday2026/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:52:27+09:00"
+  },
+  {
+    "id": "jal-itami-obihiro-new-route-2026-12-campaign",
+    "carrier": "jal",
+    "carrierName": "日本航空",
+    "category": "flight",
+    "title": "JAL 伊丹＝帯広線 新規就航記念キャンペーン",
+    "summary": "2026年12月1日より新規就航する伊丹＝帯広線の就航記念キャンペーン。マイル山分けやクーポン。",
+    "saleStart": "2026-10-25T00:00:00+09:00",
+    "saleEnd": "2027-03-27T23:59:59+09:00",
+    "travelPeriod": "2026-12-01T00:00:00+09:00〜2027-03-27T23:59:59+09:00",
+    "minPriceYen": null,
+    "departureHubs": [
+      "大阪/伊丹"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "大阪/伊丹",
+        "to": "帯広",
+        "priceYen": 12760
+      }
+    ],
+    "officialUrl": "https://www.jal.co.jp/jp/ja/dom/campaign/newroute_itami_hokkaido/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:52:27+09:00"
+  },
+  {
+    "id": "solaseed-blackfriday-rentacar-2026",
+    "carrier": "solaseed",
+    "carrierName": "ソラシドエア",
+    "category": "flight",
+    "title": "BLACK FRIDAYレンタカーSALE",
+    "summary": "ソラシドエア航空券の予約番号入力でレンタカーが最大55%OFF。九州エリア限定で乗り捨て料金半額キャンペーンも実施中！",
+    "saleStart": "2026-11-16T00:00:00+09:00",
+    "saleEnd": "2026-12-16T23:59:59+09:00",
+    "travelPeriod": "2026-11-17～2027-03-27",
+    "minPriceYen": null,
+    "departureHubs": [
+      "全国"
+    ],
+    "featuredRoutes": [],
+    "officialUrl": "https://www.solaseedair.jp/campaign/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:51:45+09:00"
+  },
+  {
+    "id": "fda-blackfriday-2026-extended",
+    "carrier": "fda",
+    "carrierName": "フジドリームエアラインズ",
+    "category": "flight",
+    "title": "BLACK FRIDAY 2026 11月のお得なプレミアムセール",
+    "summary": "FDA会員限定の割引運賃「メンバーズプライス」や「ユース割」、航空券とホテルセットプランの「タイムセール」など、お得なプランが満載です。",
+    "saleStart": "2026-11-25T11:00:00+09:00",
+    "saleEnd": "2026-12-09T23:59:59+09:00",
+    "travelPeriod": "2026-12-14～2027-02-28 (年末年始除く)",
+    "minPriceYen": 6500,
+    "departureHubs": [
+      "全国"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "松本",
+        "to": "神戸",
+        "priceYen": 6500
+      },
+      {
+        "from": "小牧",
+        "to": "新潟",
+        "priceYen": 7500
+      }
+    ],
+    "officialUrl": "https://www.fujidream.co.jp/campaign/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:51:45+09:00"
+  },
+  {
+    "id": "jetstar-winter-extra-flights-2026",
+    "carrier": "jetstar",
+    "carrierName": "Jetstar",
+    "category": "flight",
+    "title": "年末年始・冬期追加運航便",
+    "summary": "成田発着の国内線5路線で46便を追加。片道3,920円から",
+    "saleStart": null,
+    "saleEnd": null,
+    "travelPeriod": "2026-12-25T00:00:00+09:00〜2027-02-23T23:59:59+09:00",
+    "minPriceYen": 3920,
+    "departureHubs": [
+      "成田"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "成田",
+        "to": "関西",
+        "priceYen": 3920
+      },
+      {
+        "from": "成田",
+        "to": "札幌",
+        "priceYen": 4790
+      }
+    ],
+    "officialUrl": "https://www.jetstar.com/jp/ja/deals",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:52:27+09:00"
+  },
+  {
+    "id": "jal-furusato-hiroshima-2026-12",
+    "carrier": "jal",
+    "carrierName": "日本航空",
+    "category": "flight",
+    "title": "JALふるさと応援割「冬の広島へ」",
+    "summary": "羽田・札幌発の広島行き航空券＋宿泊が1人10,000円割引。",
+    "saleStart": "2026-11-26T00:00:00+09:00",
+    "saleEnd": "2027-03-09T23:59:59+09:00",
+    "travelPeriod": "2026-12-01T00:00:00+09:00〜2027-03-10T23:59:59+09:00",
+    "minPriceYen": null,
+    "departureHubs": [
+      "東京",
+      "札幌"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "東京",
+        "to": "広島"
+      },
+      {
+        "from": "札幌",
+        "to": "広島"
+      }
+    ],
+    "officialUrl": "https://www.jal.co.jp/jp/ja/dom/campaign/furusato_hiroshima/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:51:45+09:00"
+  },
+  {
+    "id": "rakuten-supersale-2026-winter",
+    "carrier": "bus",
+    "carrierName": "楽天トラベル",
+    "category": "bus",
+    "title": "楽天トラベル スーパーSALE",
+    "summary": "高速バス最大1,000円割引クーポン配布",
+    "saleStart": "2026-12-04T20:00:00+09:00",
+    "saleEnd": "2026-12-28T09:59:59+09:00",
+    "travelPeriod": "2026-12-01T00:00:00+09:00〜2027-05-31T23:59:59+09:00",
+    "minPriceYen": null,
+    "departureHubs": [
+      "全国"
+    ],
+    "featuredRoutes": [],
+    "officialUrl": "https://travel.rakuten.co.jp/bus/coupon/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:52:27+09:00"
+  },
+  {
+    "id": "jal-itami-obihiro-new-route-2026-12",
+    "carrier": "jal",
+    "carrierName": "日本航空",
+    "category": "flight",
+    "title": "JAL 伊丹＝帯広線 新規就航",
+    "summary": "JALグループが伊丹＝帯広線を新規開設。約32年ぶりの定期便復活。",
+    "saleStart": "2026-12-01T00:00:00+09:00",
+    "saleEnd": null,
+    "travelPeriod": "2026-12-01T00:00:00+09:00〜",
+    "minPriceYen": null,
+    "departureHubs": [
+      "大阪/伊丹"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "大阪/伊丹",
+        "to": "帯広"
+      }
+    ],
+    "officialUrl": "https://www.jal.co.jp/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:51:45+09:00"
+  },
+  {
+    "id": "willer-blackfriday-2026",
+    "carrier": "bus",
+    "carrierName": "WILLER EXPRESS",
+    "category": "bus",
+    "title": "WILLERブラックフライデーセール",
+    "summary": "高速バス「WILLER EXPRESS」の対象路線が最大48%割引になるセール。",
+    "saleStart": "2026-11-18T12:00:00+09:00",
+    "saleEnd": "2026-12-02T12:00:00+09:00",
+    "travelPeriod": "公式サイトをご確認ください",
+    "minPriceYen": null,
+    "departureHubs": [
+      "全国"
+    ],
+    "featuredRoutes": [],
+    "officialUrl": "https://travel.willer.co.jp/campaign/blackfriday/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:43:46+09:00"
+  },
+  {
+    "id": "fda-blackfriday-2026",
+    "carrier": "fda",
+    "carrierName": "フジドリームエアラインズ (FDA)",
+    "category": "flight",
+    "title": "FDA ブラックフライデーセール",
+    "summary": "FDA会員限定割引運賃「メンバーズプライス」の販売に加え、飛行機＋ホテルの旅行商品タイムセールを実施。",
+    "saleStart": "2026-11-25T11:00:00+09:00",
+    "saleEnd": "2026-12-09T23:59:59+09:00",
+    "travelPeriod": "2026年12月1日(火)～2027年2月28日(日)搭乗分 ※年末年始、3連休を除く",
+    "minPriceYen": 5800,
+    "departureHubs": [
+      "全国"
+    ],
+    "featuredRoutes": [],
+    "officialUrl": "https://www.fujidream.co.jp/campaign/blackfriday2026/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:43:46+09:00"
+  },
+  {
+    "id": "jal-kumamoto-campaign-2027-01",
+    "carrier": "jal",
+    "carrierName": "JAL（日本航空）",
+    "category": "flight",
+    "title": "くまもとみんなで行くばい！キャンペーン",
+    "summary": "令和8年熊本地震からの復旧・復興を観光面から後押しするキャンペーン。JALの旅行商品が最大15,000円割引。",
+    "saleStart": "2026-12-02T11:00:00+09:00",
+    "saleEnd": "2027-03-30T23:59:59+09:00",
+    "travelPeriod": "2027-01-06T00:00:00+09:00〜2027-03-31T23:59:59+09:00",
+    "minPriceYen": null,
+    "departureHubs": [
+      "全国"
+    ],
+    "featuredRoutes": [],
+    "officialUrl": "https://www.jal.co.jp/jp/ja/dom/campaign/kumamoto-minna-de-ikubai/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:51:00+09:00"
+  },
+  {
+    "id": "jal-amami-5th-anniversary-timesale-2026-12",
+    "carrier": "jal",
+    "carrierName": "JAL（日本航空）",
+    "category": "flight",
+    "title": "奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール",
+    "summary": "奄美群島の世界自然遺産登録5周年を記念したタイムセール。東京/羽田・大阪/伊丹・福岡・鹿児島と奄美大島を結ぶ直行便などが対象。",
+    "saleStart": "2026-12-09T00:00:00+09:00",
+    "saleEnd": "2026-12-10T23:59:59+09:00",
+    "travelPeriod": "2027-01-05T00:00:00+09:00〜2027-03-27T23:59:59+09:00",
+    "minPriceYen": null,
+    "departureHubs": [
+      "東京",
+      "大阪",
+      "福岡",
+      "鹿児島"
+    ],
+    "featuredRoutes": [],
+    "officialUrl": "https://www.jal.co.jp/jp/ja/dom/campaign/amami-5th-anniversary/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-01T21:51:00+09:00"
+  },
+  {
     "id": "ana-kyun-2026-12",
     "carrier": "ana",
     "carrierName": "ANA（全日空）",
@@ -38,7 +419,7 @@
     ],
     "officialUrl": "https://www.ana.co.jp/ja/jp/mycampaign/",
     "sourceType": "regular_rule",
-    "verifiedAt": "2026-11-30T05:57:01+09:00",
+    "verifiedAt": "2026-12-01T21:43:46+09:00",
     "notes": "毎月29日開催の定期キャンペーン（0時スタート）"
   },
   {
@@ -143,9 +524,9 @@
     "title": "スーパースターセール（成田・関空・中部発 国内線）",
     "summary": "成田発着の札幌・福岡・高松・松山・那覇など国内各路線が特別価格で登場。Club Jetstar会員は先行アクセスあり。",
     "saleStart": "2026-12-04T12:00:00+09:00",
-    "saleEnd": "2026-12-07T16:59:59+09:00",
-    "travelPeriod": "2027年1月〜3月搭乗分（一部除外日あり）",
-    "minPriceYen": 3980,
+    "saleEnd": "2026-12-04T23:59:59+11:00",
+    "travelPeriod": "2027-01-01〜2027-09-30",
+    "minPriceYen": 3696,
     "departureHubs": [
       "東京",
       "千葉（成田）",
@@ -181,7 +562,7 @@
     ],
     "officialUrl": "https://www.jetstar.com/jp/ja/deals",
     "sourceType": "official",
-    "verifiedAt": "2026-11-29T05:10:00+09:00",
+    "verifiedAt": "2026-12-01T21:43:46+09:00",
     "notes": "機内持込手荷物は合計7kgまで無料。支払手数料別途"
   },
   {
