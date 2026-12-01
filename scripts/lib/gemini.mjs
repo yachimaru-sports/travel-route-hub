@@ -378,7 +378,10 @@ async function sendSingleTierRequest({
         generationConfig.thinkingConfig = buildThinkingConfig(activeModel, thinkingBudget);
       }
       if (typeof maxOutputTokens === 'number' && maxOutputTokens > 0) {
-        generationConfig.maxOutputTokens = maxOutputTokens;
+        generationConfig.maxOutputTokens =
+          includeThinking && /^gemini-3/i.test(activeModel)
+            ? maxOutputTokens + 1024
+            : maxOutputTokens;
       }
 
       const payload = {
