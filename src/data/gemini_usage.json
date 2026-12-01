@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "budgetLimitYen": 1200,
+  "budgetLimitYen": 400,
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,

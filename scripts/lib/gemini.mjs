@@ -15,7 +15,7 @@ const RAW_FREE_KEY = (process.env.GEMINI_FREE_API_KEY || '').trim();
 const GEMINI_FREE_API_KEY = RAW_FREE_KEY && RAW_FREE_KEY !== GEMINI_API_KEY ? RAW_FREE_KEY : '';
 const USAGE_PATH = 'src/data/gemini_usage.json';
 
-const DEFAULT_MONTHLY_BUDGET_YEN = 1200; // 絶対上限1,500円に対して300円の安全マージン
+const DEFAULT_MONTHLY_BUDGET_YEN = 400; // 2サイト合算安全上限¥1,200（絶対上限¥1,500）のうちTravel配分¥400
 const HARD_MAX_YEN = 1500;
 const DEFAULT_DAILY_LIMIT = 40;
 const DEFAULT_USD_TO_JPY = 158.3;
