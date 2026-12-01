@@ -96,36 +96,6 @@
     "verifiedAt": "2026-12-01T21:52:27+09:00"
   },
   {
-    "id": "fda-blackfriday-members-2026",
-    "carrier": "fda",
-    "carrierName": "FDA",
-    "category": "flight",
-    "title": "ブラックフライデーセール メンバーズプライス運賃",
-    "summary": "FDA会員限定の割引運賃。国内線全22路線が対象で、片道5,800円から。",
-    "saleStart": "2026-11-25T11:00:00+09:00",
-    "saleEnd": "2026-12-01T23:59:59+09:00",
-    "travelPeriod": "2026-12-14T00:00:00+09:00～2027-02-28T23:59:59+09:00 ※年末年始除く",
-    "minPriceYen": 5800,
-    "departureHubs": [
-      "全国"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "新潟",
-        "to": "新千歳",
-        "priceYen": 5800
-      },
-      {
-        "from": "松本",
-        "to": "神戸",
-        "priceYen": 6500
-      }
-    ],
-    "officialUrl": "https://www.fujidream.co.jp/campaign/blackfriday2026/",
-    "sourceType": "gemini",
-    "verifiedAt": "2026-12-01T21:52:27+09:00"
-  },
-  {
     "id": "jal-itami-obihiro-new-route-2026-12-campaign",
     "carrier": "jal",
     "carrierName": "日本航空",
@@ -468,53 +438,6 @@
     "sourceType": "official",
     "verifiedAt": "2026-11-29T05:10:00+09:00",
     "notes": "開始直後は仮想待合室が発生するため開始15分前の待機が推奨"
-  },
-  {
-    "id": "peach-sale-2026-11",
-    "carrier": "peach",
-    "carrierName": "Peach Aviation",
-    "category": "flight",
-    "title": "Peach 国内線タイムセール（関西・成田・新千歳・福岡発着）",
-    "summary": "関西空港・成田空港発着を中心に国内全路線が対象となる週末タイムセール。座席数限定・先着順。",
-    "saleStart": "2026-11-28T12:00:00+09:00",
-    "saleEnd": "2026-12-01T23:59:59+09:00",
-    "travelPeriod": "2026年12月〜2027年2月搭乗分",
-    "minPriceYen": 3990,
-    "departureHubs": [
-      "大阪",
-      "東京",
-      "千葉（成田）",
-      "札幌",
-      "福岡",
-      "仙台",
-      "那覇"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "大阪",
-        "to": "札幌",
-        "priceYen": 4990
-      },
-      {
-        "from": "大阪",
-        "to": "福岡",
-        "priceYen": 3990
-      },
-      {
-        "from": "東京",
-        "to": "札幌",
-        "priceYen": 4690
-      },
-      {
-        "from": "東京",
-        "to": "那覇",
-        "priceYen": 5890
-      }
-    ],
-    "officialUrl": "https://www.flypeach.com/um/specials/sale/sale",
-    "sourceType": "official",
-    "verifiedAt": "2026-11-29T05:10:00+09:00",
-    "notes": "預け手荷物・座席指定は別途料金（身軽な遠征・1〜2泊旅行向き）"
   },
   {
     "id": "jetstar-friday-sale-2026",
