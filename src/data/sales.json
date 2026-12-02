@@ -543,48 +543,6 @@
     "notes": "受託手荷物20kgまで無料・座席指定無料のためLCCより総額が安くなる場合あり"
   },
   {
-    "id": "airdo-do-sale-2026",
-    "carrier": "airdo",
-    "carrierName": "AIRDO（エア・ドゥ）",
-    "category": "flight",
-    "title": "AIRDO 北海道スペシャル（DOセール / AIRDOスペシャル75）",
-    "summary": "羽田・名古屋・神戸・仙台発着の札幌・函館・旭川・帯広・釧路・女満別路線が対象の北海道特化セール。",
-    "saleStart": "2026-11-27T00:00:00+09:00",
-    "saleEnd": "2026-12-02T23:59:59+09:00",
-    "travelPeriod": "2027年1月〜3月搭乗分",
-    "minPriceYen": 6900,
-    "departureHubs": [
-      "東京",
-      "札幌",
-      "函館",
-      "旭川",
-      "仙台",
-      "名古屋",
-      "神戸"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "札幌",
-        "priceYen": 6900
-      },
-      {
-        "from": "東京",
-        "to": "函館",
-        "priceYen": 7200
-      },
-      {
-        "from": "仙台",
-        "to": "札幌",
-        "priceYen": 6900
-      }
-    ],
-    "officialUrl": "https://www.airdo.jp/campaign/",
-    "sourceType": "official",
-    "verifiedAt": "2026-11-29T05:10:00+09:00",
-    "notes": "北海道大会・冬の旅行向けに手荷物20kg無料"
-  },
-  {
     "id": "starflyer-campaign-2026",
     "carrier": "starflyer",
     "carrierName": "スターフライヤー",
