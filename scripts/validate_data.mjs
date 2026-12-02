@@ -122,7 +122,7 @@ function main() {
     }
   };
 
-  validateGeoList(stations, 'stations.json', 'id', 80);
+  validateGeoList(stations, 'stations.json', 'id', 200);
   validateGeoList(airports, 'airports.json', 'code', 45);
   validateGeoList(busHubs, 'busHubs.json', 'id', 45);
   validateGeoList(spots, 'popularSpots.json', 'id', 20);

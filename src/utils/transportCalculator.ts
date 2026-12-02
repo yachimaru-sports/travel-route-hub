@@ -6,6 +6,7 @@ import {
   hasDirectFlight,
 } from '../data/flightRoutes';
 import { hasDirectHighwayBus } from '../data/busRoutes';
+import { findRailRouteBenchmark } from '../data/railRoutes';
 import {
   AirportNode,
   BookingAdvice,
@@ -967,17 +968,19 @@ export function calculateHubTransportEstimates(
     };
   } else if (!hasShinkansen) {
     // 四国内同士など、新幹線が通っていない区間はJR（特急・在来線）のみで算出
-    const regularOneWay = Math.min(
-      18000,
-      Math.max(900, Math.round((500 + railKm * 18.5) / 100) * 100)
-    );
+    const benchmark = findRailRouteBenchmark(fromSt.id, toSt.id);
+    const regularOneWay = benchmark
+      ? benchmark.regularOneWayYen
+      : Math.min(18000, Math.max(900, Math.round((500 + railKm * 18.5) / 100) * 100));
     const minRailOneWay = Math.max(800, roundTo100(regularOneWay * 0.92));
     const maxRailOneWay = regularOneWay + (season.type === 'peak' ? 200 : 0);
     const perPersonMin = minRailOneWay * tripFactor;
     const perPersonMax = maxRailOneWay * tripFactor;
     const totalMin = perPersonMin * people;
     const totalMax = perPersonMax * people;
-    const rideMinutes = Math.round((railKm * 1.18) / 72 * 60 + 20);
+    const rideMinutes = benchmark
+      ? benchmark.rideMinutes
+      : Math.round(((railKm * 1.18) / 72) * 60 + 20);
     const totalMinutes =
       rideMinutes + hubs.fromStation.accessMinutes + hubs.toStation.accessMinutes;
     const releaseDateStr = subtractMonthsJrRule(safeDepartDate, 1);
@@ -997,10 +1000,14 @@ export function calculateHubTransportEstimates(
       subline:
         people > 1
           ? `JR特急・在来線目安 1人 ${formatYen(perPersonMin)}〜`
+          : benchmark
+          ? `${benchmark.routeLabel}（新幹線なし区間）`
           : `JR特急自由席・指定席目安（新幹線なし区間）`,
       routeSummary: `${fromSt.name} ⇄ ${toSt.name}`,
       lastMileNote: `出発側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 到着側: ${toSt.name}→${toPlace.name}(約${hubs.toStation.accessMinutes}分)`,
-      pricingBasisLabel: `JR在来線・特急運賃目安 / ${season.label}`,
+      pricingBasisLabel: benchmark
+        ? `基準運賃辞書(${benchmark.routeLabel}) / ${season.label}`
+        : `JR在来線・特急運賃目安 / ${season.label}`,
       daysUntilDepart,
       priceTierLabel: 'JR特急・在来線',
       bookingAdvice: {
@@ -1023,10 +1030,10 @@ export function calculateHubTransportEstimates(
       ? 'https://www.eki-net.com/top/tokudane/'
       : 'https://smart-ex.jp/';
 
-    const baseRailOneWay = Math.min(
-      29500,
-      Math.max(1600, Math.round((1500 + railKm * 23.5) / 100) * 100)
-    );
+    const benchmark = findRailRouteBenchmark(fromSt.id, toSt.id);
+    const baseRailOneWay = benchmark
+      ? benchmark.regularOneWayYen
+      : Math.min(29500, Math.max(1600, Math.round((1500 + railKm * 23.5) / 100) * 100));
     const seasonAdd = season.type === 'peak' ? 400 : season.type === 'weekend' ? 200 : 0;
     const regularOneWay = baseRailOneWay + seasonAdd;
     const regularTotal = regularOneWay * tripFactor * people;
@@ -1129,7 +1136,10 @@ export function calculateHubTransportEstimates(
     const railRegularDisplay =
       daysUntilDepart >= 14 && regularTotal - totalMin >= 1000 ? regularTotal : undefined;
     const speedKmh = bothShinkansen ? 210 : 125;
-    const rideMinutes = Math.round((railKm * 1.12 / speedKmh) * 60 + (bothShinkansen ? 18 : 35));
+    const benchmarkForTime = findRailRouteBenchmark(fromSt.id, toSt.id);
+    const rideMinutes = benchmarkForTime
+      ? benchmarkForTime.rideMinutes
+      : Math.round((railKm * 1.12 / speedKmh) * 60 + (bothShinkansen ? 18 : 35));
     const totalMinutes =
       rideMinutes + hubs.fromStation.accessMinutes + hubs.toStation.accessMinutes;
 
