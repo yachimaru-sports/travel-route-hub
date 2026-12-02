@@ -4,36 +4,36 @@
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,
-  "totalRequests": 6,
+  "totalRequests": 7,
   "freeRequests": 0,
-  "paidRequests": 6,
-  "totalGroundedRequests": 6,
-  "totalInputTokens": 5083,
-  "totalOutputTokens": 492,
+  "paidRequests": 7,
+  "totalGroundedRequests": 7,
+  "totalInputTokens": 6135,
+  "totalOutputTokens": 493,
   "totalThinkingTokens": 0,
-  "estimatedCostYen": 0.8954,
-  "estimatedWorstCaseYen": 14.1926,
+  "estimatedCostYen": 1.0209,
+  "estimatedWorstCaseYen": 16.5343,
   "dailyRequests": {
     "2026-12-02": {
-      "requests": 6,
+      "requests": 7,
       "freeRequests": 0,
-      "paidRequests": 6,
-      "grounded": 6,
-      "inputTokens": 5083,
-      "outputTokens": 492,
-      "costYen": 0.8954
+      "paidRequests": 7,
+      "grounded": 7,
+      "inputTokens": 6135,
+      "outputTokens": 493,
+      "costYen": 1.0209
     }
   },
   "byPurpose": {
     "sales_major_airlines": {
-      "requests": 2,
+      "requests": 3,
       "freeRequests": 0,
-      "paidRequests": 2,
-      "grounded": 2,
-      "inputTokens": 1931,
-      "outputTokens": 231,
+      "paidRequests": 3,
+      "grounded": 3,
+      "inputTokens": 2983,
+      "outputTokens": 232,
       "thinkingTokens": 0,
-      "costYen": 0.3663
+      "costYen": 0.4918
     },
     "sales_lcc_airlines": {
       "requests": 1,
@@ -76,5 +76,5 @@
       "costYen": 0.2307
     }
   },
-  "lastUpdatedAt": "2026-12-02T14:44:15+09:00"
+  "lastUpdatedAt": "2026-12-02T17:54:34+09:00"
 }
