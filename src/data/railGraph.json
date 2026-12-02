@@ -1,0 +1,2861 @@
+{
+  "nodes": 260,
+  "edges": [
+    {
+      "u": "tokyo",
+      "v": "shinagawa",
+      "km": 6.8,
+      "minutes": 7,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shinagawa",
+      "v": "shinyokohama",
+      "km": 22.0,
+      "minutes": 11,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shinyokohama",
+      "v": "odawara",
+      "km": 56.9,
+      "minutes": 25,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "odawara",
+      "v": "atami",
+      "km": 20.8,
+      "minutes": 11,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "atami",
+      "v": "mishima",
+      "km": 17.4,
+      "minutes": 10,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "mishima",
+      "v": "shin-fuji",
+      "km": 25.5,
+      "minutes": 13,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shin-fuji",
+      "v": "shizuoka",
+      "km": 35.4,
+      "minutes": 17,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shizuoka",
+      "v": "kakegawa",
+      "km": 46.2,
+      "minutes": 21,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "kakegawa",
+      "v": "hamamatsu",
+      "km": 30.1,
+      "minutes": 15,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "hamamatsu",
+      "v": "toyohashi",
+      "km": 37.2,
+      "minutes": 17,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "toyohashi",
+      "v": "mikawaanjo",
+      "km": 42.0,
+      "minutes": 19,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "mikawaanjo",
+      "v": "nagoya",
+      "km": 31.4,
+      "minutes": 15,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "nagoya",
+      "v": "gifuhashima",
+      "km": 27.1,
+      "minutes": 13,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "gifuhashima",
+      "v": "maibara",
+      "km": 40.6,
+      "minutes": 19,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "maibara",
+      "v": "kyoto",
+      "km": 68.4,
+      "minutes": 29,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "kyoto",
+      "v": "shinosaka",
+      "km": 41.4,
+      "minutes": 19,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shinosaka",
+      "v": "shinkobe",
+      "km": 31.7,
+      "minutes": 15,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shinkobe",
+      "v": "nishiakashi",
+      "km": 24.8,
+      "minutes": 13,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "nishiakashi",
+      "v": "himeji",
+      "km": 34.4,
+      "minutes": 16,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "himeji",
+      "v": "aioi",
+      "km": 22.4,
+      "minutes": 12,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "aioi",
+      "v": "okayama",
+      "km": 60.5,
+      "minutes": 26,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "okayama",
+      "v": "shinkurashiki",
+      "km": 25.2,
+      "minutes": 11,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shinkurashiki",
+      "v": "fukuyama",
+      "km": 33.1,
+      "minutes": 14,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "fukuyama",
+      "v": "shinonomichi",
+      "km": 17.8,
+      "minutes": 8,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shinonomichi",
+      "v": "mihara",
+      "km": 11.5,
+      "minutes": 6,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "mihara",
+      "v": "higashihiroshima",
+      "km": 32.2,
+      "minutes": 13,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "higashihiroshima",
+      "v": "hiroshima",
+      "km": 30.6,
+      "minutes": 12,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "hiroshima",
+      "v": "shiniwakuni",
+      "km": 46.3,
+      "minutes": 21,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shiniwakuni",
+      "v": "tokuyama",
+      "km": 37.9,
+      "minutes": 18,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "tokuyama",
+      "v": "shinyamaguchi",
+      "km": 42.6,
+      "minutes": 19,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shinyamaguchi",
+      "v": "asa",
+      "km": 25.3,
+      "minutes": 13,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "asa",
+      "v": "shinshimonoseki",
+      "km": 22.6,
+      "minutes": 12,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "shinshimonoseki",
+      "v": "kokura",
+      "km": 19.0,
+      "minutes": 10,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "kokura",
+      "v": "hakata",
+      "km": 61.0,
+      "minutes": 27,
+      "mode": "shinkansen",
+      "line": "東海道・山陽新幹線"
+    },
+    {
+      "u": "tokyo",
+      "v": "shinagawa",
+      "km": 6.8,
+      "minutes": 7,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "shinagawa",
+      "v": "shinyokohama",
+      "km": 22.0,
+      "minutes": 11,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "shinyokohama",
+      "v": "nagoya",
+      "km": 337.2,
+      "minutes": 82,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "nagoya",
+      "v": "kyoto",
+      "km": 147.6,
+      "minutes": 34,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "kyoto",
+      "v": "shinosaka",
+      "km": 39.0,
+      "minutes": 14,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "shinosaka",
+      "v": "shinkobe",
+      "km": 36.9,
+      "minutes": 13,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "shinkobe",
+      "v": "himeji",
+      "km": 54.3,
+      "minutes": 16,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "himeji",
+      "v": "okayama",
+      "km": 82.3,
+      "minutes": 24,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "okayama",
+      "v": "fukuyama",
+      "km": 58.3,
+      "minutes": 16,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "fukuyama",
+      "v": "hiroshima",
+      "km": 103.4,
+      "minutes": 24,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "hiroshima",
+      "v": "tokuyama",
+      "km": 82.3,
+      "minutes": 24,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "tokuyama",
+      "v": "shinyamaguchi",
+      "km": 42.6,
+      "minutes": 13,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "shinyamaguchi",
+      "v": "kokura",
+      "km": 59.6,
+      "minutes": 18,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "kokura",
+      "v": "hakata",
+      "km": 67.2,
+      "minutes": 16,
+      "mode": "shinkansen_express",
+      "line": "東海道・山陽新幹線(のぞみ)"
+    },
+    {
+      "u": "hakata",
+      "v": "shintosu",
+      "km": 28.5,
+      "minutes": 14,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "shintosu",
+      "v": "kurume",
+      "km": 6.4,
+      "minutes": 5,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "kurume",
+      "v": "chikugofunagoya",
+      "km": 17.8,
+      "minutes": 10,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "chikugofunagoya",
+      "v": "shinoomuta",
+      "km": 14.4,
+      "minutes": 9,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "shinoomuta",
+      "v": "shintamana",
+      "km": 17.5,
+      "minutes": 10,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "shintamana",
+      "v": "kumamoto",
+      "km": 22.7,
+      "minutes": 12,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "kumamoto",
+      "v": "shinyatsushiro",
+      "km": 34.6,
+      "minutes": 16,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "shinyatsushiro",
+      "v": "shinminamata",
+      "km": 44.2,
+      "minutes": 20,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "shinminamata",
+      "v": "izumi-kagoshima",
+      "km": 17.1,
+      "minutes": 10,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "izumi-kagoshima",
+      "v": "sendai-kagoshima",
+      "km": 35.0,
+      "minutes": 17,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "sendai-kagoshima",
+      "v": "kagoshimachuo",
+      "km": 37.9,
+      "minutes": 18,
+      "mode": "shinkansen",
+      "line": "九州新幹線"
+    },
+    {
+      "u": "hakata",
+      "v": "kurume",
+      "km": 35.0,
+      "minutes": 11,
+      "mode": "shinkansen_express",
+      "line": "九州新幹線(さくら/みずほ)"
+    },
+    {
+      "u": "kurume",
+      "v": "kumamoto",
+      "km": 69.5,
+      "minutes": 21,
+      "mode": "shinkansen_express",
+      "line": "九州新幹線(さくら/みずほ)"
+    },
+    {
+      "u": "kumamoto",
+      "v": "kagoshimachuo",
+      "km": 152.3,
+      "minutes": 43,
+      "mode": "shinkansen_express",
+      "line": "九州新幹線(さくら/みずほ)"
+    },
+    {
+      "u": "takeoonsen",
+      "v": "ureshinoonsen",
+      "km": 11.9,
+      "minutes": 8,
+      "mode": "shinkansen",
+      "line": "西九州新幹線"
+    },
+    {
+      "u": "ureshinoonsen",
+      "v": "shinomura",
+      "km": 22.6,
+      "minutes": 12,
+      "mode": "shinkansen",
+      "line": "西九州新幹線"
+    },
+    {
+      "u": "shinomura",
+      "v": "isahaya",
+      "km": 13.0,
+      "minutes": 8,
+      "mode": "shinkansen",
+      "line": "西九州新幹線"
+    },
+    {
+      "u": "isahaya",
+      "v": "nagasaki",
+      "km": 22.0,
+      "minutes": 12,
+      "mode": "shinkansen",
+      "line": "西九州新幹線"
+    },
+    {
+      "u": "tokyo",
+      "v": "ueno",
+      "km": 4.3,
+      "minutes": 5,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "ueno",
+      "v": "omiya",
+      "km": 28.8,
+      "minutes": 14,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "omiya",
+      "v": "oyama",
+      "km": 54.3,
+      "minutes": 24,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "oyama",
+      "v": "utsunomiya",
+      "km": 32.3,
+      "minutes": 16,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "utsunomiya",
+      "v": "nasushiobara",
+      "km": 48.4,
+      "minutes": 22,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "nasushiobara",
+      "v": "shinshirakawa",
+      "km": 29.4,
+      "minutes": 14,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "shinshirakawa",
+      "v": "koriyama",
+      "km": 40.0,
+      "minutes": 18,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "koriyama",
+      "v": "fukushima",
+      "km": 45.3,
+      "minutes": 21,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "fukushima",
+      "v": "shiroishizao",
+      "km": 34.8,
+      "minutes": 16,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "shiroishizao",
+      "v": "sendai",
+      "km": 41.5,
+      "minutes": 19,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "sendai",
+      "v": "furukawa",
+      "km": 39.9,
+      "minutes": 18,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "furukawa",
+      "v": "ichinoseki",
+      "km": 47.8,
+      "minutes": 22,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "ichinoseki",
+      "v": "kitakami",
+      "km": 44.7,
+      "minutes": 20,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "kitakami",
+      "v": "hanamaki",
+      "km": 16.4,
+      "minutes": 9,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "hanamaki",
+      "v": "morioka",
+      "km": 37.3,
+      "minutes": 17,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "morioka",
+      "v": "hachinohe",
+      "km": 105.4,
+      "minutes": 44,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "hachinohe",
+      "v": "shichinohetowada",
+      "km": 37.7,
+      "minutes": 18,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "shichinohetowada",
+      "v": "shinaomori",
+      "km": 45.7,
+      "minutes": 21,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "shinaomori",
+      "v": "shinhakodatehokuto",
+      "km": 148.8,
+      "minutes": 61,
+      "mode": "shinkansen",
+      "line": "東北・北海道新幹線"
+    },
+    {
+      "u": "tokyo",
+      "v": "ueno",
+      "km": 4.3,
+      "minutes": 3,
+      "mode": "shinkansen_express",
+      "line": "東北・北海道新幹線(はやぶさ)"
+    },
+    {
+      "u": "ueno",
+      "v": "omiya",
+      "km": 28.8,
+      "minutes": 10,
+      "mode": "shinkansen_express",
+      "line": "東北・北海道新幹線(はやぶさ)"
+    },
+    {
+      "u": "omiya",
+      "v": "sendai",
+      "km": 321.5,
+      "minutes": 88,
+      "mode": "shinkansen_express",
+      "line": "東北・北海道新幹線(はやぶさ)"
+    },
+    {
+      "u": "sendai",
+      "v": "morioka",
+      "km": 182.8,
+      "minutes": 51,
+      "mode": "shinkansen_express",
+      "line": "東北・北海道新幹線(はやぶさ)"
+    },
+    {
+      "u": "morioka",
+      "v": "hachinohe",
+      "km": 105.4,
+      "minutes": 30,
+      "mode": "shinkansen_express",
+      "line": "東北・北海道新幹線(はやぶさ)"
+    },
+    {
+      "u": "hachinohe",
+      "v": "shinaomori",
+      "km": 80.9,
+      "minutes": 24,
+      "mode": "shinkansen_express",
+      "line": "東北・北海道新幹線(はやぶさ)"
+    },
+    {
+      "u": "shinaomori",
+      "v": "shinhakodatehokuto",
+      "km": 148.8,
+      "minutes": 57,
+      "mode": "shinkansen_express",
+      "line": "東北・北海道新幹線(はやぶさ)"
+    },
+    {
+      "u": "fukushima",
+      "v": "yonezawa",
+      "km": 38.2,
+      "minutes": 18,
+      "mode": "shinkansen",
+      "line": "山形新幹線"
+    },
+    {
+      "u": "yonezawa",
+      "v": "yamagata",
+      "km": 47.0,
+      "minutes": 21,
+      "mode": "shinkansen",
+      "line": "山形新幹線"
+    },
+    {
+      "u": "yamagata",
+      "v": "tendo",
+      "km": 14.6,
+      "minutes": 9,
+      "mode": "shinkansen",
+      "line": "山形新幹線"
+    },
+    {
+      "u": "tendo",
+      "v": "shinjo",
+      "km": 50.9,
+      "minutes": 23,
+      "mode": "shinkansen",
+      "line": "山形新幹線"
+    },
+    {
+      "u": "morioka",
+      "v": "tazawako",
+      "km": 40.0,
+      "minutes": 18,
+      "mode": "shinkansen",
+      "line": "秋田新幹線"
+    },
+    {
+      "u": "tazawako",
+      "v": "kakunodate",
+      "km": 20.0,
+      "minutes": 11,
+      "mode": "shinkansen",
+      "line": "秋田新幹線"
+    },
+    {
+      "u": "kakunodate",
+      "v": "omagari",
+      "km": 18.2,
+      "minutes": 10,
+      "mode": "shinkansen",
+      "line": "秋田新幹線"
+    },
+    {
+      "u": "omagari",
+      "v": "akita",
+      "km": 46.3,
+      "minutes": 21,
+      "mode": "shinkansen",
+      "line": "秋田新幹線"
+    },
+    {
+      "u": "omiya",
+      "v": "kumagaya",
+      "km": 37.8,
+      "minutes": 18,
+      "mode": "shinkansen",
+      "line": "上越新幹線"
+    },
+    {
+      "u": "kumagaya",
+      "v": "honjowaseda",
+      "km": 23.4,
+      "minutes": 12,
+      "mode": "shinkansen",
+      "line": "上越新幹線"
+    },
+    {
+      "u": "honjowaseda",
+      "v": "takasaki",
+      "km": 21.4,
+      "minutes": 11,
+      "mode": "shinkansen",
+      "line": "上越新幹線"
+    },
+    {
+      "u": "takasaki",
+      "v": "jomokogen",
+      "km": 46.7,
+      "minutes": 21,
+      "mode": "shinkansen",
+      "line": "上越新幹線"
+    },
+    {
+      "u": "jomokogen",
+      "v": "echigoyuzawa",
+      "km": 34.8,
+      "minutes": 16,
+      "mode": "shinkansen",
+      "line": "上越新幹線"
+    },
+    {
+      "u": "echigoyuzawa",
+      "v": "urasa",
+      "km": 31.3,
+      "minutes": 15,
+      "mode": "shinkansen",
+      "line": "上越新幹線"
+    },
+    {
+      "u": "urasa",
+      "v": "nagaoka",
+      "km": 35.8,
+      "minutes": 17,
+      "mode": "shinkansen",
+      "line": "上越新幹線"
+    },
+    {
+      "u": "nagaoka",
+      "v": "tsubamesanjo",
+      "km": 26.6,
+      "minutes": 13,
+      "mode": "shinkansen",
+      "line": "上越新幹線"
+    },
+    {
+      "u": "tsubamesanjo",
+      "v": "niigata",
+      "km": 35.3,
+      "minutes": 17,
+      "mode": "shinkansen",
+      "line": "上越新幹線"
+    },
+    {
+      "u": "omiya",
+      "v": "takasaki",
+      "km": 81.1,
+      "minutes": 24,
+      "mode": "shinkansen_express",
+      "line": "上越新幹線(とき)"
+    },
+    {
+      "u": "takasaki",
+      "v": "echigoyuzawa",
+      "km": 79.8,
+      "minutes": 23,
+      "mode": "shinkansen_express",
+      "line": "上越新幹線(とき)"
+    },
+    {
+      "u": "echigoyuzawa",
+      "v": "nagaoka",
+      "km": 64.5,
+      "minutes": 19,
+      "mode": "shinkansen_express",
+      "line": "上越新幹線(とき)"
+    },
+    {
+      "u": "nagaoka",
+      "v": "niigata",
+      "km": 61.9,
+      "minutes": 19,
+      "mode": "shinkansen_express",
+      "line": "上越新幹線(とき)"
+    },
+    {
+      "u": "takasaki",
+      "v": "karuizawa",
+      "km": 38.3,
+      "minutes": 18,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "karuizawa",
+      "v": "sakudaira",
+      "km": 19.2,
+      "minutes": 10,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "sakudaira",
+      "v": "ueda",
+      "km": 26.2,
+      "minutes": 13,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "ueda",
+      "v": "nagano",
+      "km": 31.6,
+      "minutes": 15,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "nagano",
+      "v": "iiyama",
+      "km": 30.7,
+      "minutes": 15,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "iiyama",
+      "v": "joetsumyoko",
+      "km": 31.8,
+      "minutes": 15,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "joetsumyoko",
+      "v": "itoigawa",
+      "km": 38.8,
+      "minutes": 18,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "itoigawa",
+      "v": "kurobeunazukionsen",
+      "km": 43.8,
+      "minutes": 20,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "kurobeunazukionsen",
+      "v": "toyama",
+      "km": 34.6,
+      "minutes": 16,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "toyama",
+      "v": "shintakaoka",
+      "km": 20.5,
+      "minutes": 11,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "shintakaoka",
+      "v": "kanazawa",
+      "km": 41.2,
+      "minutes": 19,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "kanazawa",
+      "v": "komatsu",
+      "km": 29.6,
+      "minutes": 14,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "komatsu",
+      "v": "kagaonsen",
+      "km": 14.5,
+      "minutes": 9,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "kagaonsen",
+      "v": "fukui",
+      "km": 35.1,
+      "minutes": 17,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "fukui",
+      "v": "echizentakefu",
+      "km": 20.2,
+      "minutes": 11,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "echizentakefu",
+      "v": "tsuruga",
+      "km": 34.5,
+      "minutes": 16,
+      "mode": "shinkansen",
+      "line": "北陸新幹線"
+    },
+    {
+      "u": "omiya",
+      "v": "nagano",
+      "km": 172.4,
+      "minutes": 48,
+      "mode": "shinkansen_express",
+      "line": "北陸新幹線(かがやき)"
+    },
+    {
+      "u": "nagano",
+      "v": "toyama",
+      "km": 98.6,
+      "minutes": 28,
+      "mode": "shinkansen_express",
+      "line": "北陸新幹線(かがやき)"
+    },
+    {
+      "u": "toyama",
+      "v": "kanazawa",
+      "km": 59.1,
+      "minutes": 18,
+      "mode": "shinkansen_express",
+      "line": "北陸新幹線(かがやき)"
+    },
+    {
+      "u": "kanazawa",
+      "v": "fukui",
+      "km": 77.9,
+      "minutes": 23,
+      "mode": "shinkansen_express",
+      "line": "北陸新幹線(かがやき)"
+    },
+    {
+      "u": "fukui",
+      "v": "tsuruga",
+      "km": 54.4,
+      "minutes": 17,
+      "mode": "shinkansen_express",
+      "line": "北陸新幹線(かがやき)"
+    },
+    {
+      "u": "hakodate",
+      "v": "shinhakodatehokuto",
+      "km": 19.4,
+      "minutes": 19,
+      "mode": "limited_express",
+      "line": "JR函館線・千歳線・室蘭線"
+    },
+    {
+      "u": "shinhakodatehokuto",
+      "v": "muroran",
+      "km": 70.9,
+      "minutes": 60,
+      "mode": "limited_express",
+      "line": "JR函館線・千歳線・室蘭線"
+    },
+    {
+      "u": "muroran",
+      "v": "tomakomai",
+      "km": 69.7,
+      "minutes": 60,
+      "mode": "limited_express",
+      "line": "JR函館線・千歳線・室蘭線"
+    },
+    {
+      "u": "tomakomai",
+      "v": "shinchitosekuko",
+      "km": 21.8,
+      "minutes": 21,
+      "mode": "limited_express",
+      "line": "JR函館線・千歳線・室蘭線"
+    },
+    {
+      "u": "shinchitosekuko",
+      "v": "sapporo",
+      "km": 50.3,
+      "minutes": 44,
+      "mode": "limited_express",
+      "line": "JR函館線・千歳線・室蘭線"
+    },
+    {
+      "u": "shinhakodatehokuto",
+      "v": "kutchan",
+      "km": 137.9,
+      "minutes": 175,
+      "mode": "local",
+      "line": "JR函館本線(山線)"
+    },
+    {
+      "u": "kutchan",
+      "v": "otaru",
+      "km": 47.8,
+      "minutes": 63,
+      "mode": "local",
+      "line": "JR函館本線(山線)"
+    },
+    {
+      "u": "otaru",
+      "v": "sapporo",
+      "km": 40.1,
+      "minutes": 53,
+      "mode": "local",
+      "line": "JR函館本線(山線)"
+    },
+    {
+      "u": "sapporo",
+      "v": "asahikawa",
+      "km": 136.9,
+      "minutes": 114,
+      "mode": "limited_express",
+      "line": "JR函館・宗谷本線"
+    },
+    {
+      "u": "asahikawa",
+      "v": "wakkanai",
+      "km": 233.8,
+      "minutes": 193,
+      "mode": "limited_express",
+      "line": "JR函館・宗谷本線"
+    },
+    {
+      "u": "asahikawa",
+      "v": "kitami",
+      "km": 150.7,
+      "minutes": 125,
+      "mode": "limited_express",
+      "line": "JR石北本線"
+    },
+    {
+      "u": "kitami",
+      "v": "abashiri",
+      "km": 45.5,
+      "minutes": 40,
+      "mode": "limited_express",
+      "line": "JR石北本線"
+    },
+    {
+      "u": "asahikawa",
+      "v": "furano",
+      "km": 57.5,
+      "minutes": 75,
+      "mode": "local",
+      "line": "JR富良野線"
+    },
+    {
+      "u": "furano",
+      "v": "obihiro",
+      "km": 100.7,
+      "minutes": 129,
+      "mode": "local",
+      "line": "JR富良野線"
+    },
+    {
+      "u": "tomakomai",
+      "v": "obihiro",
+      "km": 164.2,
+      "minutes": 136,
+      "mode": "limited_express",
+      "line": "JR石勝線・根室本線"
+    },
+    {
+      "u": "obihiro",
+      "v": "kushiro",
+      "km": 117.6,
+      "minutes": 98,
+      "mode": "limited_express",
+      "line": "JR石勝線・根室本線"
+    },
+    {
+      "u": "kushiro",
+      "v": "nemuro",
+      "km": 127.3,
+      "minutes": 106,
+      "mode": "limited_express",
+      "line": "JR石勝線・根室本線"
+    },
+    {
+      "u": "hachinohe",
+      "v": "misawa",
+      "km": 23.2,
+      "minutes": 22,
+      "mode": "limited_express",
+      "line": "奥羽本線・青い森鉄道"
+    },
+    {
+      "u": "misawa",
+      "v": "aomori",
+      "km": 67.1,
+      "minutes": 57,
+      "mode": "limited_express",
+      "line": "奥羽本線・青い森鉄道"
+    },
+    {
+      "u": "aomori",
+      "v": "shinaomori",
+      "km": 4.2,
+      "minutes": 6,
+      "mode": "limited_express",
+      "line": "奥羽本線・青い森鉄道"
+    },
+    {
+      "u": "shinaomori",
+      "v": "hirosaki",
+      "km": 37.7,
+      "minutes": 34,
+      "mode": "limited_express",
+      "line": "奥羽本線・青い森鉄道"
+    },
+    {
+      "u": "hirosaki",
+      "v": "odate",
+      "km": 43.0,
+      "minutes": 38,
+      "mode": "limited_express",
+      "line": "奥羽本線・青い森鉄道"
+    },
+    {
+      "u": "odate",
+      "v": "noshiro",
+      "km": 53.2,
+      "minutes": 46,
+      "mode": "limited_express",
+      "line": "奥羽本線・青い森鉄道"
+    },
+    {
+      "u": "noshiro",
+      "v": "akita",
+      "km": 64.7,
+      "minutes": 55,
+      "mode": "limited_express",
+      "line": "奥羽本線・青い森鉄道"
+    },
+    {
+      "u": "akita",
+      "v": "omagari",
+      "km": 50.8,
+      "minutes": 66,
+      "mode": "local",
+      "line": "奥羽・北上線"
+    },
+    {
+      "u": "omagari",
+      "v": "yokote",
+      "km": 23.1,
+      "minutes": 32,
+      "mode": "local",
+      "line": "奥羽・北上線"
+    },
+    {
+      "u": "yokote",
+      "v": "kitakami",
+      "km": 60.1,
+      "minutes": 78,
+      "mode": "local",
+      "line": "奥羽・北上線"
+    },
+    {
+      "u": "akita",
+      "v": "sakata",
+      "km": 111.8,
+      "minutes": 94,
+      "mode": "limited_express",
+      "line": "羽越本線"
+    },
+    {
+      "u": "sakata",
+      "v": "tsuruoka",
+      "km": 24.8,
+      "minutes": 23,
+      "mode": "limited_express",
+      "line": "羽越本線"
+    },
+    {
+      "u": "tsuruoka",
+      "v": "murakami",
+      "km": 80.5,
+      "minutes": 68,
+      "mode": "limited_express",
+      "line": "羽越本線"
+    },
+    {
+      "u": "murakami",
+      "v": "niigata",
+      "km": 60.2,
+      "minutes": 52,
+      "mode": "limited_express",
+      "line": "羽越本線"
+    },
+    {
+      "u": "morioka",
+      "v": "miyako",
+      "km": 86.5,
+      "minutes": 111,
+      "mode": "local",
+      "line": "山田線・三陸鉄道"
+    },
+    {
+      "u": "sendai",
+      "v": "ishinomaki",
+      "km": 51.5,
+      "minutes": 67,
+      "mode": "local",
+      "line": "仙石・石巻線"
+    },
+    {
+      "u": "koriyama",
+      "v": "aizuwakamatsu",
+      "km": 52.4,
+      "minutes": 68,
+      "mode": "local",
+      "line": "磐越西線"
+    },
+    {
+      "u": "aizuwakamatsu",
+      "v": "niigata",
+      "km": 109.9,
+      "minutes": 140,
+      "mode": "local",
+      "line": "磐越西線"
+    },
+    {
+      "u": "ueno",
+      "v": "tsuchiura",
+      "km": 68.3,
+      "minutes": 58,
+      "mode": "limited_express",
+      "line": "常磐線"
+    },
+    {
+      "u": "tsuchiura",
+      "v": "mito",
+      "km": 49.4,
+      "minutes": 43,
+      "mode": "limited_express",
+      "line": "常磐線"
+    },
+    {
+      "u": "mito",
+      "v": "hitachi",
+      "km": 36.1,
+      "minutes": 32,
+      "mode": "limited_express",
+      "line": "常磐線"
+    },
+    {
+      "u": "hitachi",
+      "v": "iwaki",
+      "km": 68.1,
+      "minutes": 58,
+      "mode": "limited_express",
+      "line": "常磐線"
+    },
+    {
+      "u": "iwaki",
+      "v": "sendai",
+      "km": 163.1,
+      "minutes": 135,
+      "mode": "limited_express",
+      "line": "常磐線"
+    },
+    {
+      "u": "tokyo",
+      "v": "chiba",
+      "km": 39.3,
+      "minutes": 35,
+      "mode": "limited_express",
+      "line": "総武・成田線"
+    },
+    {
+      "u": "chiba",
+      "v": "narita",
+      "km": 31.4,
+      "minutes": 28,
+      "mode": "limited_express",
+      "line": "総武・成田線"
+    },
+    {
+      "u": "narita",
+      "v": "chosi",
+      "km": 56.9,
+      "minutes": 49,
+      "mode": "limited_express",
+      "line": "総武・成田線"
+    },
+    {
+      "u": "chiba",
+      "v": "kisarazu",
+      "km": 37.6,
+      "minutes": 33,
+      "mode": "limited_express",
+      "line": "内房線"
+    },
+    {
+      "u": "kisarazu",
+      "v": "tateyama",
+      "km": 52.7,
+      "minutes": 46,
+      "mode": "limited_express",
+      "line": "内房線"
+    },
+    {
+      "u": "utsunomiya",
+      "v": "nikko",
+      "km": 40.1,
+      "minutes": 53,
+      "mode": "local",
+      "line": "日光線"
+    },
+    {
+      "u": "takasaki",
+      "v": "maebashi",
+      "km": 10.7,
+      "minutes": 16,
+      "mode": "local",
+      "line": "上越・両毛線"
+    },
+    {
+      "u": "maebashi",
+      "v": "minakami",
+      "km": 55.7,
+      "minutes": 73,
+      "mode": "local",
+      "line": "上越・両毛線"
+    },
+    {
+      "u": "minakami",
+      "v": "echigoyuzawa",
+      "km": 27.9,
+      "minutes": 38,
+      "mode": "local",
+      "line": "上越・両毛線"
+    },
+    {
+      "u": "tokyo",
+      "v": "shinjuku",
+      "km": 7.5,
+      "minutes": 12,
+      "mode": "local",
+      "line": "首都圏JR・私鉄"
+    },
+    {
+      "u": "shinjuku",
+      "v": "ikebukuro",
+      "km": 5.6,
+      "minutes": 10,
+      "mode": "local",
+      "line": "首都圏JR・私鉄"
+    },
+    {
+      "u": "ikebukuro",
+      "v": "omiya",
+      "km": 26.3,
+      "minutes": 36,
+      "mode": "local",
+      "line": "首都圏JR・私鉄"
+    },
+    {
+      "u": "shinagawa",
+      "v": "yokohama",
+      "km": 26.0,
+      "minutes": 36,
+      "mode": "local",
+      "line": "渋谷・横浜・湘南"
+    },
+    {
+      "u": "yokohama",
+      "v": "kamakura",
+      "km": 21.8,
+      "minutes": 30,
+      "mode": "local",
+      "line": "渋谷・横浜・湘南"
+    },
+    {
+      "u": "kamakura",
+      "v": "odawara",
+      "km": 45.3,
+      "minutes": 60,
+      "mode": "local",
+      "line": "渋谷・横浜・湘南"
+    },
+    {
+      "u": "shibuya",
+      "v": "shinjuku",
+      "km": 4.4,
+      "minutes": 8,
+      "mode": "local",
+      "line": "渋谷・新宿・西武秩父"
+    },
+    {
+      "u": "ikebukuro",
+      "v": "chichibu",
+      "km": 78.7,
+      "minutes": 101,
+      "mode": "local",
+      "line": "渋谷・新宿・西武秩父"
+    },
+    {
+      "u": "shinjuku",
+      "v": "hadano",
+      "km": 69.1,
+      "minutes": 89,
+      "mode": "local",
+      "line": "小田急・御殿場線"
+    },
+    {
+      "u": "hadano",
+      "v": "odawara",
+      "km": 17.6,
+      "minutes": 25,
+      "mode": "local",
+      "line": "小田急・御殿場線"
+    },
+    {
+      "u": "odawara",
+      "v": "gotemba",
+      "km": 25.6,
+      "minutes": 35,
+      "mode": "local",
+      "line": "小田急・御殿場線"
+    },
+    {
+      "u": "gotemba",
+      "v": "mishima",
+      "km": 24.2,
+      "minutes": 33,
+      "mode": "local",
+      "line": "小田急・御殿場線"
+    },
+    {
+      "u": "tokyo",
+      "v": "shinjuku",
+      "km": 7.4,
+      "minutes": 9,
+      "mode": "limited_express",
+      "line": "中央本線・篠ノ井線"
+    },
+    {
+      "u": "shinjuku",
+      "v": "tachikawa",
+      "km": 31.6,
+      "minutes": 29,
+      "mode": "limited_express",
+      "line": "中央本線・篠ノ井線"
+    },
+    {
+      "u": "tachikawa",
+      "v": "hachioji",
+      "km": 10.1,
+      "minutes": 11,
+      "mode": "limited_express",
+      "line": "中央本線・篠ノ井線"
+    },
+    {
+      "u": "hachioji",
+      "v": "otsuki",
+      "km": 44.0,
+      "minutes": 39,
+      "mode": "limited_express",
+      "line": "中央本線・篠ノ井線"
+    },
+    {
+      "u": "otsuki",
+      "v": "kofu",
+      "km": 41.9,
+      "minutes": 37,
+      "mode": "limited_express",
+      "line": "中央本線・篠ノ井線"
+    },
+    {
+      "u": "kofu",
+      "v": "kobuchizawa",
+      "km": 38.5,
+      "minutes": 34,
+      "mode": "limited_express",
+      "line": "中央本線・篠ノ井線"
+    },
+    {
+      "u": "kobuchizawa",
+      "v": "chino",
+      "km": 25.3,
+      "minutes": 24,
+      "mode": "limited_express",
+      "line": "中央本線・篠ノ井線"
+    },
+    {
+      "u": "chino",
+      "v": "shiojiri",
+      "km": 27.7,
+      "minutes": 25,
+      "mode": "limited_express",
+      "line": "中央本線・篠ノ井線"
+    },
+    {
+      "u": "shiojiri",
+      "v": "matsumoto",
+      "km": 15.9,
+      "minutes": 16,
+      "mode": "limited_express",
+      "line": "中央本線・篠ノ井線"
+    },
+    {
+      "u": "matsumoto",
+      "v": "nagano",
+      "km": 61.1,
+      "minutes": 53,
+      "mode": "limited_express",
+      "line": "中央本線・篠ノ井線"
+    },
+    {
+      "u": "tachikawa",
+      "v": "ome",
+      "km": 21.6,
+      "minutes": 30,
+      "mode": "local",
+      "line": "青梅線"
+    },
+    {
+      "u": "otsuki",
+      "v": "kawaguchiko",
+      "km": 24.7,
+      "minutes": 23,
+      "mode": "limited_express",
+      "line": "富士急行線"
+    },
+    {
+      "u": "matsumoto",
+      "v": "hakuba",
+      "km": 64.3,
+      "minutes": 55,
+      "mode": "limited_express",
+      "line": "大糸線"
+    },
+    {
+      "u": "hakuba",
+      "v": "itoigawa",
+      "km": 46.9,
+      "minutes": 41,
+      "mode": "limited_express",
+      "line": "大糸線"
+    },
+    {
+      "u": "nagaoka",
+      "v": "naoezsu",
+      "km": 77.2,
+      "minutes": 100,
+      "mode": "local",
+      "line": "信越線・えちごトキめき鉄道"
+    },
+    {
+      "u": "naoezsu",
+      "v": "joetsumyoko",
+      "km": 12.3,
+      "minutes": 18,
+      "mode": "local",
+      "line": "信越線・えちごトキめき鉄道"
+    },
+    {
+      "u": "nagoya",
+      "v": "kanayama",
+      "km": 4.3,
+      "minutes": 6,
+      "mode": "limited_express",
+      "line": "飯田線・中央西線"
+    },
+    {
+      "u": "kanayama",
+      "v": "tajimi",
+      "km": 35.7,
+      "minutes": 32,
+      "mode": "limited_express",
+      "line": "飯田線・中央西線"
+    },
+    {
+      "u": "tajimi",
+      "v": "nakatsugawa",
+      "km": 47.9,
+      "minutes": 42,
+      "mode": "limited_express",
+      "line": "飯田線・中央西線"
+    },
+    {
+      "u": "nakatsugawa",
+      "v": "shiojiri",
+      "km": 96.6,
+      "minutes": 81,
+      "mode": "limited_express",
+      "line": "飯田線・中央西線"
+    },
+    {
+      "u": "toyohashi",
+      "v": "iida",
+      "km": 115.5,
+      "minutes": 147,
+      "mode": "local",
+      "line": "飯田線"
+    },
+    {
+      "u": "iida",
+      "v": "shiojiri",
+      "km": 83.3,
+      "minutes": 107,
+      "mode": "local",
+      "line": "飯田線"
+    },
+    {
+      "u": "atami",
+      "v": "ito",
+      "km": 17.6,
+      "minutes": 17,
+      "mode": "limited_express",
+      "line": "伊東・伊豆急行線"
+    },
+    {
+      "u": "ito",
+      "v": "shimoda",
+      "km": 43.4,
+      "minutes": 38,
+      "mode": "limited_express",
+      "line": "伊東・伊豆急行線"
+    },
+    {
+      "u": "nagoya",
+      "v": "gifu",
+      "km": 35.2,
+      "minutes": 32,
+      "mode": "limited_express",
+      "line": "高山本線"
+    },
+    {
+      "u": "gifu",
+      "v": "takayama",
+      "km": 113.2,
+      "minutes": 95,
+      "mode": "limited_express",
+      "line": "高山本線"
+    },
+    {
+      "u": "takayama",
+      "v": "toyama",
+      "km": 76.2,
+      "minutes": 65,
+      "mode": "limited_express",
+      "line": "高山本線"
+    },
+    {
+      "u": "kanazawa",
+      "v": "nanao",
+      "km": 71.9,
+      "minutes": 61,
+      "mode": "limited_express",
+      "line": "七尾線"
+    },
+    {
+      "u": "maibara",
+      "v": "nagahama",
+      "km": 9.0,
+      "minutes": 10,
+      "mode": "limited_express",
+      "line": "北陸本線・小浜線"
+    },
+    {
+      "u": "nagahama",
+      "v": "tsuruga",
+      "km": 41.8,
+      "minutes": 37,
+      "mode": "limited_express",
+      "line": "北陸本線・小浜線"
+    },
+    {
+      "u": "tsuruga",
+      "v": "obama",
+      "km": 42.4,
+      "minutes": 56,
+      "mode": "local",
+      "line": "小浜線"
+    },
+    {
+      "u": "obama",
+      "v": "maizuru",
+      "km": 47.3,
+      "minutes": 62,
+      "mode": "local",
+      "line": "小浜線"
+    },
+    {
+      "u": "osaka",
+      "v": "shinosaka",
+      "km": 4.2,
+      "minutes": 6,
+      "mode": "limited_express",
+      "line": "湖西・北陸特急(サンダーバード等)"
+    },
+    {
+      "u": "shinosaka",
+      "v": "kyoto",
+      "km": 44.7,
+      "minutes": 39,
+      "mode": "limited_express",
+      "line": "湖西・北陸特急(サンダーバード等)"
+    },
+    {
+      "u": "kyoto",
+      "v": "tsuruga",
+      "km": 94.1,
+      "minutes": 54,
+      "mode": "limited_express",
+      "line": "湖西・北陸特急(サンダーバード等)"
+    },
+    {
+      "u": "nagoya",
+      "v": "gifu",
+      "km": 35.8,
+      "minutes": 48,
+      "mode": "local",
+      "line": "東海道線(名古屋〜大阪)"
+    },
+    {
+      "u": "gifu",
+      "v": "maibara",
+      "km": 54.1,
+      "minutes": 71,
+      "mode": "local",
+      "line": "東海道線(名古屋〜大阪)"
+    },
+    {
+      "u": "maibara",
+      "v": "kusatsu",
+      "km": 54.7,
+      "minutes": 71,
+      "mode": "local",
+      "line": "東海道線(名古屋〜大阪)"
+    },
+    {
+      "u": "kusatsu",
+      "v": "otsu",
+      "km": 11.3,
+      "minutes": 17,
+      "mode": "local",
+      "line": "東海道線(名古屋〜大阪)"
+    },
+    {
+      "u": "otsu",
+      "v": "kyoto",
+      "km": 12.2,
+      "minutes": 18,
+      "mode": "local",
+      "line": "東海道線(名古屋〜大阪)"
+    },
+    {
+      "u": "kyoto",
+      "v": "shinosaka",
+      "km": 45.4,
+      "minutes": 60,
+      "mode": "local",
+      "line": "東海道線(名古屋〜大阪)"
+    },
+    {
+      "u": "shinosaka",
+      "v": "osaka",
+      "km": 3.8,
+      "minutes": 5,
+      "mode": "local",
+      "line": "東海道線(名古屋〜大阪)"
+    },
+    {
+      "u": "osaka",
+      "v": "sannomiya",
+      "km": 34.1,
+      "minutes": 46,
+      "mode": "local",
+      "line": "東海道線(名古屋〜大阪)"
+    },
+    {
+      "u": "sannomiya",
+      "v": "nishiakashi",
+      "km": 26.9,
+      "minutes": 37,
+      "mode": "local",
+      "line": "東海道線(名古屋〜大阪)"
+    },
+    {
+      "u": "nishiakashi",
+      "v": "himeji",
+      "km": 37.8,
+      "minutes": 50,
+      "mode": "local",
+      "line": "東海道線(名古屋〜大阪)"
+    },
+    {
+      "u": "nagoya",
+      "v": "yokkaichi",
+      "km": 39.7,
+      "minutes": 35,
+      "mode": "limited_express",
+      "line": "関西・紀勢線(南紀)"
+    },
+    {
+      "u": "yokkaichi",
+      "v": "tsu",
+      "km": 33.7,
+      "minutes": 30,
+      "mode": "limited_express",
+      "line": "関西・紀勢線(南紀)"
+    },
+    {
+      "u": "tsu",
+      "v": "matsusaka",
+      "km": 21.5,
+      "minutes": 20,
+      "mode": "limited_express",
+      "line": "関西・紀勢線(南紀)"
+    },
+    {
+      "u": "matsusaka",
+      "v": "iseshi",
+      "km": 22.7,
+      "minutes": 21,
+      "mode": "limited_express",
+      "line": "関西・紀勢線(南紀)"
+    },
+    {
+      "u": "iseshi",
+      "v": "owase",
+      "km": 81.2,
+      "minutes": 69,
+      "mode": "limited_express",
+      "line": "関西・紀勢線(南紀)"
+    },
+    {
+      "u": "owase",
+      "v": "kumanoshi",
+      "km": 27.2,
+      "minutes": 25,
+      "mode": "limited_express",
+      "line": "関西・紀勢線(南紀)"
+    },
+    {
+      "u": "kumanoshi",
+      "v": "shingu",
+      "km": 25.0,
+      "minutes": 23,
+      "mode": "limited_express",
+      "line": "関西・紀勢線(南紀)"
+    },
+    {
+      "u": "osaka",
+      "v": "tennoji",
+      "km": 7.8,
+      "minutes": 9,
+      "mode": "limited_express",
+      "line": "きのくに線(くろしお)"
+    },
+    {
+      "u": "tennoji",
+      "v": "kansaiairport-st",
+      "km": 41.6,
+      "minutes": 37,
+      "mode": "limited_express",
+      "line": "きのくに線(くろしお)"
+    },
+    {
+      "u": "kansaiairport-st",
+      "v": "wakayama",
+      "km": 28.1,
+      "minutes": 26,
+      "mode": "limited_express",
+      "line": "きのくに線(くろしお)"
+    },
+    {
+      "u": "wakayama",
+      "v": "tanabe",
+      "km": 71.0,
+      "minutes": 61,
+      "mode": "limited_express",
+      "line": "きのくに線(くろしお)"
+    },
+    {
+      "u": "tanabe",
+      "v": "shirahama",
+      "km": 6.1,
+      "minutes": 8,
+      "mode": "limited_express",
+      "line": "きのくに線(くろしお)"
+    },
+    {
+      "u": "shirahama",
+      "v": "shingu",
+      "km": 68.6,
+      "minutes": 59,
+      "mode": "limited_express",
+      "line": "きのくに線(くろしお)"
+    },
+    {
+      "u": "osaka",
+      "v": "tennoji",
+      "km": 8.0,
+      "minutes": 13,
+      "mode": "local",
+      "line": "大和路線・近鉄連絡"
+    },
+    {
+      "u": "tennoji",
+      "v": "nara",
+      "km": 34.9,
+      "minutes": 47,
+      "mode": "local",
+      "line": "大和路線・近鉄連絡"
+    },
+    {
+      "u": "nara",
+      "v": "kashihara",
+      "km": 23.3,
+      "minutes": 32,
+      "mode": "local",
+      "line": "大和路線・近鉄連絡"
+    },
+    {
+      "u": "kashihara",
+      "v": "kyoto",
+      "km": 65.3,
+      "minutes": 85,
+      "mode": "local",
+      "line": "大和路線・近鉄連絡"
+    },
+    {
+      "u": "kashihara",
+      "v": "tsu",
+      "km": 85.6,
+      "minutes": 72,
+      "mode": "limited_express",
+      "line": "近鉄大阪・伊勢連絡"
+    },
+    {
+      "u": "tsu",
+      "v": "iseshi",
+      "km": 39.7,
+      "minutes": 35,
+      "mode": "limited_express",
+      "line": "近鉄大阪・伊勢連絡"
+    },
+    {
+      "u": "kyoto",
+      "v": "fukuchiyama",
+      "km": 82.5,
+      "minutes": 70,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "fukuchiyama",
+      "v": "maizuru",
+      "km": 30.7,
+      "minutes": 28,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "maizuru",
+      "v": "amanohashidate",
+      "km": 22.5,
+      "minutes": 21,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "amanohashidate",
+      "v": "toyooka",
+      "km": 40.9,
+      "minutes": 36,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "toyooka",
+      "v": "kinosakionsen",
+      "km": 10.9,
+      "minutes": 12,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "kinosakionsen",
+      "v": "tottori",
+      "km": 67.2,
+      "minutes": 57,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "tottori",
+      "v": "kurayoshi",
+      "km": 42.0,
+      "minutes": 37,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "kurayoshi",
+      "v": "yonago",
+      "km": 56.6,
+      "minutes": 49,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "yonago",
+      "v": "matsue",
+      "km": 28.9,
+      "minutes": 24,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "matsue",
+      "v": "izumoshi",
+      "km": 32.7,
+      "minutes": 27,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "izumoshi",
+      "v": "oda",
+      "km": 36.5,
+      "minutes": 33,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "oda",
+      "v": "hamada",
+      "km": 60.9,
+      "minutes": 52,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "hamada",
+      "v": "masuda",
+      "km": 40.6,
+      "minutes": 36,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "masuda",
+      "v": "hagi",
+      "km": 59.8,
+      "minutes": 51,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "hagi",
+      "v": "shinshimonoseki",
+      "km": 75.5,
+      "minutes": 64,
+      "mode": "limited_express",
+      "line": "山陰本線・福知山線・丹後"
+    },
+    {
+      "u": "shinosaka",
+      "v": "fukuchiyama",
+      "km": 87.3,
+      "minutes": 74,
+      "mode": "limited_express",
+      "line": "福知山線(こうのとり)"
+    },
+    {
+      "u": "shinkobe",
+      "v": "sannomiya",
+      "km": 2.0,
+      "minutes": 5,
+      "mode": "local",
+      "line": "新幹線-在来線連絡(新神戸-三ノ宮)"
+    },
+    {
+      "u": "shinkurashiki",
+      "v": "kurashiki",
+      "km": 11.1,
+      "minutes": 17,
+      "mode": "local",
+      "line": "新幹線-在来線連絡(新倉敷-倉敷)"
+    },
+    {
+      "u": "shinonomichi",
+      "v": "onomichi",
+      "km": 3.8,
+      "minutes": 8,
+      "mode": "local",
+      "line": "新幹線-在来線連絡(新尾道-尾道)"
+    },
+    {
+      "u": "shiniwakuni",
+      "v": "iwakuni",
+      "km": 9.6,
+      "minutes": 15,
+      "mode": "local",
+      "line": "新幹線-在来線連絡(新岩国-岩国)"
+    },
+    {
+      "u": "shinshimonoseki",
+      "v": "shimonoseki",
+      "km": 8.3,
+      "minutes": 13,
+      "mode": "local",
+      "line": "新幹線-在来線連絡(新下関-下関)"
+    },
+    {
+      "u": "okayama",
+      "v": "kurashiki",
+      "km": 15.9,
+      "minutes": 12,
+      "mode": "limited_express",
+      "line": "伯備線(やくも)"
+    },
+    {
+      "u": "kurashiki",
+      "v": "niimi",
+      "km": 64.4,
+      "minutes": 58,
+      "mode": "limited_express",
+      "line": "伯備線(やくも)"
+    },
+    {
+      "u": "niimi",
+      "v": "yonago",
+      "km": 74.2,
+      "minutes": 62,
+      "mode": "limited_express",
+      "line": "伯備線(やくも)"
+    },
+    {
+      "u": "okayama",
+      "v": "tsuyama",
+      "km": 54.6,
+      "minutes": 71,
+      "mode": "local",
+      "line": "津山・因美線"
+    },
+    {
+      "u": "tsuyama",
+      "v": "tottori",
+      "km": 65.4,
+      "minutes": 85,
+      "mode": "local",
+      "line": "津山・因美線"
+    },
+    {
+      "u": "niimi",
+      "v": "miyoshi",
+      "km": 72.9,
+      "minutes": 94,
+      "mode": "local",
+      "line": "芸備線"
+    },
+    {
+      "u": "miyoshi",
+      "v": "hiroshima",
+      "km": 70.2,
+      "minutes": 91,
+      "mode": "local",
+      "line": "芸備線"
+    },
+    {
+      "u": "okayama",
+      "v": "kurashiki",
+      "km": 19.5,
+      "minutes": 27,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "kurashiki",
+      "v": "fukuyama",
+      "km": 48.5,
+      "minutes": 64,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "fukuyama",
+      "v": "onomichi",
+      "km": 22.4,
+      "minutes": 31,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "onomichi",
+      "v": "mihara",
+      "km": 12.6,
+      "minutes": 19,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "mihara",
+      "v": "kure",
+      "km": 63.6,
+      "minutes": 82,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "kure",
+      "v": "hiroshima",
+      "km": 23.1,
+      "minutes": 32,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "hiroshima",
+      "v": "iwakuni",
+      "km": 42.1,
+      "minutes": 56,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "iwakuni",
+      "v": "tokuyama",
+      "km": 51.2,
+      "minutes": 67,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "tokuyama",
+      "v": "shinyamaguchi",
+      "km": 46.7,
+      "minutes": 61,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "shinyamaguchi",
+      "v": "asa",
+      "km": 27.8,
+      "minutes": 38,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "asa",
+      "v": "shimonoseki",
+      "km": 30.6,
+      "minutes": 41,
+      "mode": "local",
+      "line": "山陽本線(岡山〜下関)・呉線"
+    },
+    {
+      "u": "shinyamaguchi",
+      "v": "yamaguchi",
+      "km": 14.4,
+      "minutes": 15,
+      "mode": "limited_express",
+      "line": "山口線(スーパーおき)"
+    },
+    {
+      "u": "yamaguchi",
+      "v": "tsuwano",
+      "km": 51.9,
+      "minutes": 45,
+      "mode": "limited_express",
+      "line": "山口線(スーパーおき)"
+    },
+    {
+      "u": "tsuwano",
+      "v": "masuda",
+      "km": 29.0,
+      "minutes": 27,
+      "mode": "limited_express",
+      "line": "山口線(スーパーおき)"
+    },
+    {
+      "u": "okayama",
+      "v": "sakaide",
+      "km": 38.4,
+      "minutes": 34,
+      "mode": "limited_express",
+      "line": "瀬戸大橋線・土讃線(南風)"
+    },
+    {
+      "u": "sakaide",
+      "v": "utazu",
+      "km": 4.6,
+      "minutes": 5,
+      "mode": "limited_express",
+      "line": "瀬戸大橋線・土讃線(南風)"
+    },
+    {
+      "u": "utazu",
+      "v": "marugame",
+      "km": 2.8,
+      "minutes": 4,
+      "mode": "limited_express",
+      "line": "瀬戸大橋線・土讃線(南風)"
+    },
+    {
+      "u": "marugame",
+      "v": "kotohira",
+      "km": 14.1,
+      "minutes": 14,
+      "mode": "limited_express",
+      "line": "瀬戸大橋線・土讃線(南風)"
+    },
+    {
+      "u": "kotohira",
+      "v": "awaikeda",
+      "km": 27.3,
+      "minutes": 27,
+      "mode": "limited_express",
+      "line": "瀬戸大橋線・土讃線(南風)"
+    },
+    {
+      "u": "awaikeda",
+      "v": "oboke",
+      "km": 19.6,
+      "minutes": 18,
+      "mode": "limited_express",
+      "line": "瀬戸大橋線・土讃線(南風)"
+    },
+    {
+      "u": "oboke",
+      "v": "gomen",
+      "km": 49.4,
+      "minutes": 43,
+      "mode": "limited_express",
+      "line": "瀬戸大橋線・土讃線(南風)"
+    },
+    {
+      "u": "gomen",
+      "v": "kochi",
+      "km": 10.7,
+      "minutes": 10,
+      "mode": "limited_express",
+      "line": "瀬戸大橋線・土讃線(南風)"
+    },
+    {
+      "u": "takamatsu",
+      "v": "sakaide",
+      "km": 21.3,
+      "minutes": 16,
+      "mode": "limited_express",
+      "line": "予讃線(しおかぜ・宇和海)"
+    },
+    {
+      "u": "utazu",
+      "v": "kanonji",
+      "km": 30.2,
+      "minutes": 23,
+      "mode": "limited_express",
+      "line": "予讃線(しおかぜ・宇和海)"
+    },
+    {
+      "u": "kanonji",
+      "v": "iyomishima",
+      "km": 17.9,
+      "minutes": 14,
+      "mode": "limited_express",
+      "line": "予讃線(しおかぜ・宇和海)"
+    },
+    {
+      "u": "iyomishima",
+      "v": "niihama",
+      "km": 26.6,
+      "minutes": 21,
+      "mode": "limited_express",
+      "line": "予讃線(しおかぜ・宇和海)"
+    },
+    {
+      "u": "niihama",
+      "v": "iyo-saijo",
+      "km": 12.6,
+      "minutes": 10,
+      "mode": "limited_express",
+      "line": "予讃線(しおかぜ・宇和海)"
+    },
+    {
+      "u": "iyo-saijo",
+      "v": "imabari",
+      "km": 30.4,
+      "minutes": 24,
+      "mode": "limited_express",
+      "line": "予讃線(しおかぜ・宇和海)"
+    },
+    {
+      "u": "imabari",
+      "v": "matsuyama",
+      "km": 49.6,
+      "minutes": 40,
+      "mode": "limited_express",
+      "line": "予讃線(しおかぜ・宇和海)"
+    },
+    {
+      "u": "matsuyama",
+      "v": "iyo-ozu",
+      "km": 48.2,
+      "minutes": 36,
+      "mode": "limited_express",
+      "line": "予讃線(しおかぜ・宇和海)"
+    },
+    {
+      "u": "iyo-ozu",
+      "v": "yawatahama",
+      "km": 15.7,
+      "minutes": 14,
+      "mode": "limited_express",
+      "line": "予讃線(しおかぜ・宇和海)"
+    },
+    {
+      "u": "yawatahama",
+      "v": "uwajima",
+      "km": 37.2,
+      "minutes": 35,
+      "mode": "limited_express",
+      "line": "予讃線(しおかぜ・宇和海)"
+    },
+    {
+      "u": "takamatsu",
+      "v": "naruto",
+      "km": 67.5,
+      "minutes": 58,
+      "mode": "limited_express",
+      "line": "高徳・鳴門・徳島・牟岐線"
+    },
+    {
+      "u": "naruto",
+      "v": "tokushima",
+      "km": 15.1,
+      "minutes": 15,
+      "mode": "limited_express",
+      "line": "高徳・鳴門・徳島・牟岐線"
+    },
+    {
+      "u": "tokushima",
+      "v": "awakamojima",
+      "km": 18.9,
+      "minutes": 18,
+      "mode": "limited_express",
+      "line": "高徳・鳴門・徳島・牟岐線"
+    },
+    {
+      "u": "awakamojima",
+      "v": "awaikeda",
+      "km": 55.1,
+      "minutes": 52,
+      "mode": "limited_express",
+      "line": "高徳・鳴門・徳島・牟岐線"
+    },
+    {
+      "u": "tokushima",
+      "v": "anan",
+      "km": 24.5,
+      "minutes": 23,
+      "mode": "limited_express",
+      "line": "牟岐線(むろと)"
+    },
+    {
+      "u": "anan",
+      "v": "kaifu",
+      "km": 54.8,
+      "minutes": 47,
+      "mode": "limited_express",
+      "line": "牟岐線(むろと)"
+    },
+    {
+      "u": "kochi",
+      "v": "susaki",
+      "km": 37.8,
+      "minutes": 34,
+      "mode": "limited_express",
+      "line": "土讃・土佐くろしお鉄道(あしずり)"
+    },
+    {
+      "u": "susaki",
+      "v": "kubokawa",
+      "km": 29.5,
+      "minutes": 27,
+      "mode": "limited_express",
+      "line": "土讃・土佐くろしお鉄道(あしずり)"
+    },
+    {
+      "u": "kubokawa",
+      "v": "nakamura",
+      "km": 37.5,
+      "minutes": 33,
+      "mode": "limited_express",
+      "line": "土讃・土佐くろしお鉄道(あしずり)"
+    },
+    {
+      "u": "nakamura",
+      "v": "sukumo",
+      "km": 26.6,
+      "minutes": 25,
+      "mode": "limited_express",
+      "line": "土讃・土佐くろしお鉄道(あしずり)"
+    },
+    {
+      "u": "shimonoseki",
+      "v": "kokura",
+      "km": 11.8,
+      "minutes": 14,
+      "mode": "local",
+      "line": "関門連絡(在来線)"
+    },
+    {
+      "u": "kokura",
+      "v": "ororio",
+      "km": 19.5,
+      "minutes": 19,
+      "mode": "limited_express",
+      "line": "鹿児島本線(ソニック・きらめき)"
+    },
+    {
+      "u": "ororio",
+      "v": "hakata",
+      "km": 49.6,
+      "minutes": 43,
+      "mode": "limited_express",
+      "line": "鹿児島本線(ソニック・きらめき)"
+    },
+    {
+      "u": "hakata",
+      "v": "shintosu",
+      "km": 30.8,
+      "minutes": 28,
+      "mode": "limited_express",
+      "line": "鹿児島本線(ソニック・きらめき)"
+    },
+    {
+      "u": "shintosu",
+      "v": "kurume",
+      "km": 7.0,
+      "minutes": 9,
+      "mode": "limited_express",
+      "line": "鹿児島本線(ソニック・きらめき)"
+    },
+    {
+      "u": "shintosu",
+      "v": "saga",
+      "km": 23.7,
+      "minutes": 15,
+      "mode": "limited_express",
+      "line": "長崎・佐世保線(リレーかもめ・みどり)"
+    },
+    {
+      "u": "saga",
+      "v": "takeoonsen",
+      "km": 28.0,
+      "minutes": 21,
+      "mode": "limited_express",
+      "line": "長崎・佐世保線(リレーかもめ・みどり)"
+    },
+    {
+      "u": "takeoonsen",
+      "v": "sasebo",
+      "km": 34.0,
+      "minutes": 31,
+      "mode": "limited_express",
+      "line": "長崎・佐世保線(リレーかもめ・みどり)"
+    },
+    {
+      "u": "hakata",
+      "v": "karatsu",
+      "km": 55.6,
+      "minutes": 72,
+      "mode": "local",
+      "line": "唐津・筑肥線"
+    },
+    {
+      "u": "karatsu",
+      "v": "saga",
+      "km": 45.4,
+      "minutes": 60,
+      "mode": "local",
+      "line": "唐津・筑肥線"
+    },
+    {
+      "u": "kurume",
+      "v": "hita",
+      "km": 49.6,
+      "minutes": 43,
+      "mode": "limited_express",
+      "line": "久大本線(ゆふいんの森)"
+    },
+    {
+      "u": "hita",
+      "v": "yufuin",
+      "km": 47.8,
+      "minutes": 42,
+      "mode": "limited_express",
+      "line": "久大本線(ゆふいんの森)"
+    },
+    {
+      "u": "yufuin",
+      "v": "oita",
+      "km": 28.8,
+      "minutes": 26,
+      "mode": "limited_express",
+      "line": "久大本線(ゆふいんの森)"
+    },
+    {
+      "u": "kumamoto",
+      "v": "aso",
+      "km": 48.8,
+      "minutes": 43,
+      "mode": "limited_express",
+      "line": "豊肥本線"
+    },
+    {
+      "u": "aso",
+      "v": "oita",
+      "km": 72.1,
+      "minutes": 61,
+      "mode": "limited_express",
+      "line": "豊肥本線"
+    },
+    {
+      "u": "kokura",
+      "v": "yukuhashi",
+      "km": 23.6,
+      "minutes": 22,
+      "mode": "limited_express",
+      "line": "日豊本線(ソニック・にちりん・きりしま)"
+    },
+    {
+      "u": "yukuhashi",
+      "v": "nakatsu",
+      "km": 30.2,
+      "minutes": 27,
+      "mode": "limited_express",
+      "line": "日豊本線(ソニック・にちりん・きりしま)"
+    },
+    {
+      "u": "nakatsu",
+      "v": "beppu",
+      "km": 55.9,
+      "minutes": 48,
+      "mode": "limited_express",
+      "line": "日豊本線(ソニック・にちりん・きりしま)"
+    },
+    {
+      "u": "beppu",
+      "v": "oita",
+      "km": 13.6,
+      "minutes": 14,
+      "mode": "limited_express",
+      "line": "日豊本線(ソニック・にちりん・きりしま)"
+    },
+    {
+      "u": "oita",
+      "v": "saiki",
+      "km": 49.2,
+      "minutes": 43,
+      "mode": "limited_express",
+      "line": "日豊本線(ソニック・にちりん・きりしま)"
+    },
+    {
+      "u": "saiki",
+      "v": "nobeoka",
+      "km": 57.6,
+      "minutes": 50,
+      "mode": "limited_express",
+      "line": "日豊本線(ソニック・にちりん・きりしま)"
+    },
+    {
+      "u": "nobeoka",
+      "v": "miyazaki",
+      "km": 95.5,
+      "minutes": 80,
+      "mode": "limited_express",
+      "line": "日豊本線(ソニック・にちりん・きりしま)"
+    },
+    {
+      "u": "miyazaki",
+      "v": "miyakonojo",
+      "km": 48.0,
+      "minutes": 42,
+      "mode": "limited_express",
+      "line": "日豊本線(ソニック・にちりん・きりしま)"
+    },
+    {
+      "u": "miyakonojo",
+      "v": "kirishimajingu",
+      "km": 27.4,
+      "minutes": 25,
+      "mode": "limited_express",
+      "line": "日豊本線(ソニック・にちりん・きりしま)"
+    },
+    {
+      "u": "kirishimajingu",
+      "v": "kagoshimachuo",
+      "km": 49.4,
+      "minutes": 43,
+      "mode": "limited_express",
+      "line": "日豊本線(ソニック・にちりん・きりしま)"
+    },
+    {
+      "u": "shinyatsushiro",
+      "v": "hitoyoshi",
+      "km": 43.9,
+      "minutes": 58,
+      "mode": "local",
+      "line": "肥薩・指宿枕崎線"
+    },
+    {
+      "u": "hitoyoshi",
+      "v": "kagoshimachuo",
+      "km": 90.6,
+      "minutes": 116,
+      "mode": "local",
+      "line": "肥薩・指宿枕崎線"
+    },
+    {
+      "u": "kagoshimachuo",
+      "v": "ibusuki",
+      "km": 49.3,
+      "minutes": 65,
+      "mode": "local",
+      "line": "肥薩・指宿枕崎線"
+    }
+  ]
+}

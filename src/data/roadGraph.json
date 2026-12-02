@@ -1,0 +1,661 @@
+{
+  "nodes": 58,
+  "edges": [
+    {
+      "u": "bus-hakodate",
+      "v": "bus-sapporo",
+      "km": 189.5,
+      "minutes": 159,
+      "tollYen": 4600,
+      "road": "道央道"
+    },
+    {
+      "u": "bus-sapporo",
+      "v": "bus-asahikawa",
+      "km": 139.2,
+      "minutes": 118,
+      "tollYen": 3420,
+      "road": "道央道"
+    },
+    {
+      "u": "bus-aomori",
+      "v": "bus-hakodate",
+      "km": 115.0,
+      "minutes": 230,
+      "tollYen": 18000,
+      "road": "青函フェリー(車航送)"
+    },
+    {
+      "u": "bus-aomori",
+      "v": "bus-morioka",
+      "km": 161.0,
+      "minutes": 136,
+      "tollYen": 3930,
+      "road": "東北道"
+    },
+    {
+      "u": "bus-morioka",
+      "v": "bus-sendai",
+      "km": 200.6,
+      "minutes": 168,
+      "tollYen": 4860,
+      "road": "東北道"
+    },
+    {
+      "u": "bus-sendai",
+      "v": "bus-fukushima",
+      "km": 83.5,
+      "minutes": 73,
+      "tollYen": 2110,
+      "road": "東北道"
+    },
+    {
+      "u": "bus-fukushima",
+      "v": "bus-koriyama",
+      "km": 49.8,
+      "minutes": 45,
+      "tollYen": 1320,
+      "road": "東北道"
+    },
+    {
+      "u": "bus-koriyama",
+      "v": "bus-utsunomiya",
+      "km": 127.7,
+      "minutes": 109,
+      "tollYen": 3150,
+      "road": "東北道"
+    },
+    {
+      "u": "bus-utsunomiya",
+      "v": "bus-omiya",
+      "km": 95.1,
+      "minutes": 82,
+      "tollYen": 2380,
+      "road": "東北道"
+    },
+    {
+      "u": "bus-omiya",
+      "v": "bus-tokyo",
+      "km": 32.0,
+      "minutes": 42,
+      "tollYen": 950,
+      "road": "首都高・東北道"
+    },
+    {
+      "u": "bus-akita",
+      "v": "bus-morioka",
+      "km": 106.5,
+      "minutes": 91,
+      "tollYen": 2650,
+      "road": "秋田・東北横断"
+    },
+    {
+      "u": "bus-yamagata",
+      "v": "bus-sendai",
+      "km": 60.1,
+      "minutes": 54,
+      "tollYen": 1560,
+      "road": "山形道"
+    },
+    {
+      "u": "bus-akita",
+      "v": "bus-yamagata",
+      "km": 203.5,
+      "minutes": 170,
+      "tollYen": 4930,
+      "road": "東北中央・磐越"
+    },
+    {
+      "u": "bus-yamagata",
+      "v": "bus-fukushima",
+      "km": 69.7,
+      "minutes": 62,
+      "tollYen": 1790,
+      "road": "東北中央・磐越"
+    },
+    {
+      "u": "bus-koriyama",
+      "v": "bus-niigata",
+      "km": 161.3,
+      "minutes": 136,
+      "tollYen": 3940,
+      "road": "磐越道"
+    },
+    {
+      "u": "bus-sendai",
+      "v": "bus-mito",
+      "km": 264.4,
+      "minutes": 219,
+      "tollYen": 6360,
+      "road": "常磐道"
+    },
+    {
+      "u": "bus-mito",
+      "v": "bus-tokyo",
+      "km": 123.4,
+      "minutes": 105,
+      "tollYen": 3050,
+      "road": "常磐道"
+    },
+    {
+      "u": "bus-niigata",
+      "v": "bus-takasaki",
+      "km": 219.3,
+      "minutes": 183,
+      "tollYen": 5300,
+      "road": "関越道"
+    },
+    {
+      "u": "bus-takasaki",
+      "v": "bus-omiya",
+      "km": 88.8,
+      "minutes": 77,
+      "tollYen": 2240,
+      "road": "関越道"
+    },
+    {
+      "u": "bus-omiya",
+      "v": "bus-shinjuku",
+      "km": 31.2,
+      "minutes": 30,
+      "tollYen": 880,
+      "road": "関越道"
+    },
+    {
+      "u": "bus-niigata",
+      "v": "bus-toyama",
+      "km": 262.6,
+      "minutes": 218,
+      "tollYen": 6320,
+      "road": "北陸道"
+    },
+    {
+      "u": "bus-toyama",
+      "v": "bus-kanazawa",
+      "km": 64.8,
+      "minutes": 58,
+      "tollYen": 1670,
+      "road": "北陸道"
+    },
+    {
+      "u": "bus-kanazawa",
+      "v": "bus-fukui",
+      "km": 85.4,
+      "minutes": 74,
+      "tollYen": 2160,
+      "road": "北陸道"
+    },
+    {
+      "u": "bus-fukui",
+      "v": "bus-otsu",
+      "km": 146.2,
+      "minutes": 124,
+      "tollYen": 3590,
+      "road": "北陸道"
+    },
+    {
+      "u": "bus-takasaki",
+      "v": "bus-nagano",
+      "km": 101.6,
+      "minutes": 87,
+      "tollYen": 2540,
+      "road": "上信越道"
+    },
+    {
+      "u": "bus-nagano",
+      "v": "bus-toyama",
+      "km": 108.2,
+      "minutes": 93,
+      "tollYen": 2690,
+      "road": "上信越道"
+    },
+    {
+      "u": "bus-nagano",
+      "v": "bus-matsumoto",
+      "km": 62.1,
+      "minutes": 55,
+      "tollYen": 1610,
+      "road": "長野・中央道"
+    },
+    {
+      "u": "bus-matsumoto",
+      "v": "bus-kofu",
+      "km": 102.8,
+      "minutes": 88,
+      "tollYen": 2570,
+      "road": "長野・中央道"
+    },
+    {
+      "u": "bus-kofu",
+      "v": "bus-shinjuku",
+      "km": 126.8,
+      "minutes": 108,
+      "tollYen": 3130,
+      "road": "長野・中央道"
+    },
+    {
+      "u": "bus-matsumoto",
+      "v": "bus-nagoya",
+      "km": 189.9,
+      "minutes": 159,
+      "tollYen": 4610,
+      "road": "中央道(西)"
+    },
+    {
+      "u": "bus-toyama",
+      "v": "bus-gifu",
+      "km": 184.9,
+      "minutes": 155,
+      "tollYen": 4500,
+      "road": "東海北陸道"
+    },
+    {
+      "u": "bus-gifu",
+      "v": "bus-nagoya",
+      "km": 36.2,
+      "minutes": 34,
+      "tollYen": 1000,
+      "road": "東海北陸道"
+    },
+    {
+      "u": "bus-shinjuku",
+      "v": "bus-yokohama",
+      "km": 35.0,
+      "minutes": 40,
+      "tollYen": 1100,
+      "road": "首都高・保土ヶ谷BP"
+    },
+    {
+      "u": "bus-yokohama",
+      "v": "bus-shizuoka",
+      "km": 155.0,
+      "minutes": 131,
+      "tollYen": 3790,
+      "road": "東名・新東名"
+    },
+    {
+      "u": "bus-shizuoka",
+      "v": "bus-hamamatsu",
+      "km": 82.7,
+      "minutes": 72,
+      "tollYen": 2090,
+      "road": "東名・新東名"
+    },
+    {
+      "u": "bus-hamamatsu",
+      "v": "bus-nagoya",
+      "km": 115.6,
+      "minutes": 99,
+      "tollYen": 2870,
+      "road": "東名・新東名"
+    },
+    {
+      "u": "bus-yokohama",
+      "v": "bus-tokyo",
+      "km": 34.0,
+      "minutes": 38,
+      "tollYen": 1100,
+      "road": "首都高・第三京浜"
+    },
+    {
+      "u": "bus-tokyo",
+      "v": "bus-chiba",
+      "km": 42.0,
+      "minutes": 46,
+      "tollYen": 1300,
+      "road": "京葉道路・東関東道"
+    },
+    {
+      "u": "bus-chiba",
+      "v": "bus-mito",
+      "km": 111.9,
+      "minutes": 96,
+      "tollYen": 2780,
+      "road": "首都圏環状"
+    },
+    {
+      "u": "bus-mito",
+      "v": "bus-utsunomiya",
+      "km": 69.2,
+      "minutes": 61,
+      "tollYen": 1780,
+      "road": "首都圏環状"
+    },
+    {
+      "u": "bus-utsunomiya",
+      "v": "bus-takasaki",
+      "km": 103.3,
+      "minutes": 89,
+      "tollYen": 2580,
+      "road": "首都圏環状"
+    },
+    {
+      "u": "bus-gifu",
+      "v": "bus-otsu",
+      "km": 104.7,
+      "minutes": 90,
+      "tollYen": 2610,
+      "road": "名神・新名神"
+    },
+    {
+      "u": "bus-otsu",
+      "v": "bus-kyoto",
+      "km": 23.5,
+      "minutes": 24,
+      "tollYen": 700,
+      "road": "名神・新名神"
+    },
+    {
+      "u": "bus-kyoto",
+      "v": "bus-osaka",
+      "km": 48.0,
+      "minutes": 46,
+      "tollYen": 1450,
+      "road": "名神高速"
+    },
+    {
+      "u": "bus-osaka",
+      "v": "bus-kobe",
+      "km": 35.0,
+      "minutes": 36,
+      "tollYen": 1100,
+      "road": "阪神高速"
+    },
+    {
+      "u": "bus-nagoya",
+      "v": "bus-tsu",
+      "km": 73.4,
+      "minutes": 65,
+      "tollYen": 1870,
+      "road": "伊勢道・名阪"
+    },
+    {
+      "u": "bus-tsu",
+      "v": "bus-nara",
+      "km": 78.7,
+      "minutes": 69,
+      "tollYen": 2000,
+      "road": "伊勢道・名阪"
+    },
+    {
+      "u": "bus-nara",
+      "v": "bus-osaka",
+      "km": 36.9,
+      "minutes": 35,
+      "tollYen": 1020,
+      "road": "伊勢道・名阪"
+    },
+    {
+      "u": "bus-kyoto",
+      "v": "bus-nara",
+      "km": 42.4,
+      "minutes": 39,
+      "tollYen": 1150,
+      "road": "京奈和・阪和"
+    },
+    {
+      "u": "bus-nara",
+      "v": "bus-wakayama",
+      "km": 94.3,
+      "minutes": 81,
+      "tollYen": 2370,
+      "road": "京奈和・阪和"
+    },
+    {
+      "u": "bus-wakayama",
+      "v": "bus-osaka",
+      "km": 73.6,
+      "minutes": 65,
+      "tollYen": 1880,
+      "road": "京奈和・阪和"
+    },
+    {
+      "u": "bus-kobe",
+      "v": "bus-himeji",
+      "km": 60.1,
+      "minutes": 54,
+      "tollYen": 1560,
+      "road": "山陽道"
+    },
+    {
+      "u": "bus-himeji",
+      "v": "bus-okayama",
+      "km": 90.4,
+      "minutes": 78,
+      "tollYen": 2270,
+      "road": "山陽道"
+    },
+    {
+      "u": "bus-okayama",
+      "v": "bus-fukuyama",
+      "km": 62.0,
+      "minutes": 52,
+      "tollYen": 1620,
+      "road": "山陽自動車道"
+    },
+    {
+      "u": "bus-fukuyama",
+      "v": "bus-saijo",
+      "km": 68.0,
+      "minutes": 56,
+      "tollYen": 1750,
+      "road": "山陽自動車道"
+    },
+    {
+      "u": "bus-saijo",
+      "v": "bus-hiroshima",
+      "km": 32.8,
+      "minutes": 32,
+      "tollYen": 920,
+      "road": "山陽道"
+    },
+    {
+      "u": "bus-hiroshima",
+      "v": "bus-iwakuni",
+      "km": 40.8,
+      "minutes": 38,
+      "tollYen": 1110,
+      "road": "山陽道"
+    },
+    {
+      "u": "bus-iwakuni",
+      "v": "bus-yamaguchi",
+      "km": 95.2,
+      "minutes": 82,
+      "tollYen": 2390,
+      "road": "山陽道"
+    },
+    {
+      "u": "bus-yamaguchi",
+      "v": "bus-kokura",
+      "km": 78.0,
+      "minutes": 62,
+      "tollYen": 2200,
+      "road": "中国道・関門橋"
+    },
+    {
+      "u": "bus-himeji",
+      "v": "bus-tottori",
+      "km": 105.8,
+      "minutes": 91,
+      "tollYen": 2640,
+      "road": "中国・鳥取・松江道"
+    },
+    {
+      "u": "bus-tottori",
+      "v": "bus-yonago",
+      "km": 100.3,
+      "minutes": 86,
+      "tollYen": 2510,
+      "road": "中国・鳥取・松江道"
+    },
+    {
+      "u": "bus-yonago",
+      "v": "bus-matsue",
+      "km": 31.2,
+      "minutes": 30,
+      "tollYen": 880,
+      "road": "中国・鳥取・松江道"
+    },
+    {
+      "u": "bus-matsue",
+      "v": "bus-hiroshima",
+      "km": 162.3,
+      "minutes": 137,
+      "tollYen": 3960,
+      "road": "中国・鳥取・松江道"
+    },
+    {
+      "u": "bus-okayama",
+      "v": "bus-yonago",
+      "km": 123.1,
+      "minutes": 105,
+      "tollYen": 3040,
+      "road": "岡山・米子道"
+    },
+    {
+      "u": "bus-okayama",
+      "v": "bus-takamatsu",
+      "km": 73.0,
+      "minutes": 68,
+      "tollYen": 3200,
+      "road": "瀬戸中央道(瀬戸大橋)"
+    },
+    {
+      "u": "bus-fukuyama",
+      "v": "bus-matsuyama",
+      "km": 138.0,
+      "minutes": 125,
+      "tollYen": 4500,
+      "road": "しまなみ海道・今治小松道"
+    },
+    {
+      "u": "bus-kobe",
+      "v": "bus-tokushima",
+      "km": 112.0,
+      "minutes": 95,
+      "tollYen": 4200,
+      "road": "神戸淡路鳴門道(明石海峡・大鳴門橋)"
+    },
+    {
+      "u": "bus-tokushima",
+      "v": "bus-takamatsu",
+      "km": 72.0,
+      "minutes": 62,
+      "tollYen": 1850,
+      "road": "高松道・徳島道"
+    },
+    {
+      "u": "bus-takamatsu",
+      "v": "bus-matsuyama",
+      "km": 158.0,
+      "minutes": 125,
+      "tollYen": 3900,
+      "road": "高松道・松山道"
+    },
+    {
+      "u": "bus-matsuyama",
+      "v": "bus-kochi",
+      "km": 126.0,
+      "minutes": 110,
+      "tollYen": 2800,
+      "road": "松山道・高知道"
+    },
+    {
+      "u": "bus-kochi",
+      "v": "bus-tokushima",
+      "km": 148.0,
+      "minutes": 122,
+      "tollYen": 3600,
+      "road": "徳島道・高知道"
+    },
+    {
+      "u": "bus-takamatsu",
+      "v": "bus-kochi",
+      "km": 128.0,
+      "minutes": 102,
+      "tollYen": 3450,
+      "road": "高松道・高知道"
+    },
+    {
+      "u": "bus-kokura",
+      "v": "bus-fukuoka",
+      "km": 68.6,
+      "minutes": 61,
+      "tollYen": 1760,
+      "road": "九州道"
+    },
+    {
+      "u": "bus-fukuoka",
+      "v": "bus-saga",
+      "km": 46.5,
+      "minutes": 43,
+      "tollYen": 1240,
+      "road": "九州道"
+    },
+    {
+      "u": "bus-saga",
+      "v": "bus-kumamoto",
+      "km": 79.4,
+      "minutes": 69,
+      "tollYen": 2020,
+      "road": "九州道"
+    },
+    {
+      "u": "bus-kumamoto",
+      "v": "bus-kagoshima",
+      "km": 168.8,
+      "minutes": 142,
+      "tollYen": 4120,
+      "road": "九州道"
+    },
+    {
+      "u": "bus-saga",
+      "v": "bus-nagasaki",
+      "km": 86.1,
+      "minutes": 75,
+      "tollYen": 2170,
+      "road": "長崎道"
+    },
+    {
+      "u": "bus-kokura",
+      "v": "bus-oita",
+      "km": 122.4,
+      "minutes": 104,
+      "tollYen": 3030,
+      "road": "大分・東九州道"
+    },
+    {
+      "u": "bus-oita",
+      "v": "bus-miyazaki",
+      "km": 185.1,
+      "minutes": 155,
+      "tollYen": 4500,
+      "road": "大分・東九州道"
+    },
+    {
+      "u": "bus-miyazaki",
+      "v": "bus-kagoshima",
+      "km": 112.2,
+      "minutes": 96,
+      "tollYen": 2790,
+      "road": "大分・東九州道"
+    },
+    {
+      "u": "bus-fukuoka",
+      "v": "bus-oita",
+      "km": 147.1,
+      "minutes": 124,
+      "tollYen": 3610,
+      "road": "九州横断(福岡-大分)"
+    },
+    {
+      "u": "bus-kumamoto",
+      "v": "bus-miyazaki",
+      "km": 149.5,
+      "minutes": 126,
+      "tollYen": 3660,
+      "road": "九州横断(熊本-宮崎)"
+    }
+  ]
+}

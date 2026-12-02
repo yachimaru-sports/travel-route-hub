@@ -62,6 +62,8 @@ export function getQuickLeadDateOptions(
   ];
 }
 import { calcDistanceKm } from './hubResolver';
+import { findShortestRailRoute } from './railNetwork';
+import { findShortestRoadRoute } from './roadNetwork';
 import { FUEL_TYPE_META, VEHICLE_CLASS_META } from './carProfile';
 import {
   addDaysYmd,
@@ -544,8 +546,13 @@ export function calculateHubTransportEstimates(
     : addDaysYmd(todayJst, 35);
   const daysUntilDepart = Math.max(0, diffDaysYmd(todayJst, safeDepartDate));
   const season = getSeasonFactor(safeDepartDate);
+  const roadPlan = findShortestRoadRoute(hubs.fromBusHub.node.id, hubs.toBusHub.node.id);
   const directKm = Math.max(10, calcDistanceKm(fromPlace, toPlace));
-  const directRoadKm = Math.max(15, Math.round(directKm * 1.28));
+  const localAccessKm = Math.round((hubs.fromBusHub.distanceKm + hubs.toBusHub.distanceKm) * 1.18);
+  const directRoadKm =
+    roadPlan && roadPlan.roadKm > 0
+      ? Math.max(15, Math.round(roadPlan.roadKm + localAccessKm))
+      : Math.max(15, Math.round(directKm * 1.24));
 
   const fromIsOkinawa =
     fromPlace.islandGroup === 'okinawa' ||
@@ -603,24 +610,30 @@ export function calculateHubTransportEstimates(
       highlights: ['離島・沖縄発着のため車両航送なし計算'],
     };
   } else {
-    const highwayRatio = directRoadKm >= 120 ? 0.85 : directRoadKm >= 50 ? 0.65 : 0.25;
-    const highwayKm = Math.round(directRoadKm * highwayRatio);
     const etcInfo = ETC_DISCOUNT_MULTIPLIER[query.etcDiscount];
-    const baseHighwayOneWay =
-      highwayKm > 0
-        ? Math.round(((highwayKm * 24.6 + 150) * 1.1 * vehicleMeta.tollRate * etcInfo.rate) / 10) *
-          10
-        : 0;
+    const hasGraphRoad = Boolean(roadPlan && roadPlan.roadKm > 0);
+    const highwayRatio = directRoadKm >= 120 ? 0.85 : directRoadKm >= 50 ? 0.65 : 0.25;
+    const highwayKm = hasGraphRoad ? Math.round(roadPlan!.roadKm) : Math.round(directRoadKm * highwayRatio);
+    const baseHighwayOneWay = hasGraphRoad
+      ? Math.round((roadPlan!.baseTollYen * vehicleMeta.tollRate * etcInfo.rate) / 10) * 10
+      : highwayKm > 0
+      ? Math.round(((highwayKm * 24.6 + 150) * 1.1 * vehicleMeta.tollRate * etcInfo.rate) / 10) *
+        10
+      : 0;
 
     let extraCrossingOneWay = 0;
     let ferryOrBridgeNote: string | null = null;
     let extraMinutes = 0;
 
-    if (involvesHokkaidoCross) {
+    if (hasGraphRoad && roadPlan!.roadSummary.includes('青函フェリー')) {
+      ferryOrBridgeNote = `青函フェリー車両航送を含む実道路・海路ルート（${roadPlan!.roadSummary}）`;
+    } else if (hasGraphRoad && /瀬戸大橋|しまなみ|明石海峡/.test(roadPlan!.roadSummary)) {
+      ferryOrBridgeNote = `本四連絡橋料金を含む実道路ルート（${roadPlan!.roadSummary}）`;
+    } else if (!hasGraphRoad && involvesHokkaidoCross) {
       extraCrossingOneWay = vehicleMeta.seikanFerryYen;
       extraMinutes = 230;
       ferryOrBridgeNote = `青函フェリー車両航送（${vehicleMeta.label}約${formatYen(extraCrossingOneWay)}/片道・約3時間50分）を加算`;
-    } else if (involvesShikokuCross) {
+    } else if (!hasGraphRoad && involvesShikokuCross) {
       extraCrossingOneWay = vehicleMeta.honshiBridgeYen;
       ferryOrBridgeNote = `本四連絡橋（${vehicleMeta.label}概算 ${formatYen(extraCrossingOneWay)}/片道）を加算`;
     }
@@ -633,10 +646,13 @@ export function calculateHubTransportEstimates(
     const totalCarPrice = oneWayCarTotal * tripFactor;
     const perPersonCar = Math.round(totalCarPrice / people);
 
-    const driveMinutes =
-      Math.round((highwayKm / 82) * 60 + ((directRoadKm - highwayKm) / 40) * 60) +
-      Math.floor(directRoadKm / 180) * 15 +
-      extraMinutes;
+    const driveMinutes = hasGraphRoad
+      ? roadPlan!.driveMinutes +
+        Math.round((localAccessKm / 36) * 60) +
+        Math.floor(directRoadKm / 180) * 15
+      : Math.round((highwayKm / 82) * 60 + ((directRoadKm - highwayKm) / 40) * 60) +
+        Math.floor(directRoadKm / 180) * 15 +
+        extraMinutes;
 
     carEstimate = {
       mode: 'car',
@@ -935,20 +951,20 @@ export function calculateHubTransportEstimates(
     };
   }
 
-  // 3. JR基本（特急・在来線）＋ 新幹線が使える区間のみ新幹線を追加
+  // 3. JR基本（特急・在来線）＋ 新幹線が使える区間のみ新幹線を追加（全国鉄道路線グラフDB使用）
   const fromSt = hubs.fromStation.node;
   const toSt = hubs.toStation.node;
-  const directTripStraightKm = calcDistanceKm(fromPlace, toPlace);
-  const railKm = Math.max(10, calcDistanceKm(fromSt, toSt));
+  const railPlan = findShortestRailRoute(fromSt.id, toSt.id);
+  const railKm = railPlan ? railPlan.totalKm : 0;
   const isSameStation = fromSt.id === toSt.id;
   const isTooShortForRail =
     isSameStation ||
-    directTripStraightKm < 50 ||
+    !railPlan ||
     (fromPlace.prefecture === toPlace.prefecture && railKm < 45);
   const isShikokuIntra =
-    fromPlace.islandGroup === 'shikoku' && toPlace.islandGroup === 'shikoku';
-  const bothShinkansen = !isShikokuIntra && fromSt.isShinkansen && toSt.isShinkansen;
-  const hasShinkansen = !isShikokuIntra && (fromSt.isShinkansen || toSt.isShinkansen);
+    fromIsShikoku && toIsShikoku;
+  const bothShinkansen = !isShikokuIntra && Boolean(railPlan?.bothShinkansenOnly);
+  const hasShinkansen = !isShikokuIntra && Boolean(railPlan?.hasShinkansen);
 
   let shinkansenEstimate: TransportEstimate;
   if (involvesOkinawa) {
@@ -973,7 +989,7 @@ export function calculateHubTransportEstimates(
       available: false,
       unavailableReason: isSameStation
         ? `最寄り主要駅が同一（${fromSt.name}）のため特急・新幹線の利用区間外です`
-        : `区間距離 約${Math.round(directTripStraightKm)}kmの近距離エリアのため特急・新幹線の対象外です（自家用車またはJR普通列車をご利用ください）`,
+        : `営業キロ 約${Math.round(railKm)}kmの近距離エリアのため特急・新幹線の対象外です（自家用車またはJR普通列車をご利用ください）`,
       totalPriceYen: 0,
       perPersonPriceYen: 0,
       durationMinutes: 0,
@@ -984,7 +1000,7 @@ export function calculateHubTransportEstimates(
         : 'この距離は自家用車での直行またはJR普通・快速列車が現実的です',
       routeSummary: '近距離・特急利用なし',
       highlights: [
-        `区間距離 約${Math.round(directTripStraightKm)}km（特急・新幹線不要）`,
+        `営業キロ 約${Math.round(railKm)}km（特急・新幹線不要）`,
         '自家用車（マイカー）またはJR在来線＋ローカルアクセスが最適です',
       ],
     };
@@ -993,8 +1009,10 @@ export function calculateHubTransportEstimates(
     const benchmark = findRailRouteBenchmark(fromSt.id, toSt.id);
     const regularOneWay = benchmark
       ? benchmark.regularOneWayYen
-      : Math.min(18000, Math.max(900, Math.round((500 + railKm * 18.5) / 100) * 100));
-    const minRailOneWay = Math.max(800, roundTo100(regularOneWay * 0.92));
+      : railPlan!.regularOneWayYen;
+    const minRailOneWay = benchmark
+      ? Math.max(800, roundTo100(regularOneWay * 0.92))
+      : Math.max(800, Math.min(regularOneWay, railPlan!.minFreeSeatOneWayYen));
     const maxRailOneWay = regularOneWay + (season.type === 'peak' ? 200 : 0);
     const perPersonMin = minRailOneWay * tripFactor;
     const perPersonMax = maxRailOneWay * tripFactor;
@@ -1002,7 +1020,7 @@ export function calculateHubTransportEstimates(
     const totalMax = perPersonMax * people;
     const rideMinutes = benchmark
       ? benchmark.rideMinutes
-      : Math.round(((railKm * 1.18) / 72) * 60 + 20);
+      : railPlan!.rideMinutes;
     const totalMinutes =
       rideMinutes + hubs.fromStation.accessMinutes + hubs.toStation.accessMinutes;
     const releaseDateStr = subtractMonthsJrRule(safeDepartDate, 1);
@@ -1024,12 +1042,15 @@ export function calculateHubTransportEstimates(
           ? `JR特急・在来線目安 1人 ${formatYen(perPersonMin)}〜`
           : benchmark
           ? `${benchmark.routeLabel}（JR特急・在来線）`
-          : `JR特急自由席・指定席目安（在来線区間）`,
-      routeSummary: `${fromSt.name} ⇄ ${toSt.name}`,
+          : `JR特急自由席・指定席目安（営業キロ ${railPlan!.totalKm}km）`,
+      routeSummary:
+        railPlan!.transferStations.length > 0
+          ? `${fromSt.name} ⇄ ${toSt.name}（${railPlan!.transferStations[0]}乗換）`
+          : `${fromSt.name} ⇄ ${toSt.name}`,
       lastMileNote: `出発側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 到着側: ${toSt.name}→${toPlace.name}(約${hubs.toStation.accessMinutes}分)`,
       pricingBasisLabel: benchmark
         ? `基準運賃辞書(${benchmark.routeLabel}) / ${season.label}`
-        : `JR在来線・特急運賃目安 / ${season.label}`,
+        : `JR路線グラフ(${railPlan!.totalKm}km) / ${season.label}`,
       daysUntilDepart,
       priceTierLabel: 'JR特急・在来線',
       bookingAdvice: {
@@ -1037,10 +1058,10 @@ export function calculateHubTransportEstimates(
         verdictBadge: 'JR特急・在来線区間',
         tileShortBadge: 'JR特急',
         headline: 'JR特急・在来線での移動区間です（自由席・指定席）',
-        reason: `JR在来線・特急の運行区間です。特急指定席（${formatShortMd(releaseDateStr)} 10:00発売）または自由席・高速バス・マイカーと比較してご判断ください。`,
+        reason: `JR在来線・特急の運行区間（${railPlan!.lineSummary}・約${railPlan!.totalKm}km）です。特急指定席（${formatShortMd(releaseDateStr)} 10:00発売）または自由席・高速バス・マイカーと比較してご判断ください。`,
       },
       highlights: [
-        `JR特急・在来線ルート（${fromSt.line.split('・')[0]} ⇄ ${toSt.line.split('・')[0]}）`,
+        `${railPlan!.lineSummary}（実路線 約${railPlan!.totalKm}km）`,
         `JR片道目安 ${formatYen(minRailOneWay)}〜${formatYen(maxRailOneWay)}/片道`,
       ],
       cautionNote: '特急利用時は乗車券＋特急券が必要です。正確な時刻・乗換はYahoo!路線でご確認ください',
@@ -1055,7 +1076,7 @@ export function calculateHubTransportEstimates(
     const benchmark = findRailRouteBenchmark(fromSt.id, toSt.id);
     const baseRailOneWay = benchmark
       ? benchmark.regularOneWayYen
-      : Math.min(29500, Math.max(1600, Math.round((1500 + railKm * 23.5) / 100) * 100));
+      : railPlan!.regularOneWayYen;
     const seasonAdd = season.type === 'peak' ? 400 : season.type === 'weekend' ? 200 : 0;
     const regularOneWay = baseRailOneWay + seasonAdd;
     const regularTotal = regularOneWay * tripFactor * people;
@@ -1100,7 +1121,8 @@ export function calculateHubTransportEstimates(
         reason: `トクだ値14やEX早特21は締切済みです。直前になって安くなる割引はないため、今のうちに予約するのが安心です。`,
       };
     } else if (daysUntilDepart <= 20) {
-      minRailOneWay = roundTo100(regularOneWay * (season.type === 'peak' ? 0.93 : 0.87));
+      const rate = bothShinkansen ? (season.type === 'peak' ? 0.93 : 0.87) : (season.type === 'peak' ? 0.95 : 0.91);
+      minRailOneWay = Math.max(railPlan!.minFreeSeatOneWayYen, roundTo100(regularOneWay * rate));
       railTierLabel = '早特14 割引価格';
       railBasisLabel = `あと${daysUntilDepart}日（早特14適用帯） / ${season.label}`;
       const savings = Math.max(0, regularTotal - minRailOneWay * tripFactor * people);
@@ -1114,7 +1136,8 @@ export function calculateHubTransportEstimates(
         nextTimingUrl: earlyBrandUrl,
       };
     } else if (!isBeforeRelease) {
-      minRailOneWay = roundTo100(regularOneWay * (season.type === 'peak' ? 0.9 : 0.82));
+      const rate = bothShinkansen ? (season.type === 'peak' ? 0.9 : 0.82) : (season.type === 'peak' ? 0.93 : 0.89);
+      minRailOneWay = Math.max(railPlan!.minFreeSeatOneWayYen, roundTo100(regularOneWay * rate));
       railTierLabel = '早特21/28 割引価格';
       railBasisLabel = `あと${daysUntilDepart}日（発売中・早特21/28帯） / ${season.label}`;
       const savings = Math.max(0, regularTotal - minRailOneWay * tripFactor * people);
@@ -1128,7 +1151,8 @@ export function calculateHubTransportEstimates(
         nextTimingUrl: earlyBrandUrl,
       };
     } else {
-      minRailOneWay = roundTo100(regularOneWay * (season.type === 'peak' ? 0.9 : 0.8));
+      const rate = bothShinkansen ? (season.type === 'peak' ? 0.9 : 0.8) : (season.type === 'peak' ? 0.93 : 0.88);
+      minRailOneWay = Math.max(railPlan!.minFreeSeatOneWayYen, roundTo100(regularOneWay * rate));
       railTierLabel = '発売前（早特見込み価格）';
       railBasisLabel = `あと${daysUntilDepart}日（発売前・${formatShortMd(releaseDateStr)} 10:00発売） / ${season.label}`;
       const savings = Math.max(0, regularTotal - minRailOneWay * tripFactor * people);
@@ -1157,11 +1181,10 @@ export function calculateHubTransportEstimates(
     const totalMax = perPersonMax * people;
     const railRegularDisplay =
       daysUntilDepart >= 14 && regularTotal - totalMin >= 1000 ? regularTotal : undefined;
-    const speedKmh = bothShinkansen ? 210 : 125;
     const benchmarkForTime = findRailRouteBenchmark(fromSt.id, toSt.id);
     const rideMinutes = benchmarkForTime
       ? benchmarkForTime.rideMinutes
-      : Math.round((railKm * 1.12 / speedKmh) * 60 + (bothShinkansen ? 18 : 35));
+      : railPlan!.rideMinutes;
     const totalMinutes =
       rideMinutes + hubs.fromStation.accessMinutes + hubs.toStation.accessMinutes;
 
@@ -1181,30 +1204,34 @@ export function calculateHubTransportEstimates(
         people > 1
           ? `${railTierLabel} 1人あたり ${formatYen(perPersonMin)}〜`
           : `${railTierLabel}（${formatShortMd(releaseDateStr)} 10:00発売対象）`,
-      routeSummary: `${fromSt.name} ⇄ ${toSt.name}`,
+      routeSummary:
+        railPlan!.transferStations.length > 0
+          ? `${fromSt.name} ⇄ ${toSt.name}（${railPlan!.transferStations.slice(0, 2).join('・')}乗換）`
+          : `${fromSt.name} ⇄ ${toSt.name}`,
       lastMileNote: `出発側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 到着側: ${toSt.name}→${toPlace.name}(約${hubs.toStation.accessMinutes}分)`,
-      pricingBasisLabel: railBasisLabel,
+      pricingBasisLabel: benchmarkForTime
+        ? railBasisLabel
+        : `${railBasisLabel} / 路線グラフ(${railPlan!.totalKm}km)`,
       daysUntilDepart,
       priceTierLabel: railTierLabel,
       regularTotalPriceYen: railRegularDisplay,
       bookingAdvice: railAdvice,
       matchedSale: matchedRailSale,
       highlights: [
-        `${fromSt.line.split('・')[0]} ⇄ ${toSt.line.split('・')[0]}`,
+        `${railPlan!.lineSummary}（実営業キロ 約${railPlan!.totalKm}km）`,
         `指定日片道目安 ${formatYen(minRailOneWay)}${minRailOneWay !== maxRailOneWay ? `〜${formatYen(maxRailOneWay)}` : ''}/片道`,
       ],
       cautionNote: '繁忙期は指定席＋200〜400円変動。駅からのバス・在来線運賃は別途',
     };
   }
 
-  // 4. 高速バス（最寄り出発BT ⇄ 最寄り到着BT + ラストワンマイル）
+  // 4. 高速バス（全国道路ネットワークDB使用：最寄り出発BT ⇄ 最寄り到着BT + ラストワンマイル）
   const fromBus = hubs.fromBusHub.node;
   const toBus = hubs.toBusHub.node;
-  const rawBusKm = calcDistanceKm(fromBus, toBus);
+  const busRoadPlan = findShortestRoadRoute(fromBus.id, toBus.id);
   const isSameBusHub = fromBus.id === toBus.id;
-  const isTooShortForBus = isSameBusHub || directTripStraightKm < 50;
-  const busKm = Math.max(10, rawBusKm);
-  const busRoadKm = Math.round(busKm * 1.25);
+  const busRoadKm = busRoadPlan && busRoadPlan.roadKm > 0 ? Math.round(busRoadPlan.roadKm) : Math.round(directRoadKm);
+  const isTooShortForBus = isSameBusHub || busRoadKm < 50;
   const fromBusPref =
     fromPlace.prefecture && fromPlace.prefecture !== '日本'
       ? fromPlace.prefecture
@@ -1213,7 +1240,7 @@ export function calculateHubTransportEstimates(
     toPlace.prefecture && toPlace.prefecture !== '日本'
       ? toPlace.prefecture
       : toBus.prefecture;
-  const hasDirectBus = !isTooShortForBus && hasDirectHighwayBus(fromBusPref, toBusPref, busKm);
+  const hasDirectBus = !isTooShortForBus && hasDirectHighwayBus(fromBusPref, toBusPref, busRoadKm);
 
   let busEstimate: TransportEstimate;
   if (!hasDirectBus) {
@@ -1223,8 +1250,8 @@ export function calculateHubTransportEstimates(
       available: false,
       unavailableReason: isSameBusHub
         ? `最寄りバスターミナルが同一（${fromBus.name}）のため都市間高速バスの対象外です（JR在来線または自家用車をご利用ください）`
-        : directTripStraightKm < 50
-        ? `区間距離 約${Math.round(directTripStraightKm)}kmの近距離エリアのため都市間高速バスの運行はありません（自家用車またはJR在来線をご利用ください）`
+        : busRoadKm < 50
+        ? `道路距離 約${busRoadKm}kmの近距離エリアのため都市間高速バスの運行はありません（自家用車またはJR在来線をご利用ください）`
         : involvesOkinawa
         ? '沖縄発着の本土直通高速バスはありません'
         : involvesHokkaidoCross
@@ -1241,7 +1268,7 @@ export function calculateHubTransportEstimates(
       routeSummary: isTooShortForBus ? '近距離・高速バスなし' : '直通路線なし',
       highlights: [
         isTooShortForBus
-          ? `区間距離 約${Math.round(directTripStraightKm)}km（都市間高速バス運行外）`
+          ? `道路距離 約${busRoadKm}km（都市間高速バス運行外）`
           : involvesOkinawa || involvesHokkaidoCross
           ? '海越え長距離区間'
           : `${fromBusPref}⇄${toBusPref}間の定期直通路線なし`,
@@ -1356,7 +1383,9 @@ export function calculateHubTransportEstimates(
     const busRegularDisplay =
       daysUntilDepart >= 21 && regularBusTotal - totalMin >= 1000 ? regularBusTotal : undefined;
     const busMinutes =
-      Math.round((busRoadKm / 65) * 60 + 20) +
+      (busRoadPlan && busRoadPlan.driveMinutes > 0
+        ? Math.round(busRoadPlan.driveMinutes * 1.12) + 20
+        : Math.round((busRoadKm / 65) * 60 + 20)) +
       hubs.fromBusHub.accessMinutes +
       hubs.toBusHub.accessMinutes;
 
