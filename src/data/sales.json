@@ -1,5 +1,29 @@
 [
   {
+    "id": "ana-kyushu-fukko-saga-2026-12",
+    "carrier": "ana",
+    "carrierName": "全日空",
+    "category": "flight",
+    "title": "九州ふっこう応援割（佐賀県）再販売",
+    "summary": "航空券＋宿泊ダイナミックパッケージが最大50%割引。12/2 14時再開",
+    "saleStart": "2026-12-02T14:00:00+09:00",
+    "saleEnd": "2026-12-25T23:59:59+09:00",
+    "travelPeriod": "2026-12-02～2026-12-26",
+    "minPriceYen": null,
+    "departureHubs": [
+      "羽田"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "東京",
+        "to": "佐賀"
+      }
+    ],
+    "officialUrl": "https://www.ana.co.jp/ja/jp/domestic/theme/kyushu-support/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-02T14:44:06+09:00"
+  },
+  {
     "id": "jr-tokai-hayatoku-yearend-newyear-2026-2027",
     "carrier": "jr_shinkansen",
     "carrierName": "JR東海・JR西日本・JR九州",
@@ -270,25 +294,6 @@
     "officialUrl": "https://www.jal.co.jp/",
     "sourceType": "gemini",
     "verifiedAt": "2026-12-01T21:51:45+09:00"
-  },
-  {
-    "id": "willer-blackfriday-2026",
-    "carrier": "bus",
-    "carrierName": "WILLER EXPRESS",
-    "category": "bus",
-    "title": "WILLERブラックフライデーセール",
-    "summary": "高速バス「WILLER EXPRESS」の対象路線が最大48%割引になるセール。",
-    "saleStart": "2026-11-18T12:00:00+09:00",
-    "saleEnd": "2026-12-02T12:00:00+09:00",
-    "travelPeriod": "公式サイトをご確認ください",
-    "minPriceYen": null,
-    "departureHubs": [
-      "全国"
-    ],
-    "featuredRoutes": [],
-    "officialUrl": "https://travel.willer.co.jp/campaign/blackfriday/",
-    "sourceType": "gemini",
-    "verifiedAt": "2026-12-01T21:43:46+09:00"
   },
   {
     "id": "fda-blackfriday-2026",

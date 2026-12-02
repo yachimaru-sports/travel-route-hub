@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-02",
+    "timeJst": "14:44",
+    "type": "sale_added",
+    "title": "新着セール検知: 九州ふっこう応援割（佐賀県）再販売",
+    "detail": "全日空 / 最安¥—〜",
+    "saleId": "ana-kyushu-fukko-saga-2026-12"
+  },
+  {
     "date": "2026-12-01",
     "timeJst": "21:52",
     "type": "sale_added",
