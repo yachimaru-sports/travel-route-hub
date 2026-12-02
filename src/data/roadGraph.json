@@ -1,28 +1,654 @@
 {
-  "nodes": 58,
+  "nodes": [
+    {
+      "id": "bus-sapporo",
+      "name": "札幌駅バスターミナル",
+      "prefecture": "北海道",
+      "lat": 43.068,
+      "lng": 141.351,
+      "islandGroup": "hokkaido"
+    },
+    {
+      "id": "bus-hakodate",
+      "name": "函館駅前バスターミナル",
+      "prefecture": "北海道",
+      "lat": 41.7735,
+      "lng": 140.7267,
+      "islandGroup": "hokkaido"
+    },
+    {
+      "id": "bus-asahikawa",
+      "name": "旭川駅前バスターミナル",
+      "prefecture": "北海道",
+      "lat": 43.763,
+      "lng": 142.3585,
+      "islandGroup": "hokkaido"
+    },
+    {
+      "id": "bus-aomori",
+      "name": "青森駅前",
+      "prefecture": "青森県",
+      "lat": 40.8286,
+      "lng": 140.7346,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-morioka",
+      "name": "盛岡駅西口バスターミナル",
+      "prefecture": "岩手県",
+      "lat": 39.7016,
+      "lng": 141.1342,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-sendai",
+      "name": "仙台駅東口・西口バスプール",
+      "prefecture": "宮城県",
+      "lat": 38.2602,
+      "lng": 140.8835,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-akita",
+      "name": "秋田駅東口バスターミナル",
+      "prefecture": "秋田県",
+      "lat": 39.7171,
+      "lng": 140.1306,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-yamagata",
+      "name": "山形駅前バスターミナル",
+      "prefecture": "山形県",
+      "lat": 38.2489,
+      "lng": 140.3282,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-fukushima",
+      "name": "福島駅東口バスターミナル",
+      "prefecture": "福島県",
+      "lat": 37.7545,
+      "lng": 140.4603,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-koriyama",
+      "name": "郡山駅前バスターミナル",
+      "prefecture": "福島県",
+      "lat": 37.3982,
+      "lng": 140.388,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-mito",
+      "name": "水戸駅南口",
+      "prefecture": "茨城県",
+      "lat": 36.3701,
+      "lng": 140.4762,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-utsunomiya",
+      "name": "宇都宮駅西口",
+      "prefecture": "栃木県",
+      "lat": 36.5591,
+      "lng": 139.8976,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-takasaki",
+      "name": "高崎駅東口",
+      "prefecture": "群馬県",
+      "lat": 36.3222,
+      "lng": 139.0138,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-omiya",
+      "name": "大宮駅西口バスターミナル",
+      "prefecture": "埼玉県",
+      "lat": 35.9062,
+      "lng": 139.6227,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-chiba",
+      "name": "千葉駅・TDL周辺",
+      "prefecture": "千葉県",
+      "lat": 35.6132,
+      "lng": 140.1135,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-shinjuku",
+      "name": "バスタ新宿（新宿南口）",
+      "prefecture": "東京都",
+      "lat": 35.6887,
+      "lng": 139.7007,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-tokyo",
+      "name": "バスターミナル東京八重洲・東京駅",
+      "prefecture": "東京都",
+      "lat": 35.6803,
+      "lng": 139.7705,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-yokohama",
+      "name": "横浜駅東口（YCAT）",
+      "prefecture": "神奈川県",
+      "lat": 35.4658,
+      "lng": 139.6251,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-niigata",
+      "name": "新潟駅万代口バスターミナル",
+      "prefecture": "新潟県",
+      "lat": 37.9126,
+      "lng": 139.0611,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-toyama",
+      "name": "富山駅前バスターミナル",
+      "prefecture": "富山県",
+      "lat": 36.7014,
+      "lng": 137.213,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-kanazawa",
+      "name": "金沢駅東口・西口バスターミナル",
+      "prefecture": "石川県",
+      "lat": 36.5782,
+      "lng": 136.6479,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-fukui",
+      "name": "福井駅東口バスターミナル",
+      "prefecture": "福井県",
+      "lat": 36.0615,
+      "lng": 136.224,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-kofu",
+      "name": "甲府駅南口バスターミナル",
+      "prefecture": "山梨県",
+      "lat": 35.6669,
+      "lng": 138.5688,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-nagano",
+      "name": "長野駅東口・善光寺口",
+      "prefecture": "長野県",
+      "lat": 36.6431,
+      "lng": 138.189,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-matsumoto",
+      "name": "松本バスターミナル（松本駅前）",
+      "prefecture": "長野県",
+      "lat": 36.2301,
+      "lng": 137.9657,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-gifu",
+      "name": "名鉄岐阜・JR岐阜バスターミナル",
+      "prefecture": "岐阜県",
+      "lat": 35.4112,
+      "lng": 136.7595,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-shizuoka",
+      "name": "静岡駅北口バスターミナル",
+      "prefecture": "静岡県",
+      "lat": 34.9722,
+      "lng": 138.3885,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-hamamatsu",
+      "name": "浜松駅バスターミナル",
+      "prefecture": "静岡県",
+      "lat": 34.7039,
+      "lng": 137.7346,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-nagoya",
+      "name": "名古屋駅太閤通口・名鉄バスセンター",
+      "prefecture": "愛知県",
+      "lat": 35.1695,
+      "lng": 136.8842,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-tsu",
+      "name": "津駅・近鉄四日市バス乗り場",
+      "prefecture": "三重県",
+      "lat": 34.7341,
+      "lng": 136.5105,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-otsu",
+      "name": "草津駅・大津駅高速バス乗り場",
+      "prefecture": "滋賀県",
+      "lat": 35.0226,
+      "lng": 135.9612,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-kyoto",
+      "name": "京都駅八条口高速バスターミナル",
+      "prefecture": "京都府",
+      "lat": 34.9838,
+      "lng": 135.7588,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-osaka",
+      "name": "大阪梅田・なんば（OCAT）",
+      "prefecture": "大阪府",
+      "lat": 34.7042,
+      "lng": 135.4947,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-kobe",
+      "name": "神戸三宮バスターミナル",
+      "prefecture": "兵庫県",
+      "lat": 34.6939,
+      "lng": 135.1955,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-himeji",
+      "name": "姫路駅北口・南口バス乗り場",
+      "prefecture": "兵庫県",
+      "lat": 34.8273,
+      "lng": 134.6908,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-nara",
+      "name": "JR奈良駅・近鉄奈良駅",
+      "prefecture": "奈良県",
+      "lat": 34.6806,
+      "lng": 135.8188,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-wakayama",
+      "name": "和歌山駅東口バスターミナル",
+      "prefecture": "和歌山県",
+      "lat": 34.2323,
+      "lng": 135.1922,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-tottori",
+      "name": "鳥取駅バスターミナル",
+      "prefecture": "鳥取県",
+      "lat": 35.4937,
+      "lng": 134.2263,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-yonago",
+      "name": "米子駅前バスターミナル",
+      "prefecture": "鳥取県",
+      "lat": 35.4232,
+      "lng": 133.3372,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-matsue",
+      "name": "松江駅北口バスターミナル",
+      "prefecture": "島根県",
+      "lat": 35.464,
+      "lng": 133.0637,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-okayama",
+      "name": "岡山駅西口高速バスターミナル",
+      "prefecture": "岡山県",
+      "lat": 34.6669,
+      "lng": 133.9167,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-fukuyama",
+      "name": "福山駅前バスターミナル",
+      "prefecture": "広島県",
+      "lat": 34.489,
+      "lng": 133.3612,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-saijo",
+      "name": "西条駅（東広島市）",
+      "prefecture": "広島県",
+      "lat": 34.4264,
+      "lng": 132.7433,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-hiroshima",
+      "name": "広島駅新幹線口・広島バスセンター",
+      "prefecture": "広島県",
+      "lat": 34.3973,
+      "lng": 132.4567,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-iwakuni",
+      "name": "岩国駅前・錦帯橋バスターミナル",
+      "prefecture": "山口県",
+      "lat": 34.1714,
+      "lng": 132.2255,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-yamaguchi",
+      "name": "新山口駅・山口駅バスターミナル",
+      "prefecture": "山口県",
+      "lat": 34.0933,
+      "lng": 131.397,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "bus-tokushima",
+      "name": "徳島駅前バスターミナル",
+      "prefecture": "徳島県",
+      "lat": 34.0746,
+      "lng": 134.5514,
+      "islandGroup": "shikoku"
+    },
+    {
+      "id": "bus-takamatsu",
+      "name": "高松駅高速バスターミナル",
+      "prefecture": "香川県",
+      "lat": 34.3511,
+      "lng": 134.0466,
+      "islandGroup": "shikoku"
+    },
+    {
+      "id": "bus-matsuyama",
+      "name": "松山市駅・JR松山駅前",
+      "prefecture": "愛媛県",
+      "lat": 33.8356,
+      "lng": 132.7623,
+      "islandGroup": "shikoku"
+    },
+    {
+      "id": "bus-kochi",
+      "name": "高知駅バスターミナル",
+      "prefecture": "高知県",
+      "lat": 33.5673,
+      "lng": 133.5435,
+      "islandGroup": "shikoku"
+    },
+    {
+      "id": "bus-kokura",
+      "name": "小倉駅前高速バス乗り場",
+      "prefecture": "福岡県",
+      "lat": 33.8867,
+      "lng": 130.8825,
+      "islandGroup": "kyushu"
+    },
+    {
+      "id": "bus-fukuoka",
+      "name": "博多バスターミナル・西鉄天神高速BT",
+      "prefecture": "福岡県",
+      "lat": 33.5904,
+      "lng": 130.4017,
+      "islandGroup": "kyushu"
+    },
+    {
+      "id": "bus-saga",
+      "name": "佐賀駅バスセンター",
+      "prefecture": "佐賀県",
+      "lat": 33.2644,
+      "lng": 130.2974,
+      "islandGroup": "kyushu"
+    },
+    {
+      "id": "bus-nagasaki",
+      "name": "長崎駅前県営バスターミナル",
+      "prefecture": "長崎県",
+      "lat": 32.7524,
+      "lng": 129.8712,
+      "islandGroup": "kyushu"
+    },
+    {
+      "id": "bus-kumamoto",
+      "name": "熊本桜町バスターミナル",
+      "prefecture": "熊本県",
+      "lat": 32.8005,
+      "lng": 130.7042,
+      "islandGroup": "kyushu"
+    },
+    {
+      "id": "bus-oita",
+      "name": "大分駅北口（トキハ前・要町）",
+      "prefecture": "大分県",
+      "lat": 33.235,
+      "lng": 131.6064,
+      "islandGroup": "kyushu"
+    },
+    {
+      "id": "bus-miyazaki",
+      "name": "宮交シティ・宮崎駅西口",
+      "prefecture": "宮崎県",
+      "lat": 31.9016,
+      "lng": 131.4222,
+      "islandGroup": "kyushu"
+    },
+    {
+      "id": "bus-kagoshima",
+      "name": "鹿児島中央駅前バスターミナル",
+      "prefecture": "鹿児島県",
+      "lat": 31.5839,
+      "lng": 130.5416,
+      "islandGroup": "kyushu"
+    },
+    {
+      "id": "road-wakkanai",
+      "name": "稚内市街（国道40号終点）",
+      "prefecture": "北海道",
+      "lat": 45.4157,
+      "lng": 141.6731,
+      "islandGroup": "hokkaido"
+    },
+    {
+      "id": "road-kushiro",
+      "name": "釧路市街（道東道終点）",
+      "prefecture": "北海道",
+      "lat": 42.9849,
+      "lng": 144.3814,
+      "islandGroup": "hokkaido"
+    },
+    {
+      "id": "road-obihiro",
+      "name": "帯広市街（音更帯広IC）",
+      "prefecture": "北海道",
+      "lat": 42.9239,
+      "lng": 143.1961,
+      "islandGroup": "hokkaido"
+    },
+    {
+      "id": "road-abashiri",
+      "name": "網走・北見エリア",
+      "prefecture": "北海道",
+      "lat": 44.0206,
+      "lng": 144.2735,
+      "islandGroup": "hokkaido"
+    },
+    {
+      "id": "road-muroran",
+      "name": "室蘭・苫小牧エリア",
+      "prefecture": "北海道",
+      "lat": 42.6369,
+      "lng": 141.6054,
+      "islandGroup": "hokkaido"
+    },
+    {
+      "id": "road-sakaide-jct",
+      "name": "坂出JCT（瀬戸中央道）",
+      "prefecture": "香川県",
+      "lat": 34.3036,
+      "lng": 133.8548,
+      "islandGroup": "shikoku"
+    },
+    {
+      "id": "road-kawanoe-jct",
+      "name": "川之江JCT（四国高速交点）",
+      "prefecture": "愛媛県",
+      "lat": 33.9975,
+      "lng": 133.5881,
+      "islandGroup": "shikoku"
+    },
+    {
+      "id": "road-uwajima",
+      "name": "宇和島市街（松山道終点）",
+      "prefecture": "愛媛県",
+      "lat": 33.2233,
+      "lng": 132.5605,
+      "islandGroup": "shikoku"
+    },
+    {
+      "id": "road-shimanto",
+      "name": "四万十・中村エリア",
+      "prefecture": "高知県",
+      "lat": 32.9914,
+      "lng": 132.9336,
+      "islandGroup": "shikoku"
+    },
+    {
+      "id": "road-maibara-jct",
+      "name": "米原JCT（名神・北陸道交点）",
+      "prefecture": "滋賀県",
+      "lat": 35.3142,
+      "lng": 136.2903,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "road-tosu-jct",
+      "name": "鳥栖JCT（九州高速交点）",
+      "prefecture": "佐賀県",
+      "lat": 33.3708,
+      "lng": 130.5206,
+      "islandGroup": "kyushu"
+    },
+    {
+      "id": "road-shingu",
+      "name": "新宮・熊野エリア",
+      "prefecture": "和歌山県",
+      "lat": 33.7336,
+      "lng": 135.9933,
+      "islandGroup": "honshu"
+    },
+    {
+      "id": "road-shirahama",
+      "name": "白浜・田辺エリア",
+      "prefecture": "和歌山県",
+      "lat": 33.6819,
+      "lng": 135.3497,
+      "islandGroup": "honshu"
+    }
+  ],
   "edges": [
     {
       "u": "bus-hakodate",
+      "v": "road-muroran",
+      "km": 240.0,
+      "minutes": 195,
+      "tollYen": 4800,
+      "bridgeTollYen": 0,
+      "road": "道央自動車道"
+    },
+    {
+      "u": "road-muroran",
       "v": "bus-sapporo",
-      "km": 189.5,
-      "minutes": 159,
-      "tollYen": 4600,
-      "road": "道央道"
+      "km": 68.0,
+      "minutes": 62,
+      "tollYen": 1650,
+      "bridgeTollYen": 0,
+      "road": "道央自動車道"
     },
     {
       "u": "bus-sapporo",
       "v": "bus-asahikawa",
-      "km": 139.2,
-      "minutes": 118,
-      "tollYen": 3420,
-      "road": "道央道"
+      "km": 135.0,
+      "minutes": 108,
+      "tollYen": 3450,
+      "bridgeTollYen": 0,
+      "road": "道央自動車道"
+    },
+    {
+      "u": "bus-asahikawa",
+      "v": "road-wakkanai",
+      "km": 253.0,
+      "minutes": 265,
+      "tollYen": 1350,
+      "bridgeTollYen": 0,
+      "road": "道央道・国道40号(道北ルート)"
+    },
+    {
+      "u": "road-muroran",
+      "v": "road-obihiro",
+      "km": 175.0,
+      "minutes": 145,
+      "tollYen": 3800,
+      "bridgeTollYen": 0,
+      "road": "道東自動車道"
+    },
+    {
+      "u": "road-obihiro",
+      "v": "road-kushiro",
+      "km": 122.0,
+      "minutes": 115,
+      "tollYen": 1400,
+      "bridgeTollYen": 0,
+      "road": "道東自動車道・国道38号"
+    },
+    {
+      "u": "road-kushiro",
+      "v": "road-abashiri",
+      "km": 138.0,
+      "minutes": 145,
+      "tollYen": 0,
+      "bridgeTollYen": 0,
+      "road": "国道243号・391号"
+    },
+    {
+      "u": "road-abashiri",
+      "v": "bus-asahikawa",
+      "km": 225.0,
+      "minutes": 215,
+      "tollYen": 1100,
+      "bridgeTollYen": 0,
+      "road": "旭川紋別道・国道39号"
     },
     {
       "u": "bus-aomori",
       "v": "bus-hakodate",
       "km": 115.0,
       "minutes": 230,
-      "tollYen": 18000,
+      "tollYen": 0,
+      "bridgeTollYen": 18500,
       "road": "青函フェリー(車航送)"
     },
     {
@@ -31,6 +657,7 @@
       "km": 161.0,
       "minutes": 136,
       "tollYen": 3930,
+      "bridgeTollYen": 0,
       "road": "東北道"
     },
     {
@@ -39,6 +666,7 @@
       "km": 200.6,
       "minutes": 168,
       "tollYen": 4860,
+      "bridgeTollYen": 0,
       "road": "東北道"
     },
     {
@@ -47,6 +675,7 @@
       "km": 83.5,
       "minutes": 73,
       "tollYen": 2110,
+      "bridgeTollYen": 0,
       "road": "東北道"
     },
     {
@@ -55,6 +684,7 @@
       "km": 49.8,
       "minutes": 45,
       "tollYen": 1320,
+      "bridgeTollYen": 0,
       "road": "東北道"
     },
     {
@@ -63,6 +693,7 @@
       "km": 127.7,
       "minutes": 109,
       "tollYen": 3150,
+      "bridgeTollYen": 0,
       "road": "東北道"
     },
     {
@@ -71,6 +702,7 @@
       "km": 95.1,
       "minutes": 82,
       "tollYen": 2380,
+      "bridgeTollYen": 0,
       "road": "東北道"
     },
     {
@@ -79,6 +711,7 @@
       "km": 32.0,
       "minutes": 42,
       "tollYen": 950,
+      "bridgeTollYen": 0,
       "road": "首都高・東北道"
     },
     {
@@ -87,6 +720,7 @@
       "km": 106.5,
       "minutes": 91,
       "tollYen": 2650,
+      "bridgeTollYen": 0,
       "road": "秋田・東北横断"
     },
     {
@@ -95,6 +729,7 @@
       "km": 60.1,
       "minutes": 54,
       "tollYen": 1560,
+      "bridgeTollYen": 0,
       "road": "山形道"
     },
     {
@@ -103,6 +738,7 @@
       "km": 203.5,
       "minutes": 170,
       "tollYen": 4930,
+      "bridgeTollYen": 0,
       "road": "東北中央・磐越"
     },
     {
@@ -111,6 +747,7 @@
       "km": 69.7,
       "minutes": 62,
       "tollYen": 1790,
+      "bridgeTollYen": 0,
       "road": "東北中央・磐越"
     },
     {
@@ -119,6 +756,7 @@
       "km": 161.3,
       "minutes": 136,
       "tollYen": 3940,
+      "bridgeTollYen": 0,
       "road": "磐越道"
     },
     {
@@ -127,6 +765,7 @@
       "km": 264.4,
       "minutes": 219,
       "tollYen": 6360,
+      "bridgeTollYen": 0,
       "road": "常磐道"
     },
     {
@@ -135,6 +774,7 @@
       "km": 123.4,
       "minutes": 105,
       "tollYen": 3050,
+      "bridgeTollYen": 0,
       "road": "常磐道"
     },
     {
@@ -143,6 +783,7 @@
       "km": 219.3,
       "minutes": 183,
       "tollYen": 5300,
+      "bridgeTollYen": 0,
       "road": "関越道"
     },
     {
@@ -151,6 +792,7 @@
       "km": 88.8,
       "minutes": 77,
       "tollYen": 2240,
+      "bridgeTollYen": 0,
       "road": "関越道"
     },
     {
@@ -159,6 +801,7 @@
       "km": 31.2,
       "minutes": 30,
       "tollYen": 880,
+      "bridgeTollYen": 0,
       "road": "関越道"
     },
     {
@@ -167,6 +810,7 @@
       "km": 262.6,
       "minutes": 218,
       "tollYen": 6320,
+      "bridgeTollYen": 0,
       "road": "北陸道"
     },
     {
@@ -175,6 +819,7 @@
       "km": 64.8,
       "minutes": 58,
       "tollYen": 1670,
+      "bridgeTollYen": 0,
       "road": "北陸道"
     },
     {
@@ -183,15 +828,17 @@
       "km": 85.4,
       "minutes": 74,
       "tollYen": 2160,
+      "bridgeTollYen": 0,
       "road": "北陸道"
     },
     {
       "u": "bus-fukui",
-      "v": "bus-otsu",
-      "km": 146.2,
-      "minutes": 124,
-      "tollYen": 3590,
-      "road": "北陸道"
+      "v": "road-maibara-jct",
+      "km": 98.0,
+      "minutes": 78,
+      "tollYen": 2650,
+      "bridgeTollYen": 0,
+      "road": "北陸自動車道"
     },
     {
       "u": "bus-takasaki",
@@ -199,6 +846,7 @@
       "km": 101.6,
       "minutes": 87,
       "tollYen": 2540,
+      "bridgeTollYen": 0,
       "road": "上信越道"
     },
     {
@@ -207,6 +855,7 @@
       "km": 108.2,
       "minutes": 93,
       "tollYen": 2690,
+      "bridgeTollYen": 0,
       "road": "上信越道"
     },
     {
@@ -215,6 +864,7 @@
       "km": 62.1,
       "minutes": 55,
       "tollYen": 1610,
+      "bridgeTollYen": 0,
       "road": "長野・中央道"
     },
     {
@@ -223,6 +873,7 @@
       "km": 102.8,
       "minutes": 88,
       "tollYen": 2570,
+      "bridgeTollYen": 0,
       "road": "長野・中央道"
     },
     {
@@ -231,6 +882,7 @@
       "km": 126.8,
       "minutes": 108,
       "tollYen": 3130,
+      "bridgeTollYen": 0,
       "road": "長野・中央道"
     },
     {
@@ -239,6 +891,7 @@
       "km": 189.9,
       "minutes": 159,
       "tollYen": 4610,
+      "bridgeTollYen": 0,
       "road": "中央道(西)"
     },
     {
@@ -247,6 +900,7 @@
       "km": 184.9,
       "minutes": 155,
       "tollYen": 4500,
+      "bridgeTollYen": 0,
       "road": "東海北陸道"
     },
     {
@@ -255,6 +909,7 @@
       "km": 36.2,
       "minutes": 34,
       "tollYen": 1000,
+      "bridgeTollYen": 0,
       "road": "東海北陸道"
     },
     {
@@ -263,6 +918,7 @@
       "km": 35.0,
       "minutes": 40,
       "tollYen": 1100,
+      "bridgeTollYen": 0,
       "road": "首都高・保土ヶ谷BP"
     },
     {
@@ -271,6 +927,7 @@
       "km": 155.0,
       "minutes": 131,
       "tollYen": 3790,
+      "bridgeTollYen": 0,
       "road": "東名・新東名"
     },
     {
@@ -279,6 +936,7 @@
       "km": 82.7,
       "minutes": 72,
       "tollYen": 2090,
+      "bridgeTollYen": 0,
       "road": "東名・新東名"
     },
     {
@@ -287,6 +945,7 @@
       "km": 115.6,
       "minutes": 99,
       "tollYen": 2870,
+      "bridgeTollYen": 0,
       "road": "東名・新東名"
     },
     {
@@ -295,6 +954,7 @@
       "km": 34.0,
       "minutes": 38,
       "tollYen": 1100,
+      "bridgeTollYen": 0,
       "road": "首都高・第三京浜"
     },
     {
@@ -303,6 +963,7 @@
       "km": 42.0,
       "minutes": 46,
       "tollYen": 1300,
+      "bridgeTollYen": 0,
       "road": "京葉道路・東関東道"
     },
     {
@@ -311,6 +972,7 @@
       "km": 111.9,
       "minutes": 96,
       "tollYen": 2780,
+      "bridgeTollYen": 0,
       "road": "首都圏環状"
     },
     {
@@ -319,6 +981,7 @@
       "km": 69.2,
       "minutes": 61,
       "tollYen": 1780,
+      "bridgeTollYen": 0,
       "road": "首都圏環状"
     },
     {
@@ -327,15 +990,26 @@
       "km": 103.3,
       "minutes": 89,
       "tollYen": 2580,
+      "bridgeTollYen": 0,
       "road": "首都圏環状"
     },
     {
       "u": "bus-gifu",
-      "v": "bus-otsu",
-      "km": 104.7,
-      "minutes": 90,
-      "tollYen": 2610,
+      "v": "road-maibara-jct",
+      "km": 54.4,
+      "minutes": 49,
+      "tollYen": 1430,
+      "bridgeTollYen": 0,
       "road": "名神・新名神"
+    },
+    {
+      "u": "road-maibara-jct",
+      "v": "bus-otsu",
+      "km": 62.0,
+      "minutes": 52,
+      "tollYen": 1750,
+      "bridgeTollYen": 0,
+      "road": "名神高速"
     },
     {
       "u": "bus-otsu",
@@ -343,6 +1017,7 @@
       "km": 23.5,
       "minutes": 24,
       "tollYen": 700,
+      "bridgeTollYen": 0,
       "road": "名神・新名神"
     },
     {
@@ -351,6 +1026,7 @@
       "km": 48.0,
       "minutes": 46,
       "tollYen": 1450,
+      "bridgeTollYen": 0,
       "road": "名神高速"
     },
     {
@@ -359,6 +1035,7 @@
       "km": 35.0,
       "minutes": 36,
       "tollYen": 1100,
+      "bridgeTollYen": 0,
       "road": "阪神高速"
     },
     {
@@ -367,6 +1044,7 @@
       "km": 73.4,
       "minutes": 65,
       "tollYen": 1870,
+      "bridgeTollYen": 0,
       "road": "伊勢道・名阪"
     },
     {
@@ -375,6 +1053,7 @@
       "km": 78.7,
       "minutes": 69,
       "tollYen": 2000,
+      "bridgeTollYen": 0,
       "road": "伊勢道・名阪"
     },
     {
@@ -383,6 +1062,7 @@
       "km": 36.9,
       "minutes": 35,
       "tollYen": 1020,
+      "bridgeTollYen": 0,
       "road": "伊勢道・名阪"
     },
     {
@@ -391,7 +1071,8 @@
       "km": 42.4,
       "minutes": 39,
       "tollYen": 1150,
-      "road": "京奈和・阪和"
+      "bridgeTollYen": 0,
+      "road": "京奈和・阪和・紀勢"
     },
     {
       "u": "bus-nara",
@@ -399,15 +1080,44 @@
       "km": 94.3,
       "minutes": 81,
       "tollYen": 2370,
-      "road": "京奈和・阪和"
+      "bridgeTollYen": 0,
+      "road": "京奈和・阪和・紀勢"
     },
     {
       "u": "bus-wakayama",
-      "v": "bus-osaka",
+      "v": "road-shirahama",
+      "km": 78.0,
+      "minutes": 68,
+      "tollYen": 1980,
+      "bridgeTollYen": 0,
+      "road": "京奈和・阪和・紀勢"
+    },
+    {
+      "u": "road-shirahama",
+      "v": "road-shingu",
+      "km": 74.2,
+      "minutes": 65,
+      "tollYen": 1890,
+      "bridgeTollYen": 0,
+      "road": "京奈和・阪和・紀勢"
+    },
+    {
+      "u": "road-shingu",
+      "v": "bus-tsu",
+      "km": 150.0,
+      "minutes": 127,
+      "tollYen": 3680,
+      "bridgeTollYen": 0,
+      "road": "京奈和・阪和・紀勢"
+    },
+    {
+      "u": "bus-osaka",
+      "v": "bus-wakayama",
       "km": 73.6,
       "minutes": 65,
       "tollYen": 1880,
-      "road": "京奈和・阪和"
+      "bridgeTollYen": 0,
+      "road": "阪和連絡"
     },
     {
       "u": "bus-kobe",
@@ -415,6 +1125,7 @@
       "km": 60.1,
       "minutes": 54,
       "tollYen": 1560,
+      "bridgeTollYen": 0,
       "road": "山陽道"
     },
     {
@@ -423,6 +1134,7 @@
       "km": 90.4,
       "minutes": 78,
       "tollYen": 2270,
+      "bridgeTollYen": 0,
       "road": "山陽道"
     },
     {
@@ -431,6 +1143,7 @@
       "km": 62.0,
       "minutes": 52,
       "tollYen": 1620,
+      "bridgeTollYen": 0,
       "road": "山陽自動車道"
     },
     {
@@ -439,6 +1152,7 @@
       "km": 68.0,
       "minutes": 56,
       "tollYen": 1750,
+      "bridgeTollYen": 0,
       "road": "山陽自動車道"
     },
     {
@@ -447,6 +1161,7 @@
       "km": 32.8,
       "minutes": 32,
       "tollYen": 920,
+      "bridgeTollYen": 0,
       "road": "山陽道"
     },
     {
@@ -455,6 +1170,7 @@
       "km": 40.8,
       "minutes": 38,
       "tollYen": 1110,
+      "bridgeTollYen": 0,
       "road": "山陽道"
     },
     {
@@ -463,6 +1179,7 @@
       "km": 95.2,
       "minutes": 82,
       "tollYen": 2390,
+      "bridgeTollYen": 0,
       "road": "山陽道"
     },
     {
@@ -470,7 +1187,8 @@
       "v": "bus-kokura",
       "km": 78.0,
       "minutes": 62,
-      "tollYen": 2200,
+      "tollYen": 1650,
+      "bridgeTollYen": 550,
       "road": "中国道・関門橋"
     },
     {
@@ -479,6 +1197,7 @@
       "km": 105.8,
       "minutes": 91,
       "tollYen": 2640,
+      "bridgeTollYen": 0,
       "road": "中国・鳥取・松江道"
     },
     {
@@ -487,6 +1206,7 @@
       "km": 100.3,
       "minutes": 86,
       "tollYen": 2510,
+      "bridgeTollYen": 0,
       "road": "中国・鳥取・松江道"
     },
     {
@@ -495,6 +1215,7 @@
       "km": 31.2,
       "minutes": 30,
       "tollYen": 880,
+      "bridgeTollYen": 0,
       "road": "中国・鳥取・松江道"
     },
     {
@@ -503,6 +1224,7 @@
       "km": 162.3,
       "minutes": 137,
       "tollYen": 3960,
+      "bridgeTollYen": 0,
       "road": "中国・鳥取・松江道"
     },
     {
@@ -511,22 +1233,52 @@
       "km": 123.1,
       "minutes": 105,
       "tollYen": 3040,
+      "bridgeTollYen": 0,
       "road": "岡山・米子道"
     },
     {
       "u": "bus-okayama",
-      "v": "bus-takamatsu",
-      "km": 73.0,
-      "minutes": 68,
-      "tollYen": 3200,
+      "v": "road-sakaide-jct",
+      "km": 52.0,
+      "minutes": 48,
+      "tollYen": 850,
+      "bridgeTollYen": 3600,
       "road": "瀬戸中央道(瀬戸大橋)"
+    },
+    {
+      "u": "road-sakaide-jct",
+      "v": "road-kawanoe-jct",
+      "km": 58.0,
+      "minutes": 45,
+      "tollYen": 1650,
+      "bridgeTollYen": 0,
+      "road": "高松自動車道"
+    },
+    {
+      "u": "road-sakaide-jct",
+      "v": "bus-takamatsu",
+      "km": 24.0,
+      "minutes": 25,
+      "tollYen": 650,
+      "bridgeTollYen": 0,
+      "road": "高松自動車道"
+    },
+    {
+      "u": "bus-takamatsu",
+      "v": "bus-tokushima",
+      "km": 69.0,
+      "minutes": 61,
+      "tollYen": 1770,
+      "bridgeTollYen": 0,
+      "road": "高松連絡"
     },
     {
       "u": "bus-fukuyama",
       "v": "bus-matsuyama",
-      "km": 138.0,
-      "minutes": 125,
-      "tollYen": 4500,
+      "km": 136.0,
+      "minutes": 122,
+      "tollYen": 1200,
+      "bridgeTollYen": 4400,
       "road": "しまなみ海道・今治小松道"
     },
     {
@@ -534,48 +1286,63 @@
       "v": "bus-tokushima",
       "km": 112.0,
       "minutes": 95,
-      "tollYen": 4200,
+      "tollYen": 1100,
+      "bridgeTollYen": 4800,
       "road": "神戸淡路鳴門道(明石海峡・大鳴門橋)"
     },
     {
       "u": "bus-tokushima",
-      "v": "bus-takamatsu",
-      "km": 72.0,
-      "minutes": 62,
-      "tollYen": 1850,
-      "road": "高松道・徳島道"
+      "v": "road-kawanoe-jct",
+      "km": 96.0,
+      "minutes": 78,
+      "tollYen": 2550,
+      "bridgeTollYen": 0,
+      "road": "徳島自動車道"
     },
     {
-      "u": "bus-takamatsu",
-      "v": "bus-matsuyama",
-      "km": 158.0,
-      "minutes": 125,
-      "tollYen": 3900,
-      "road": "高松道・松山道"
-    },
-    {
-      "u": "bus-matsuyama",
+      "u": "road-kawanoe-jct",
       "v": "bus-kochi",
-      "km": 126.0,
-      "minutes": 110,
-      "tollYen": 2800,
-      "road": "松山道・高知道"
+      "km": 69.0,
+      "minutes": 56,
+      "tollYen": 2050,
+      "bridgeTollYen": 0,
+      "road": "高知自動車道"
     },
     {
       "u": "bus-kochi",
-      "v": "bus-tokushima",
-      "km": 148.0,
-      "minutes": 122,
-      "tollYen": 3600,
-      "road": "徳島道・高知道"
+      "v": "road-shimanto",
+      "km": 118.0,
+      "minutes": 115,
+      "tollYen": 950,
+      "bridgeTollYen": 0,
+      "road": "高知道・国道56号"
     },
     {
-      "u": "bus-takamatsu",
-      "v": "bus-kochi",
-      "km": 128.0,
-      "minutes": 102,
-      "tollYen": 3450,
-      "road": "高松道・高知道"
+      "u": "road-shimanto",
+      "v": "road-uwajima",
+      "km": 53.7,
+      "minutes": 49,
+      "tollYen": 1410,
+      "bridgeTollYen": 0,
+      "road": "四国高速網"
+    },
+    {
+      "u": "road-uwajima",
+      "v": "bus-matsuyama",
+      "km": 84.0,
+      "minutes": 76,
+      "tollYen": 1100,
+      "bridgeTollYen": 0,
+      "road": "松山自動車道"
+    },
+    {
+      "u": "bus-matsuyama",
+      "v": "road-kawanoe-jct",
+      "km": 92.0,
+      "minutes": 74,
+      "tollYen": 2450,
+      "bridgeTollYen": 0,
+      "road": "松山自動車道"
     },
     {
       "u": "bus-kokura",
@@ -583,22 +1350,25 @@
       "km": 68.6,
       "minutes": 61,
       "tollYen": 1760,
+      "bridgeTollYen": 0,
       "road": "九州道"
     },
     {
       "u": "bus-fukuoka",
-      "v": "bus-saga",
-      "km": 46.5,
-      "minutes": 43,
-      "tollYen": 1240,
+      "v": "road-tosu-jct",
+      "km": 33.2,
+      "minutes": 32,
+      "tollYen": 930,
+      "bridgeTollYen": 0,
       "road": "九州道"
     },
     {
-      "u": "bus-saga",
+      "u": "road-tosu-jct",
       "v": "bus-kumamoto",
-      "km": 79.4,
-      "minutes": 69,
-      "tollYen": 2020,
+      "km": 81.4,
+      "minutes": 71,
+      "tollYen": 2060,
+      "bridgeTollYen": 0,
       "road": "九州道"
     },
     {
@@ -607,7 +1377,17 @@
       "km": 168.8,
       "minutes": 142,
       "tollYen": 4120,
+      "bridgeTollYen": 0,
       "road": "九州道"
+    },
+    {
+      "u": "road-tosu-jct",
+      "v": "bus-saga",
+      "km": 29.6,
+      "minutes": 29,
+      "tollYen": 850,
+      "bridgeTollYen": 0,
+      "road": "長崎道"
     },
     {
       "u": "bus-saga",
@@ -615,6 +1395,7 @@
       "km": 86.1,
       "minutes": 75,
       "tollYen": 2170,
+      "bridgeTollYen": 0,
       "road": "長崎道"
     },
     {
@@ -623,6 +1404,7 @@
       "km": 122.4,
       "minutes": 104,
       "tollYen": 3030,
+      "bridgeTollYen": 0,
       "road": "大分・東九州道"
     },
     {
@@ -631,6 +1413,7 @@
       "km": 185.1,
       "minutes": 155,
       "tollYen": 4500,
+      "bridgeTollYen": 0,
       "road": "大分・東九州道"
     },
     {
@@ -639,15 +1422,17 @@
       "km": 112.2,
       "minutes": 96,
       "tollYen": 2790,
+      "bridgeTollYen": 0,
       "road": "大分・東九州道"
     },
     {
-      "u": "bus-fukuoka",
+      "u": "road-tosu-jct",
       "v": "bus-oita",
-      "km": 147.1,
-      "minutes": 124,
-      "tollYen": 3610,
-      "road": "九州横断(福岡-大分)"
+      "km": 126.5,
+      "minutes": 108,
+      "tollYen": 3120,
+      "bridgeTollYen": 0,
+      "road": "九州横断(鳥栖-大分)"
     },
     {
       "u": "bus-kumamoto",
@@ -655,6 +1440,7 @@
       "km": 149.5,
       "minutes": 126,
       "tollYen": 3660,
+      "bridgeTollYen": 0,
       "road": "九州横断(熊本-宮崎)"
     }
   ]

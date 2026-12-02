@@ -2,6 +2,7 @@ import {
   carrierOperatesRoute,
   findAlternativeDirectFlightPair,
   findAlternativeLccFlightPair,
+  findFlightRouteBenchmark,
   getFlightCarrierTier,
   hasDirectFlight,
 } from '../data/flightRoutes';
@@ -63,7 +64,7 @@ export function getQuickLeadDateOptions(
 }
 import { calcDistanceKm } from './hubResolver';
 import { findShortestRailRoute } from './railNetwork';
-import { findShortestRoadRoute } from './roadNetwork';
+import { findNearestRoadNode, findShortestRoadRoute } from './roadNetwork';
 import { FUEL_TYPE_META, VEHICLE_CLASS_META } from './carProfile';
 import {
   addDaysYmd,
@@ -258,8 +259,9 @@ export function estimateMarketFlightRange(
 } {
   const tier = getFlightCarrierTier(fromCode, toCode);
   const tierMeta = CARRIER_TIER_META[tier];
-  const baseMin = tierMeta.calcBaseMin(airKm);
-  const baseMax = tierMeta.calcBaseMax(airKm);
+  const benchmark = findFlightRouteBenchmark(fromCode, toCode);
+  const baseMin = benchmark ? benchmark.earlyMinOneWayYen : tierMeta.calcBaseMin(airKm);
+  const baseMax = benchmark ? Math.round(benchmark.regularOneWayYen * 0.85) : tierMeta.calcBaseMax(airKm);
 
   const today = getTodayJstYmd(nowMs);
   const daysUntilDepart = /^\d{4}-\d{2}-\d{2}$/.test(departDate)
@@ -274,10 +276,9 @@ export function estimateMarketFlightRange(
     minOneWay + 2500,
     roundTo100(baseMax * lead.maxMul * season.mul)
   );
-  const regularOneWay = Math.max(
-    maxOneWay,
-    roundTo100(baseMax * 1.15 * season.mul)
-  );
+  const regularOneWay = benchmark
+    ? Math.max(maxOneWay, roundTo100(benchmark.regularOneWayYen * season.mul))
+    : Math.max(maxOneWay, roundTo100(baseMax * 1.15 * season.mul));
 
   return {
     tier,
@@ -546,9 +547,17 @@ export function calculateHubTransportEstimates(
     : addDaysYmd(todayJst, 35);
   const daysUntilDepart = Math.max(0, diffDaysYmd(todayJst, safeDepartDate));
   const season = getSeasonFactor(safeDepartDate);
-  const roadPlan = findShortestRoadRoute(hubs.fromBusHub.node.id, hubs.toBusHub.node.id);
+  const fromRoadNode = findNearestRoadNode(fromPlace);
+  const toRoadNode = findNearestRoadNode(toPlace);
+  const roadPlan =
+    fromRoadNode && toRoadNode
+      ? findShortestRoadRoute(fromRoadNode.node.id, toRoadNode.node.id)
+      : findShortestRoadRoute(hubs.fromBusHub.node.id, hubs.toBusHub.node.id);
   const directKm = Math.max(10, calcDistanceKm(fromPlace, toPlace));
-  const localAccessKm = Math.round((hubs.fromBusHub.distanceKm + hubs.toBusHub.distanceKm) * 1.18);
+  const localAccessKm =
+    fromRoadNode && toRoadNode
+      ? Math.round((fromRoadNode.distanceKm + toRoadNode.distanceKm) * 1.18)
+      : Math.round((hubs.fromBusHub.distanceKm + hubs.toBusHub.distanceKm) * 1.18);
   const directRoadKm =
     roadPlan && roadPlan.roadKm > 0
       ? Math.max(15, Math.round(roadPlan.roadKm + localAccessKm))
@@ -610,12 +619,14 @@ export function calculateHubTransportEstimates(
       highlights: ['離島・沖縄発着のため車両航送なし計算'],
     };
   } else {
-    const etcInfo = ETC_DISCOUNT_MULTIPLIER[query.etcDiscount];
+    const etcInfo = ETC_DISCOUNT_MULTIPLIER[query.etcDiscount] || ETC_DISCOUNT_MULTIPLIER.normal;
     const hasGraphRoad = Boolean(roadPlan && roadPlan.roadKm > 0);
     const highwayRatio = directRoadKm >= 120 ? 0.85 : directRoadKm >= 50 ? 0.65 : 0.25;
     const highwayKm = hasGraphRoad ? Math.round(roadPlan!.roadKm) : Math.round(directRoadKm * highwayRatio);
     const baseHighwayOneWay = hasGraphRoad
-      ? Math.round((roadPlan!.baseTollYen * vehicleMeta.tollRate * etcInfo.rate) / 10) * 10
+      ? Math.round(
+          ((roadPlan!.baseTollYen * etcInfo.rate + roadPlan!.bridgeTollYen) * vehicleMeta.tollRate) / 10
+        ) * 10
       : highwayKm > 0
       ? Math.round(((highwayKm * 24.6 + 150) * 1.1 * vehicleMeta.tollRate * etcInfo.rate) / 10) *
         10
@@ -771,7 +782,8 @@ export function calculateHubTransportEstimates(
         }
       : null;
 
-    const airMinutes = Math.round((airKm / 760) * 60 + 25 + 60); // フライト+保安検査60分
+    const flightBench = findFlightRouteBenchmark(fromAp.code, toAp.code);
+    const airMinutes = (flightBench ? flightBench.flightMinutes : Math.round((airKm / 760) * 60 + 25)) + 60; // フライト+保安検査60分
     const totalMinutes =
       airMinutes + hubs.fromAirport.accessMinutes + hubs.toAirport.accessMinutes;
 

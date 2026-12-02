@@ -1084,32 +1084,32 @@
     {
       "u": "shinhakodatehokuto",
       "v": "muroran",
-      "km": 70.9,
-      "minutes": 60,
+      "km": 173.4,
+      "minutes": 120,
       "mode": "limited_express",
       "line": "JR函館線・千歳線・室蘭線"
     },
     {
       "u": "muroran",
       "v": "tomakomai",
-      "km": 69.7,
-      "minutes": 60,
+      "km": 55.6,
+      "minutes": 42,
       "mode": "limited_express",
       "line": "JR函館線・千歳線・室蘭線"
     },
     {
       "u": "tomakomai",
       "v": "shinchitosekuko",
-      "km": 21.8,
-      "minutes": 21,
+      "km": 25.0,
+      "minutes": 22,
       "mode": "limited_express",
       "line": "JR函館線・千歳線・室蘭線"
     },
     {
       "u": "shinchitosekuko",
       "v": "sapporo",
-      "km": 50.3,
-      "minutes": 44,
+      "km": 46.6,
+      "minutes": 37,
       "mode": "limited_express",
       "line": "JR函館線・千歳線・室蘭線"
     },
@@ -1140,32 +1140,32 @@
     {
       "u": "sapporo",
       "v": "asahikawa",
-      "km": 136.9,
-      "minutes": 114,
+      "km": 136.8,
+      "minutes": 85,
       "mode": "limited_express",
       "line": "JR函館・宗谷本線"
     },
     {
       "u": "asahikawa",
       "v": "wakkanai",
-      "km": 233.8,
-      "minutes": 193,
+      "km": 259.4,
+      "minutes": 225,
       "mode": "limited_express",
       "line": "JR函館・宗谷本線"
     },
     {
       "u": "asahikawa",
       "v": "kitami",
-      "km": 150.7,
-      "minutes": 125,
+      "km": 181.0,
+      "minutes": 175,
       "mode": "limited_express",
       "line": "JR石北本線"
     },
     {
       "u": "kitami",
       "v": "abashiri",
-      "km": 45.5,
-      "minutes": 40,
+      "km": 53.0,
+      "minutes": 48,
       "mode": "limited_express",
       "line": "JR石北本線"
     },
@@ -1188,15 +1188,15 @@
     {
       "u": "tomakomai",
       "v": "obihiro",
-      "km": 164.2,
-      "minutes": 136,
+      "km": 159.0,
+      "minutes": 120,
       "mode": "limited_express",
       "line": "JR石勝線・根室本線"
     },
     {
       "u": "obihiro",
       "v": "kushiro",
-      "km": 117.6,
+      "km": 128.3,
       "minutes": 98,
       "mode": "limited_express",
       "line": "JR石勝線・根室本線"

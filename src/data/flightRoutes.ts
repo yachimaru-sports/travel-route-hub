@@ -348,7 +348,7 @@ const SKYMARK_EXTRA_LCC_PAIR_SET = new Set<string>([
   toPairKey('FUK', 'CTS'),
   toPairKey('FUK', 'OKA'),
 ]);
-const HOKKAIDO_AIRPORTS = new Set(['CTS', 'HKD', 'AKJ', 'OBO', 'KUH', 'MMB']);
+const HOKKAIDO_AIRPORTS = new Set(['CTS', 'HKD', 'AKJ', 'OBO', 'KUH', 'MMB', 'WKJ']);
 const KYUSHU_OKINAWA_AIRPORTS = new Set(['KMI', 'KMJ', 'NGS', 'KOJ', 'OIT', 'FUK', 'OKA']);
 const FDA_PAIR_AIRPORTS = new Set(['NKM', 'FSZ', 'MMJ', 'UKB']);
 const NON_FSC_AIRPORTS = new Set(['IBR', 'NKM', 'MMJ', 'FSZ']);
@@ -484,4 +484,80 @@ export function findAlternativeLccFlightPair(
     }
   }
   return null;
+}
+
+export interface FlightRouteBenchmark {
+  earlyMinOneWayYen: number;
+  regularOneWayYen: number;
+  flightMinutes: number;
+}
+
+const RAW_FLIGHT_BENCHMARKS: ReadonlyArray<readonly [string, string, number, number, number]> = [
+  // 羽田発着（北海道・東北・北陸）
+  ['HND', 'CTS', 14800, 34500, 95],
+  ['HND', 'HKD', 15500, 33500, 85],
+  ['HND', 'AKJ', 16800, 36500, 105],
+  ['HND', 'OBO', 16500, 36000, 100],
+  ['HND', 'KUH', 17500, 37500, 105],
+  ['HND', 'MMB', 18000, 38000, 110],
+  ['HND', 'WKJ', 21500, 41500, 115],
+  ['HND', 'AOJ', 15500, 29500, 80],
+  ['HND', 'AXT', 14800, 27500, 70],
+  ['HND', 'KMQ', 13500, 24800, 65],
+  // 羽田発着（関西・中四国・九州・沖縄）
+  ['HND', 'ITM', 13800, 26500, 70],
+  ['HND', 'KIX', 12800, 26500, 75],
+  ['HND', 'OKJ', 14200, 29500, 80],
+  ['HND', 'HIJ', 14200, 31500, 85],
+  ['HND', 'UBJ', 15200, 34500, 100],
+  ['HND', 'TAK', 14200, 29800, 80],
+  ['HND', 'TKS', 14200, 29500, 75],
+  ['HND', 'MYJ', 14800, 32500, 90],
+  ['HND', 'KCZ', 14800, 32500, 85],
+  ['HND', 'FUK', 15500, 36500, 115],
+  ['HND', 'KOJ', 16200, 37500, 115],
+  ['HND', 'KMJ', 15800, 36500, 115],
+  ['HND', 'OKA', 16800, 42000, 165],
+  ['HND', 'ISG', 21500, 52000, 195],
+  ['HND', 'MMY', 20500, 49500, 185],
+  // 成田LCC幹線
+  ['NRT', 'CTS', 8800, 24500, 105],
+  ['NRT', 'FUK', 9200, 25800, 125],
+  ['NRT', 'OKA', 10800, 29800, 180],
+  ['NRT', 'HIJ', 7900, 21800, 95],
+  ['NRT', 'KOJ', 8800, 24800, 125],
+  // 伊丹・関西・中部
+  ['ITM', 'CTS', 15800, 38500, 115],
+  ['KIX', 'CTS', 9800, 27500, 120],
+  ['ITM', 'FUK', 12500, 25500, 75],
+  ['ITM', 'OKA', 15500, 34500, 130],
+  ['KIX', 'OKA', 9800, 26800, 135],
+  ['NGO', 'CTS', 11800, 32500, 105],
+  ['NGO', 'FUK', 11200, 26500, 85],
+  ['NGO', 'OKA', 12800, 33500, 145],
+  // 地方間・道内
+  ['CTS', 'WKJ', 12800, 22500, 55],
+  ['CTS', 'MMB', 11800, 21500, 50],
+  ['CTS', 'KUH', 11800, 21500, 45],
+  ['CTS', 'SDJ', 11500, 26500, 75],
+  ['CTS', 'HIJ', 18800, 41000, 125],
+  ['CTS', 'FUK', 17800, 43500, 145],
+  ['HIJ', 'OKA', 14800, 33000, 110],
+  ['FUK', 'OKA', 10500, 25800, 105],
+];
+
+const FLIGHT_BENCHMARK_MAP = new Map<string, FlightRouteBenchmark>();
+for (const [a, b, earlyMin, reg, mins] of RAW_FLIGHT_BENCHMARKS) {
+  FLIGHT_BENCHMARK_MAP.set(toPairKey(a, b), {
+    earlyMinOneWayYen: earlyMin,
+    regularOneWayYen: reg,
+    flightMinutes: mins,
+  });
+}
+
+export function findFlightRouteBenchmark(
+  fromCode: string,
+  toCode: string
+): FlightRouteBenchmark | null {
+  return FLIGHT_BENCHMARK_MAP.get(toPairKey(fromCode, toCode)) ?? null;
 }

@@ -188,6 +188,7 @@ export function findShortestRailRoute(fromStationId: string, toStationId: string
   let localKm = 0;
   let involvesHonshiBridge = false;
   let involvesLocalJrCompany = false;
+  let involvesSeikanShinkansen = false;
 
   const shinkBlocks: number[] = [];
   const limExpBlocks: number[] = [];
@@ -208,6 +209,12 @@ export function findShortestRailRoute(fromStationId: string, toStationId: string
     const { edge } = step;
     totalKm += edge.km;
     if (edge.line.includes('瀬戸大橋')) involvesHonshiBridge = true;
+    if (
+      (step.from === 'shinaomori' && step.to === 'shinhakodatehokuto') ||
+      (step.from === 'shinhakodatehokuto' && step.to === 'shinaomori')
+    ) {
+      involvesSeikanShinkansen = true;
+    }
 
     const stFrom = stationById.get(step.from);
     const stTo = stationById.get(step.to);
@@ -251,8 +258,9 @@ export function findShortestRailRoute(fromStationId: string, toStationId: string
   flushBlock();
 
   const baseFare = calcBaseFareYen(totalKm, involvesLocalJrCompany, involvesHonshiBridge);
-  const shinkReserved = shinkBlocks.reduce((acc, k) => acc + calcShinkansenExpressFee(k, false), 0);
-  const shinkFree = shinkBlocks.reduce((acc, k) => acc + calcShinkansenExpressFee(k, true), 0);
+  const seikanAddon = involvesSeikanShinkansen ? 2400 : 0;
+  const shinkReserved = shinkBlocks.reduce((acc, k) => acc + calcShinkansenExpressFee(k, false), 0) + seikanAddon;
+  const shinkFree = shinkBlocks.reduce((acc, k) => acc + calcShinkansenExpressFee(k, true), 0) + seikanAddon;
   const limReserved = limExpBlocks.reduce((acc, k) => acc + calcLimitedExpressFee(k, false), 0);
   const limFree = limExpBlocks.reduce((acc, k) => acc + calcLimitedExpressFee(k, true), 0);
 
