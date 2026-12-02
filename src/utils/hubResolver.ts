@@ -181,14 +181,14 @@ export function selectActiveHubs(
     ? `区間距離 約${Math.round(tripStraightKm)}km（近距離のため国内線対象外・陸路推奨）`
     : undefined;
 
-  // 2. 新幹線適用判定：直線距離50km以上かつ同一駅でなく駅間40km以上
+  // 2. JR・新幹線適用判定：直線距離50km以上かつ同一駅でなく駅間40km以上（新幹線駅有無に関わらずJR特急・在来線比較が可能）
   const railKm = calcDistanceKm(fromStation.node, toStation.node);
   const isShinkansenApplicable =
     tripStraightKm >= 50 &&
     railKm >= 40 &&
     fromStation.node.id !== toStation.node.id;
   const shinkansenInapplicableReason = !isShinkansenApplicable
-    ? `区間距離 約${Math.round(tripStraightKm)}km（近距離のため新幹線対象外・在来線や車推奨）`
+    ? `区間距離 約${Math.round(tripStraightKm)}km（近距離のため特急・新幹線対象外・普通列車や車推奨）`
     : undefined;
 
   // 3. 高速バス適用判定：直線距離50km以上かつ同一バスターミナルでない

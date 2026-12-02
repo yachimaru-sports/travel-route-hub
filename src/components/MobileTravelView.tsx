@@ -100,7 +100,7 @@ const MOBILE_MODE_META: Record<
     priceColor: 'text-[#0369A1]',
   },
   shinkansen: {
-    short: '新幹線',
+    short: 'JR・新幹線',
     icon: <Train className="h-4 w-4 text-[#0F766E]" />,
     whiteIcon: <Train className="h-4 w-4 text-white" />,
     headerBg: 'bg-gradient-to-r from-[#0F766E] to-[#115E59]',
@@ -793,8 +793,24 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
           </div>
         </section>
 
-        {/* 近距離・車推奨判定バナー（飛行機・新幹線・バスが対象外で車のみ利用可能な場合） */}
-        {estimates.filter((e) => e.mode !== 'car' && e.available).length === 0 && (
+        {/* 海外エリア対象外バナー */}
+        {estimates.every((e) => !e.available && e.headline === '海外・対象外') && (
+          <div className="flex items-start gap-2.5 rounded-2xl border border-sky-300 bg-sky-50/95 p-3 text-sky-900 shadow-xs">
+            <Plane className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
+            <div className="text-xs">
+              <div className="font-extrabold text-sky-950">
+                海外目的地のため国内移動比較の対象外です
+              </div>
+              <div className="mt-0.5 text-[11px] font-medium leading-relaxed text-sky-800">
+                目的地（{toPlace.name}）は海外エリアのため、国内交通の比較は行いません。
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 近距離・車推奨判定バナー（飛行機・JR・バスが対象外で車のみ利用可能な場合） */}
+        {estimates.some((e) => e.mode === 'car' && e.available) &&
+          estimates.filter((e) => e.mode !== 'car' && e.available).length === 0 && (
           <div className="flex items-start gap-2.5 rounded-2xl border border-amber-300 bg-amber-50/95 p-3 text-amber-900 shadow-xs">
             <Car className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
             <div className="text-xs">
@@ -1364,26 +1380,28 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                       <span>Yahoo!路線で時刻・運賃を見る（条件入力済）</span>
                       <ExternalLink className="h-4 w-4" />
                     </a>
-                    <div className="grid grid-cols-2 gap-2">
-                      <a
-                        href="https://smart-ex.jp/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
-                      >
-                        <span>スマートEX</span>
-                        <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                      </a>
-                      <a
-                        href="https://www.eki-net.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
-                      >
-                        <span>えきねっと</span>
-                        <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                      </a>
-                    </div>
+                    {activeEstimate.label.includes('新幹線') && (
+                      <div className="grid grid-cols-2 gap-2">
+                        <a
+                          href="https://smart-ex.jp/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
+                        >
+                          <span>スマートEX</span>
+                          <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                        </a>
+                        <a
+                          href="https://www.eki-net.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
+                        >
+                          <span>えきねっと</span>
+                          <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                        </a>
+                      </div>
+                    )}
                   </>
                 )}
 

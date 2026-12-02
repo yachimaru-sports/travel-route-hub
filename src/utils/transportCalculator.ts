@@ -455,6 +455,15 @@ function findMatchedBusSale(
  * - 自家用車：自宅(fromPlace) → 本来の目的地(toPlace)を直接結ぶドアtoドア計算
  * - 飛行機/新幹線/高速バス：Step2で特定された主要拠点間 + 自宅/目的地のラストワンマイルアクセス時間を合算
  */
+export function isOverseasPlace(place: PlacePoint): boolean {
+  if (!place) return false;
+  if (place.prefecture === '海外' || place.id.startsWith('url:overseas:')) return true;
+  if (place.lat !== 0 || place.lng !== 0) {
+    if (place.lat < 20 || place.lat > 46 || place.lng < 122 || place.lng > 154) return true;
+  }
+  return false;
+}
+
 export function calculateHubTransportEstimates(
   fromPlace: PlacePoint,
   toPlace: PlacePoint,
@@ -464,6 +473,68 @@ export function calculateHubTransportEstimates(
   nowMs: number = Date.now(),
   actualFlightTotalYen?: number | null
 ): TransportEstimate[] {
+  if (isOverseasPlace(fromPlace) || isOverseasPlace(toPlace)) {
+    const reason = '海外エリアのため国内移動比較の対象外です（国際線航空券等をご利用ください）';
+    return [
+      {
+        mode: 'flight',
+        label: '飛行機（国内線）',
+        available: false,
+        unavailableReason: reason,
+        totalPriceYen: 0,
+        perPersonPriceYen: 0,
+        durationMinutes: 0,
+        durationLabel: '—',
+        headline: '海外・対象外',
+        subline: '国内線比較の対象外',
+        routeSummary: '海外エリア',
+        highlights: ['海外発着のため国内比較を非表示'],
+      },
+      {
+        mode: 'shinkansen',
+        label: 'JR・新幹線',
+        available: false,
+        unavailableReason: reason,
+        totalPriceYen: 0,
+        perPersonPriceYen: 0,
+        durationMinutes: 0,
+        durationLabel: '—',
+        headline: '海外・対象外',
+        subline: '国内鉄道の対象外',
+        routeSummary: '海外エリア',
+        highlights: ['海外発着のため国内比較を非表示'],
+      },
+      {
+        mode: 'bus',
+        label: '高速バス（昼行・夜行）',
+        available: false,
+        unavailableReason: reason,
+        totalPriceYen: 0,
+        perPersonPriceYen: 0,
+        durationMinutes: 0,
+        durationLabel: '—',
+        headline: '海外・対象外',
+        subline: '国内高速バスの対象外',
+        routeSummary: '海外エリア',
+        highlights: ['海外発着のため国内比較を非表示'],
+      },
+      {
+        mode: 'car',
+        label: '自家用車（マイカー）',
+        available: false,
+        unavailableReason: reason,
+        totalPriceYen: 0,
+        perPersonPriceYen: 0,
+        durationMinutes: 0,
+        durationLabel: '—',
+        headline: '海外・対象外',
+        subline: '国内陸路の対象外',
+        routeSummary: '海外エリア',
+        highlights: ['海外発着のため国内比較を非表示'],
+      },
+    ];
+  }
+
   const tripFactor = query.roundTrip ? 2 : 1;
   const people = Math.max(1, query.people);
   const todayJst = getTodayJstYmd(nowMs);
@@ -841,24 +912,28 @@ export function calculateHubTransportEstimates(
     };
   }
 
-  // 3. 新幹線・JR特急（最寄り出発駅 ⇄ 最寄り到着駅 + ラストワンマイル）
+  // 3. JR基本（特急・在来線）＋ 新幹線が使える区間のみ新幹線を追加
   const fromSt = hubs.fromStation.node;
   const toSt = hubs.toStation.node;
   const directTripStraightKm = calcDistanceKm(fromPlace, toPlace);
   const railKm = Math.max(10, calcDistanceKm(fromSt, toSt));
   const isSameStation = fromSt.id === toSt.id;
-  const isTooShortForShinkansen =
+  const isTooShortForRail =
     isSameStation ||
     directTripStraightKm < 50 ||
     (fromPlace.prefecture === toPlace.prefecture && railKm < 45);
+  const isShikokuIntra =
+    fromPlace.islandGroup === 'shikoku' && toPlace.islandGroup === 'shikoku';
+  const bothShinkansen = !isShikokuIntra && fromSt.isShinkansen && toSt.isShinkansen;
+  const hasShinkansen = !isShikokuIntra && (fromSt.isShinkansen || toSt.isShinkansen);
 
   let shinkansenEstimate: TransportEstimate;
   if (involvesOkinawa) {
     shinkansenEstimate = {
       mode: 'shinkansen',
-      label: '新幹線・JR特急',
+      label: 'JR・新幹線',
       available: false,
-      unavailableReason: '沖縄本島には鉄道・新幹線連絡路線がありません',
+      unavailableReason: '沖縄本島にはJR・新幹線連絡路線がありません',
       totalPriceYen: 0,
       perPersonPriceYen: 0,
       durationMinutes: 0,
@@ -868,30 +943,80 @@ export function calculateHubTransportEstimates(
       routeSummary: '対象外',
       highlights: ['沖縄発着'],
     };
-  } else if (isTooShortForShinkansen) {
+  } else if (isTooShortForRail) {
     shinkansenEstimate = {
       mode: 'shinkansen',
-      label: '新幹線・JR特急',
+      label: hasShinkansen ? 'JR・新幹線' : 'JR（特急・在来線）',
       available: false,
       unavailableReason: isSameStation
-        ? `最寄り主要駅が同一（${fromSt.name}）のため新幹線・特急の利用区間外です`
-        : `区間距離 約${Math.round(directTripStraightKm)}kmの近距離エリアのため新幹線の対象外です（自家用車またはJR在来線をご利用ください）`,
+        ? `最寄り主要駅が同一（${fromSt.name}）のため特急・新幹線の利用区間外です`
+        : `区間距離 約${Math.round(directTripStraightKm)}kmの近距離エリアのため特急・新幹線の対象外です（自家用車またはJR普通列車をご利用ください）`,
       totalPriceYen: 0,
       perPersonPriceYen: 0,
       durationMinutes: 0,
       durationLabel: '—',
-      headline: '近距離・新幹線対象外',
+      headline: '近距離・車/在来線推奨',
       subline: isSameStation
         ? '自家用車またはJR在来線のご利用が便利です'
-        : 'この距離は新幹線に乗る区間外です。自家用車での直行またはJR在来線が現実的です',
-      routeSummary: '近距離・新幹線利用なし',
+        : 'この距離は自家用車での直行またはJR普通・快速列車が現実的です',
+      routeSummary: '近距離・特急利用なし',
       highlights: [
-        `区間距離 約${Math.round(directTripStraightKm)}km（新幹線利用不要）`,
+        `区間距離 約${Math.round(directTripStraightKm)}km（特急・新幹線不要）`,
         '自家用車（マイカー）またはJR在来線＋ローカルアクセスが最適です',
       ],
     };
+  } else if (!hasShinkansen) {
+    // 四国内同士など、新幹線が通っていない区間はJR（特急・在来線）のみで算出
+    const regularOneWay = Math.min(
+      18000,
+      Math.max(900, Math.round((500 + railKm * 18.5) / 100) * 100)
+    );
+    const minRailOneWay = Math.max(800, roundTo100(regularOneWay * 0.92));
+    const maxRailOneWay = regularOneWay + (season.type === 'peak' ? 200 : 0);
+    const perPersonMin = minRailOneWay * tripFactor;
+    const perPersonMax = maxRailOneWay * tripFactor;
+    const totalMin = perPersonMin * people;
+    const totalMax = perPersonMax * people;
+    const rideMinutes = Math.round((railKm * 1.18) / 72 * 60 + 20);
+    const totalMinutes =
+      rideMinutes + hubs.fromStation.accessMinutes + hubs.toStation.accessMinutes;
+    const releaseDateStr = subtractMonthsJrRule(safeDepartDate, 1);
+
+    shinkansenEstimate = {
+      mode: 'shinkansen',
+      label: 'JR（特急・在来線）',
+      available: true,
+      totalPriceYen: totalMin,
+      totalPriceMaxYen: totalMax,
+      perPersonPriceYen: perPersonMin,
+      perPersonPriceMaxYen: perPersonMax,
+      durationMinutes: totalMinutes,
+      durationLabel: formatDuration(totalMinutes),
+      headline:
+        totalMin === totalMax ? formatYen(totalMin) : `${formatYen(totalMin)}〜${formatYen(totalMax)}`,
+      subline:
+        people > 1
+          ? `JR特急・在来線目安 1人 ${formatYen(perPersonMin)}〜`
+          : `JR特急自由席・指定席目安（新幹線なし区間）`,
+      routeSummary: `${fromSt.name} ⇄ ${toSt.name}`,
+      lastMileNote: `出発側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 到着側: ${toSt.name}→${toPlace.name}(約${hubs.toStation.accessMinutes}分)`,
+      pricingBasisLabel: `JR在来線・特急運賃目安 / ${season.label}`,
+      daysUntilDepart,
+      priceTierLabel: 'JR特急・在来線',
+      bookingAdvice: {
+        action: 'buy_now',
+        verdictBadge: 'JR特急・在来線区間',
+        tileShortBadge: 'JR特急',
+        headline: '新幹線は通っていないためJR特急・在来線での移動になります',
+        reason: `この区間は新幹線対象外です。特急指定席（${formatShortMd(releaseDateStr)} 10:00発売）または自由席・高速バス・マイカーと比較してご判断ください。`,
+      },
+      highlights: [
+        `新幹線なし区間（${fromSt.line.split('・')[0]} ⇄ ${toSt.line.split('・')[0]}）`,
+        `JR片道目安 ${formatYen(minRailOneWay)}〜${formatYen(maxRailOneWay)}/片道`,
+      ],
+      cautionNote: '特急利用時は乗車券＋特急券が必要です。正確な時刻・乗換はYahoo!路線でご確認ください',
+    };
   } else {
-    const bothShinkansen = fromSt.isShinkansen && toSt.isShinkansen;
     const isEastNorth = /東北|秋田|山形|上越|北陸|北海道/.test(fromSt.line + toSt.line);
     const earlyBrandName = isEastNorth ? 'えきねっとトクだ値' : 'EX早特21/28（スマートEX）';
     const earlyBrandUrl = isEastNorth
@@ -1010,7 +1135,7 @@ export function calculateHubTransportEstimates(
 
     shinkansenEstimate = {
       mode: 'shinkansen',
-      label: bothShinkansen ? '新幹線（指定席・早特）' : '新幹線＋在来線特急',
+      label: bothShinkansen ? '新幹線（JR＋新幹線指定席）' : 'JR（在来線・特急＋新幹線）',
       available: true,
       totalPriceYen: totalMin,
       totalPriceMaxYen: totalMax,

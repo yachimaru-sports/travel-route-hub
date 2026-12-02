@@ -115,7 +115,7 @@ const MODE_META: Record<
     barColor: 'bg-[#0284C7]',
   },
   shinkansen: {
-    short: '新幹線・特急',
+    short: 'JR・新幹線',
     icon: <Train className="h-4 w-4 text-[#0F766E]" />,
     whiteIcon: <Train className="h-4 w-4 text-white" />,
     headerGrad: 'bg-gradient-to-r from-[#0F766E] to-[#115E59]',
@@ -912,12 +912,12 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
               </div>
             </div>
 
-            {/* 新幹線・主要駅 拠点 */}
+            {/* JR・新幹線 主要駅 拠点 */}
             <div className="rounded-xl border border-teal-200 bg-teal-50/55 p-4">
               <div className="mb-2.5 flex items-center justify-between gap-1.5 text-sm font-extrabold text-[#0F766E]">
                 <div className="flex items-center gap-1.5">
                   <Train className="h-4 w-4" />
-                  <span>新幹線・主要JR駅ルート</span>
+                  <span>JR・新幹線 主要駅ルート</span>
                 </div>
                 {!hubs.isShinkansenApplicable && (
                   <span className="rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
@@ -1266,8 +1266,24 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
             </div>
           </div>
 
-          {/* 近距離・車推奨判定バナー（飛行機・新幹線・バスが対象外で車のみ利用可能な場合） */}
-          {estimates.filter((e) => e.mode !== 'car' && e.available).length === 0 && (
+          {/* 海外エリア対象外バナー（全手段が海外対象外の場合） */}
+          {estimates.every((e) => !e.available && e.headline === '海外・対象外') && (
+            <div className="mb-4 flex items-start gap-3 rounded-2xl border border-sky-300 bg-sky-50/90 p-4 text-sky-900 shadow-xs">
+              <Plane className="mt-0.5 h-5 w-5 shrink-0 text-sky-600" />
+              <div className="text-sm">
+                <div className="font-extrabold text-sky-950">
+                  海外目的地のため国内移動比較の対象外です
+                </div>
+                <div className="mt-0.5 text-xs font-medium leading-relaxed text-sky-800">
+                  目的地（{toPlace.name}）は海外エリアのため、国内線・JR・高速バス・マイカーの比較は行いません。国際線航空券等をご利用ください。
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 近距離・車推奨判定バナー（飛行機・JR・バスが対象外で車のみ利用可能な場合） */}
+          {estimates.some((e) => e.mode === 'car' && e.available) &&
+            estimates.filter((e) => e.mode !== 'car' && e.available).length === 0 && (
             <div className="mb-4 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50/90 p-4 text-amber-900 shadow-xs">
               <Car className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
               <div className="text-sm">
@@ -2122,24 +2138,28 @@ const TransportCard: React.FC<TransportCardProps> = ({
                     <span>Yahoo!路線で時刻・運賃を見る（条件入力済）</span>
                     <ExternalLink className="h-4 w-4" />
                   </a>
-                  <a
-                    href="https://smart-ex.jp/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
-                  >
-                    <span>スマートEX</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                  </a>
-                  <a
-                    href="https://www.eki-net.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
-                  >
-                    <span>えきねっと</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                  </a>
+                  {estimate.label.includes('新幹線') && (
+                    <>
+                      <a
+                        href="https://smart-ex.jp/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+                      >
+                        <span>スマートEX</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                      </a>
+                      <a
+                        href="https://www.eki-net.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+                      >
+                        <span>えきねっと</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                      </a>
+                    </>
+                  )}
                 </>
               )}
 

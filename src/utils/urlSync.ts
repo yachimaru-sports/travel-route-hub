@@ -51,8 +51,24 @@ export function resolvePlaceFromUrlParams(
   if (!nameParam) return null;
   const lat = Number(latParam);
   const lng = Number(lngParam);
-  if (latParam && lngParam && Number.isFinite(lat) && Number.isFinite(lng) && lat > 20 && lng > 120) {
-    const pref = prefParam || '';
+  const pref = (prefParam || '').trim();
+  const hasValidCoords = latParam !== null && lngParam !== null && Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0);
+  const isJapanBounds = hasValidCoords && lat >= 20 && lat <= 46 && lng >= 122 && lng <= 154;
+
+  if (pref === '海外' || (hasValidCoords && !isJapanBounds)) {
+    return {
+      id: `url:overseas:${nameParam}`,
+      name: nameParam.trim(),
+      prefecture: '海外',
+      subtitle: '海外エリア',
+      lat: hasValidCoords ? lat : 0,
+      lng: hasValidCoords ? lng : 0,
+      islandGroup: 'honshu',
+      kind: 'spot',
+    };
+  }
+
+  if (isJapanBounds) {
     return {
       id: `url:${nameParam}`,
       name: nameParam.trim(),
