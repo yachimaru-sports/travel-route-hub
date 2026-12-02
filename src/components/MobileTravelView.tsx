@@ -71,6 +71,7 @@ interface MobileTravelViewProps {
   onChangeQuery: (updater: (prev: TripQuery) => TripQuery) => void;
   homePlace: PlacePoint;
   onSaveHomePlace: (place: PlacePoint) => void;
+  onOpenHomeModal: () => void;
   destinationHistory: PlacePoint[];
   onRecordDestination: (place: PlacePoint) => void;
   onRemoveDestinationHistory: (place: PlacePoint) => void;
@@ -131,6 +132,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
   onChangeQuery,
   homePlace,
   onSaveHomePlace,
+  onOpenHomeModal,
   destinationHistory,
   onRecordDestination,
   onRemoveDestinationHistory,
@@ -354,10 +356,17 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
           <section className="surface-card animate-fadeIn space-y-2 p-3">
             {/* 自宅＆マイカー */}
             <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-100 pb-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800 ring-1 ring-emerald-200">
+              <button
+                type="button"
+                onClick={onOpenHomeModal}
+                className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100"
+              >
                 <Home className="h-3 w-3 text-emerald-600" />
                 <span>自宅：{homePlace.name}</span>
-              </span>
+                <span className="rounded bg-white/90 px-1 py-0.5 text-[10px] font-extrabold text-emerald-700">
+                  変更
+                </span>
+              </button>
               {!isUsingSavedHome ? (
                 <>
                   <button

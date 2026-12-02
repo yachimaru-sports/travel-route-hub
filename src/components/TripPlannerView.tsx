@@ -79,6 +79,7 @@ interface TripPlannerViewProps {
   onChangeQuery: (updater: (prev: TripQuery) => TripQuery) => void;
   homePlace: PlacePoint;
   onSaveHomePlace: (place: PlacePoint) => void;
+  onOpenHomeModal: () => void;
   destinationHistory: PlacePoint[];
   onRecordDestination: (place: PlacePoint) => void;
   onRemoveDestinationHistory: (place: PlacePoint) => void;
@@ -152,6 +153,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
   onChangeQuery,
   homePlace,
   onSaveHomePlace,
+  onOpenHomeModal,
   destinationHistory,
   onRecordDestination,
   onRemoveDestinationHistory,
@@ -397,12 +399,19 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
               <span className="inline-flex items-center gap-1 rounded-full bg-[#0B2545] px-2.5 py-0.5 text-xs font-extrabold text-white">
                 STEP 1
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-0.5 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
+              <button
+                type="button"
+                onClick={onOpenHomeModal}
+                className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-bold text-emerald-800 transition-colors hover:border-emerald-300 hover:bg-emerald-100"
+              >
                 <Home className="h-3.5 w-3.5 text-emerald-600" />
                 <span>
                   自宅：{homePlace.prefecture} {homePlace.name}
                 </span>
-              </span>
+                <span className="rounded bg-white/90 px-1.5 py-0.5 text-[11px] font-extrabold text-emerald-700">
+                  変更
+                </span>
+              </button>
 
               {!isUsingSavedHome ? (
                 <div className="flex flex-wrap items-center gap-1.5">

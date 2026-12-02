@@ -29,6 +29,7 @@ import { SalesBoardView } from './components/SalesBoardView';
 import { Footer } from './components/Footer';
 import { LegalModal, ModalKind } from './components/LegalModal';
 import { MyCarModal } from './components/MyCarModal';
+import { HomePlaceModal } from './components/HomePlaceModal';
 
 const sales = salesRaw as TravelSale[];
 const meta = metaRaw as MetaInfo;
@@ -183,6 +184,7 @@ export function App() {
   const [query, setQuery] = useState<TripQuery>(initial.query);
   const [modalKind, setModalKind] = useState<ModalKind>(null);
   const [carModalOpen, setCarModalOpen] = useState(false);
+  const [homeModalOpen, setHomeModalOpen] = useState(false);
 
   // URLパラメータ(?to=...)で目的地を指定して開かれた場合も入力履歴に記録する
   useEffect(() => {
@@ -371,6 +373,15 @@ export function App() {
     saveHomePlace(place);
   };
 
+  const handleSaveHomeFromModal = (place: PlacePoint) => {
+    handleSaveHome(place);
+    setQuery((prev) => ({
+      ...prev,
+      fromPlace: place,
+      hubOverrides: {},
+    }));
+  };
+
   const handleRecordDestination = (place: PlacePoint) => {
     setDestinationHistory((prev) => pushDestinationHistory(place, prev));
   };
@@ -458,6 +469,7 @@ export function App() {
                 onChangeQuery={setQuery}
                 homePlace={homePlace}
                 onSaveHomePlace={handleSaveHome}
+                onOpenHomeModal={() => setHomeModalOpen(true)}
                 destinationHistory={destinationHistory}
                 onRecordDestination={handleRecordDestination}
                 onRemoveDestinationHistory={handleRemoveDestinationHistory}
@@ -476,6 +488,7 @@ export function App() {
                 onChangeQuery={setQuery}
                 homePlace={homePlace}
                 onSaveHomePlace={handleSaveHome}
+                onOpenHomeModal={() => setHomeModalOpen(true)}
                 destinationHistory={destinationHistory}
                 onRecordDestination={handleRecordDestination}
                 onRemoveDestinationHistory={handleRemoveDestinationHistory}
@@ -570,6 +583,13 @@ export function App() {
           initialProfile={carProfile}
           onClose={() => setCarModalOpen(false)}
           onSave={handleSaveCarProfile}
+        />
+
+        <HomePlaceModal
+          isOpen={homeModalOpen}
+          homePlace={homePlace}
+          onClose={() => setHomeModalOpen(false)}
+          onSave={handleSaveHomeFromModal}
         />
       </div>
     </div>
