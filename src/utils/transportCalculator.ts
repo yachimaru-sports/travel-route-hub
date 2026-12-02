@@ -547,15 +547,37 @@ export function calculateHubTransportEstimates(
   const directKm = Math.max(10, calcDistanceKm(fromPlace, toPlace));
   const directRoadKm = Math.max(15, Math.round(directKm * 1.28));
 
-  const involvesOkinawa =
-    (fromPlace.islandGroup === 'okinawa' || toPlace.islandGroup === 'okinawa') &&
-    fromPlace.islandGroup !== toPlace.islandGroup;
+  const fromIsOkinawa =
+    fromPlace.islandGroup === 'okinawa' ||
+    fromPlace.prefecture === '沖縄県' ||
+    hubs.fromAirport.node.islandGroup === 'okinawa';
+  const toIsOkinawa =
+    toPlace.islandGroup === 'okinawa' ||
+    toPlace.prefecture === '沖縄県' ||
+    hubs.toAirport.node.islandGroup === 'okinawa';
+  const involvesOkinawa = (fromIsOkinawa || toIsOkinawa) && fromIsOkinawa !== toIsOkinawa;
+
+  const fromIsHokkaido =
+    fromPlace.islandGroup === 'hokkaido' ||
+    fromPlace.prefecture === '北海道' ||
+    hubs.fromAirport.node.islandGroup === 'hokkaido';
+  const toIsHokkaido =
+    toPlace.islandGroup === 'hokkaido' ||
+    toPlace.prefecture === '北海道' ||
+    hubs.toAirport.node.islandGroup === 'hokkaido';
   const involvesHokkaidoCross =
-    (fromPlace.islandGroup === 'hokkaido' || toPlace.islandGroup === 'hokkaido') &&
-    fromPlace.islandGroup !== toPlace.islandGroup;
+    (fromIsHokkaido || toIsHokkaido) && fromIsHokkaido !== toIsHokkaido;
+
+  const fromIsShikoku =
+    fromPlace.islandGroup === 'shikoku' ||
+    /^(徳島県|香川県|愛媛県|高知県)$/.test(fromPlace.prefecture || '') ||
+    hubs.fromAirport.node.islandGroup === 'shikoku';
+  const toIsShikoku =
+    toPlace.islandGroup === 'shikoku' ||
+    /^(徳島県|香川県|愛媛県|高知県)$/.test(toPlace.prefecture || '') ||
+    hubs.toAirport.node.islandGroup === 'shikoku';
   const involvesShikokuCross =
-    (fromPlace.islandGroup === 'shikoku' || toPlace.islandGroup === 'shikoku') &&
-    fromPlace.islandGroup !== toPlace.islandGroup;
+    (fromIsShikoku || toIsShikoku) && fromIsShikoku !== toIsShikoku;
 
   // 1. 自家用車（自宅 → 本来の目的地を直行）
   const vehicleMeta = VEHICLE_CLASS_META[query.carVehicleClass] || VEHICLE_CLASS_META.standard;
@@ -1001,8 +1023,8 @@ export function calculateHubTransportEstimates(
         people > 1
           ? `JR特急・在来線目安 1人 ${formatYen(perPersonMin)}〜`
           : benchmark
-          ? `${benchmark.routeLabel}（新幹線なし区間）`
-          : `JR特急自由席・指定席目安（新幹線なし区間）`,
+          ? `${benchmark.routeLabel}（JR特急・在来線）`
+          : `JR特急自由席・指定席目安（在来線区間）`,
       routeSummary: `${fromSt.name} ⇄ ${toSt.name}`,
       lastMileNote: `出発側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 到着側: ${toSt.name}→${toPlace.name}(約${hubs.toStation.accessMinutes}分)`,
       pricingBasisLabel: benchmark
@@ -1014,11 +1036,11 @@ export function calculateHubTransportEstimates(
         action: 'buy_now',
         verdictBadge: 'JR特急・在来線区間',
         tileShortBadge: 'JR特急',
-        headline: '新幹線は通っていないためJR特急・在来線での移動になります',
-        reason: `この区間は新幹線対象外です。特急指定席（${formatShortMd(releaseDateStr)} 10:00発売）または自由席・高速バス・マイカーと比較してご判断ください。`,
+        headline: 'JR特急・在来線での移動区間です（自由席・指定席）',
+        reason: `JR在来線・特急の運行区間です。特急指定席（${formatShortMd(releaseDateStr)} 10:00発売）または自由席・高速バス・マイカーと比較してご判断ください。`,
       },
       highlights: [
-        `新幹線なし区間（${fromSt.line.split('・')[0]} ⇄ ${toSt.line.split('・')[0]}）`,
+        `JR特急・在来線ルート（${fromSt.line.split('・')[0]} ⇄ ${toSt.line.split('・')[0]}）`,
         `JR片道目安 ${formatYen(minRailOneWay)}〜${formatYen(maxRailOneWay)}/片道`,
       ],
       cautionNote: '特急利用時は乗車券＋特急券が必要です。正確な時刻・乗換はYahoo!路線でご確認ください',

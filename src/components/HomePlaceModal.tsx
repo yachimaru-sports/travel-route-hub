@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Home, MapPin, X } from 'lucide-react';
 import { PlacePoint } from '../types';
 import { POPULAR_ORIGIN_PLACES } from '../utils/placeSearch';
@@ -18,6 +18,12 @@ export const HomePlaceModal: React.FC<HomePlaceModalProps> = ({
   onClose,
 }) => {
   const [draftPlace, setDraftPlace] = useState<PlacePoint>(homePlace);
+
+  useEffect(() => {
+    if (isOpen) {
+      setDraftPlace(homePlace);
+    }
+  }, [isOpen, homePlace]);
 
   if (!isOpen) return null;
 
