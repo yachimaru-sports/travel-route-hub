@@ -38,49 +38,48 @@ def haversine_km(a_id: str, b_id: str) -> float:
     h = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
     return 2 * R * math.asin(math.sqrt(h))
 
-# (u, v): (km, minutes, base_toll_yen, bridge_toll_yen, road_name)
-# bridge_toll_yen は本四連絡橋・青函フェリー・関門橋等の特別料金（ETC割引一律0.7倍の対象外として安全サイドに計上）
+# (u, v): (km, minutes, base_toll_yen, bridge_toll_yen, bridge_holiday_toll_yen, road_name)
+# bridge_toll_yen: ETC平日通常料金 / bridge_holiday_toll_yen: ETC休日料金（フェリーは割引対象外）
 EXACT_ROADS = {
-    ("bus-aomori", "bus-hakodate"): (115.0, 230, 0, 18500, "青函フェリー(車航送)"),
-    ("bus-hakodate", "road-muroran"): (240.0, 195, 4800, 0, "道央自動車道"),
-    ("road-muroran", "bus-sapporo"): (68.0, 62, 1650, 0, "道央自動車道"),
-    ("bus-sapporo", "bus-asahikawa"): (135.0, 108, 3450, 0, "道央自動車道"),
-    # 旭川→稚内: 士別剣淵ICまで高速(約48km/1,350円)＋以降国道40号(無料・約205km)
-    ("bus-asahikawa", "road-wakkanai"): (253.0, 265, 1350, 0, "道央道・国道40号(道北ルート)"),
-    ("road-muroran", "road-obihiro"): (175.0, 145, 3800, 0, "道東自動車道"),
-    ("road-obihiro", "road-kushiro"): (122.0, 115, 1400, 0, "道東自動車道・国道38号"),
-    ("bus-asahikawa", "road-abashiri"): (225.0, 215, 1100, 0, "旭川紋別道・国道39号"),
-    ("road-kushiro", "road-abashiri"): (138.0, 145, 0, 0, "国道243号・391号"),
+    ("bus-aomori", "bus-hakodate"): (115.0, 230, 0, 18500, 18500, "青函フェリー(車航送)"),
+    ("bus-hakodate", "road-muroran"): (240.0, 195, 4800, 0, 0, "道央自動車道"),
+    ("road-muroran", "bus-sapporo"): (68.0, 62, 1650, 0, 0, "道央自動車道"),
+    ("bus-sapporo", "bus-asahikawa"): (135.0, 108, 3450, 0, 0, "道央自動車道"),
+    ("bus-asahikawa", "road-wakkanai"): (253.0, 265, 1350, 0, 0, "道央道・国道40号(道北ルート)"),
+    ("road-muroran", "road-obihiro"): (175.0, 145, 3800, 0, 0, "道東自動車道"),
+    ("road-obihiro", "road-kushiro"): (122.0, 115, 1400, 0, 0, "道東自動車道・国道38号"),
+    ("bus-asahikawa", "road-abashiri"): (225.0, 215, 1100, 0, 0, "旭川紋別道・国道39号"),
+    ("road-kushiro", "road-abashiri"): (138.0, 145, 0, 0, 0, "国道243号・391号"),
 
-    # 本州-四国連絡（JCT経由で市街地迂回をなくし、橋料金を分離）
-    ("bus-okayama", "road-sakaide-jct"): (52.0, 48, 850, 3600, "瀬戸中央道(瀬戸大橋)"),
-    ("road-sakaide-jct", "bus-takamatsu"): (24.0, 25, 650, 0, "高松自動車道"),
-    ("road-sakaide-jct", "road-kawanoe-jct"): (58.0, 45, 1650, 0, "高松自動車道"),
-    ("road-kawanoe-jct", "bus-kochi"): (69.0, 56, 2050, 0, "高知自動車道"),
-    ("road-kawanoe-jct", "bus-matsuyama"): (92.0, 74, 2450, 0, "松山自動車道"),
-    ("road-kawanoe-jct", "bus-tokushima"): (96.0, 78, 2550, 0, "徳島自動車道"),
-    ("bus-fukuyama", "bus-matsuyama"): (136.0, 122, 1200, 4400, "しまなみ海道・今治小松道"),
-    ("bus-kobe", "bus-tokushima"): (112.0, 95, 1100, 4800, "神戸淡路鳴門道(明石海峡・大鳴門橋)"),
-    ("bus-matsuyama", "road-uwajima"): (84.0, 76, 1100, 0, "松山自動車道"),
-    ("bus-kochi", "road-shimanto"): (118.0, 115, 950, 0, "高知道・国道56号"),
+    # 本州-四国連絡（JB本四高速の実際のETC平日・休日料金を反映）
+    ("bus-okayama", "road-sakaide-jct"): (52.0, 48, 850, 2310, 1990, "瀬戸中央道(瀬戸大橋)"),
+    ("road-sakaide-jct", "bus-takamatsu"): (24.0, 25, 650, 0, 0, "高松自動車道"),
+    ("road-sakaide-jct", "road-kawanoe-jct"): (58.0, 45, 1650, 0, 0, "高松自動車道"),
+    ("road-kawanoe-jct", "bus-kochi"): (69.0, 56, 2050, 0, 0, "高知自動車道"),
+    ("road-kawanoe-jct", "bus-matsuyama"): (92.0, 74, 2450, 0, 0, "松山自動車道"),
+    ("road-kawanoe-jct", "bus-tokushima"): (96.0, 78, 2550, 0, 0, "徳島自動車道"),
+    ("bus-fukuyama", "bus-matsuyama"): (136.0, 122, 1200, 2950, 2310, "しまなみ海道・今治小松道"),
+    ("bus-kobe", "bus-tokushima"): (112.0, 95, 1100, 3110, 2570, "神戸淡路鳴門道(明石海峡・大鳴門橋)"),
+    ("bus-matsuyama", "road-uwajima"): (84.0, 76, 1100, 0, 0, "松山自動車道"),
+    ("bus-kochi", "road-shimanto"): (118.0, 115, 950, 0, 0, "高知道・国道56号"),
 
     # 山陽・中国・関門
-    ("bus-saijo", "bus-fukuyama"): (68.0, 56, 1750, 0, "山陽自動車道"),
-    ("bus-fukuyama", "bus-okayama"): (62.0, 52, 1620, 0, "山陽自動車道"),
-    ("bus-yamaguchi", "bus-kokura"): (78.0, 62, 1650, 550, "中国道・関門橋"),
+    ("bus-saijo", "bus-fukuyama"): (68.0, 56, 1750, 0, 0, "山陽自動車道"),
+    ("bus-fukuyama", "bus-okayama"): (62.0, 52, 1620, 0, 0, "山陽自動車道"),
+    ("bus-yamaguchi", "bus-kokura"): (78.0, 62, 1650, 440, 350, "中国道・関門橋"),
 
     # 首都圏・東海・関西JCT
-    ("bus-tokyo", "bus-shinjuku"): (9.0, 22, 300, 0, "首都高速"),
-    ("bus-tokyo", "bus-yokohama"): (34.0, 38, 1100, 0, "首都高・第三京浜"),
-    ("bus-shinjuku", "bus-yokohama"): (35.0, 40, 1100, 0, "首都高・保土ヶ谷BP"),
-    ("bus-tokyo", "bus-omiya"): (32.0, 42, 950, 0, "首都高・東北道"),
-    ("bus-tokyo", "bus-chiba"): (42.0, 46, 1300, 0, "京葉道路・東関東道"),
-    ("bus-tokyo", "bus-nagoya"): (350.0, 260, 8200, 0, "東名・新東名高速"),
-    ("bus-nagoya", "road-maibara-jct"): (82.0, 68, 2250, 0, "名神高速"),
-    ("road-maibara-jct", "bus-fukui"): (98.0, 78, 2650, 0, "北陸自動車道"),
-    ("road-maibara-jct", "bus-otsu"): (62.0, 52, 1750, 0, "名神高速"),
-    ("bus-osaka", "bus-kobe"): (35.0, 36, 1100, 0, "阪神高速"),
-    ("bus-osaka", "bus-kyoto"): (48.0, 46, 1450, 0, "名神高速"),
+    ("bus-tokyo", "bus-shinjuku"): (9.0, 22, 300, 0, 0, "首都高速"),
+    ("bus-tokyo", "bus-yokohama"): (34.0, 38, 1100, 0, 0, "首都高・第三京浜"),
+    ("bus-shinjuku", "bus-yokohama"): (35.0, 40, 1100, 0, 0, "首都高・保土ヶ谷BP"),
+    ("bus-tokyo", "bus-omiya"): (32.0, 42, 950, 0, 0, "首都高・東北道"),
+    ("bus-tokyo", "bus-chiba"): (42.0, 46, 1300, 0, 0, "京葉道路・東関東道"),
+    ("bus-tokyo", "bus-nagoya"): (350.0, 260, 8200, 0, 0, "東名・新東名高速"),
+    ("bus-nagoya", "road-maibara-jct"): (82.0, 68, 2250, 0, 0, "名神高速"),
+    ("road-maibara-jct", "bus-fukui"): (98.0, 78, 2650, 0, 0, "北陸自動車道"),
+    ("road-maibara-jct", "bus-otsu"): (62.0, 52, 1750, 0, 0, "名神高速"),
+    ("bus-osaka", "bus-kobe"): (35.0, 36, 1100, 0, 0, "阪神高速"),
+    ("bus-osaka", "bus-kyoto"): (48.0, 46, 1450, 0, 0, "名神高速"),
 }
 
 HIGHWAYS = [
@@ -127,13 +126,14 @@ for road_name, seq in HIGHWAYS:
             raise ValueError(f"Unknown hub in {road_name}: {u} -> {v}")
         exact = EXACT_ROADS.get((u, v)) or EXACT_ROADS.get((v, u))
         if exact:
-            km, mins, base_toll, bridge_toll, rname = exact
+            km, mins, base_toll, bridge_toll, bridge_holiday_toll, rname = exact
         else:
             d = haversine_km(u, v)
             km = round(max(5.0, d * 1.24), 1)
             mins = max(10, round((km / 74.0) * 60 + 5))
             base_toll = round((150 + km * 23.5) / 10) * 10
             bridge_toll = 0
+            bridge_holiday_toll = 0
             rname = road_name
         key = tuple(sorted([u, v]))
         if key not in edges_dict or km < edges_dict[key]["km"]:
@@ -144,6 +144,7 @@ for road_name, seq in HIGHWAYS:
                 "minutes": mins,
                 "tollYen": base_toll,
                 "bridgeTollYen": bridge_toll,
+                "bridgeHolidayTollYen": bridge_holiday_toll,
                 "road": rname,
             }
 

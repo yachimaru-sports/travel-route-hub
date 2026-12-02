@@ -577,6 +577,7 @@
       "minutes": 195,
       "tollYen": 4800,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "道央自動車道"
     },
     {
@@ -586,6 +587,7 @@
       "minutes": 62,
       "tollYen": 1650,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "道央自動車道"
     },
     {
@@ -595,6 +597,7 @@
       "minutes": 108,
       "tollYen": 3450,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "道央自動車道"
     },
     {
@@ -604,6 +607,7 @@
       "minutes": 265,
       "tollYen": 1350,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "道央道・国道40号(道北ルート)"
     },
     {
@@ -613,6 +617,7 @@
       "minutes": 145,
       "tollYen": 3800,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "道東自動車道"
     },
     {
@@ -622,6 +627,7 @@
       "minutes": 115,
       "tollYen": 1400,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "道東自動車道・国道38号"
     },
     {
@@ -631,6 +637,7 @@
       "minutes": 145,
       "tollYen": 0,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "国道243号・391号"
     },
     {
@@ -640,6 +647,7 @@
       "minutes": 215,
       "tollYen": 1100,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "旭川紋別道・国道39号"
     },
     {
@@ -649,6 +657,7 @@
       "minutes": 230,
       "tollYen": 0,
       "bridgeTollYen": 18500,
+      "bridgeHolidayTollYen": 18500,
       "road": "青函フェリー(車航送)"
     },
     {
@@ -658,6 +667,7 @@
       "minutes": 136,
       "tollYen": 3930,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東北道"
     },
     {
@@ -667,6 +677,7 @@
       "minutes": 168,
       "tollYen": 4860,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東北道"
     },
     {
@@ -676,6 +687,7 @@
       "minutes": 73,
       "tollYen": 2110,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東北道"
     },
     {
@@ -685,6 +697,7 @@
       "minutes": 45,
       "tollYen": 1320,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東北道"
     },
     {
@@ -694,6 +707,7 @@
       "minutes": 109,
       "tollYen": 3150,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東北道"
     },
     {
@@ -703,6 +717,7 @@
       "minutes": 82,
       "tollYen": 2380,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東北道"
     },
     {
@@ -712,6 +727,7 @@
       "minutes": 42,
       "tollYen": 950,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "首都高・東北道"
     },
     {
@@ -721,6 +737,7 @@
       "minutes": 91,
       "tollYen": 2650,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "秋田・東北横断"
     },
     {
@@ -730,6 +747,7 @@
       "minutes": 54,
       "tollYen": 1560,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "山形道"
     },
     {
@@ -739,6 +757,7 @@
       "minutes": 170,
       "tollYen": 4930,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東北中央・磐越"
     },
     {
@@ -748,6 +767,7 @@
       "minutes": 62,
       "tollYen": 1790,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東北中央・磐越"
     },
     {
@@ -757,6 +777,7 @@
       "minutes": 136,
       "tollYen": 3940,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "磐越道"
     },
     {
@@ -766,6 +787,7 @@
       "minutes": 219,
       "tollYen": 6360,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "常磐道"
     },
     {
@@ -775,6 +797,7 @@
       "minutes": 105,
       "tollYen": 3050,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "常磐道"
     },
     {
@@ -784,6 +807,7 @@
       "minutes": 183,
       "tollYen": 5300,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "関越道"
     },
     {
@@ -793,6 +817,7 @@
       "minutes": 77,
       "tollYen": 2240,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "関越道"
     },
     {
@@ -802,6 +827,7 @@
       "minutes": 30,
       "tollYen": 880,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "関越道"
     },
     {
@@ -811,6 +837,7 @@
       "minutes": 218,
       "tollYen": 6320,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "北陸道"
     },
     {
@@ -820,6 +847,7 @@
       "minutes": 58,
       "tollYen": 1670,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "北陸道"
     },
     {
@@ -829,6 +857,7 @@
       "minutes": 74,
       "tollYen": 2160,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "北陸道"
     },
     {
@@ -838,6 +867,7 @@
       "minutes": 78,
       "tollYen": 2650,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "北陸自動車道"
     },
     {
@@ -847,6 +877,7 @@
       "minutes": 87,
       "tollYen": 2540,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "上信越道"
     },
     {
@@ -856,6 +887,7 @@
       "minutes": 93,
       "tollYen": 2690,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "上信越道"
     },
     {
@@ -865,6 +897,7 @@
       "minutes": 55,
       "tollYen": 1610,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "長野・中央道"
     },
     {
@@ -874,6 +907,7 @@
       "minutes": 88,
       "tollYen": 2570,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "長野・中央道"
     },
     {
@@ -883,6 +917,7 @@
       "minutes": 108,
       "tollYen": 3130,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "長野・中央道"
     },
     {
@@ -892,6 +927,7 @@
       "minutes": 159,
       "tollYen": 4610,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "中央道(西)"
     },
     {
@@ -901,6 +937,7 @@
       "minutes": 155,
       "tollYen": 4500,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東海北陸道"
     },
     {
@@ -910,6 +947,7 @@
       "minutes": 34,
       "tollYen": 1000,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東海北陸道"
     },
     {
@@ -919,6 +957,7 @@
       "minutes": 40,
       "tollYen": 1100,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "首都高・保土ヶ谷BP"
     },
     {
@@ -928,6 +967,7 @@
       "minutes": 131,
       "tollYen": 3790,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東名・新東名"
     },
     {
@@ -937,6 +977,7 @@
       "minutes": 72,
       "tollYen": 2090,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東名・新東名"
     },
     {
@@ -946,6 +987,7 @@
       "minutes": 99,
       "tollYen": 2870,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "東名・新東名"
     },
     {
@@ -955,6 +997,7 @@
       "minutes": 38,
       "tollYen": 1100,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "首都高・第三京浜"
     },
     {
@@ -964,6 +1007,7 @@
       "minutes": 46,
       "tollYen": 1300,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "京葉道路・東関東道"
     },
     {
@@ -973,6 +1017,7 @@
       "minutes": 96,
       "tollYen": 2780,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "首都圏環状"
     },
     {
@@ -982,6 +1027,7 @@
       "minutes": 61,
       "tollYen": 1780,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "首都圏環状"
     },
     {
@@ -991,6 +1037,7 @@
       "minutes": 89,
       "tollYen": 2580,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "首都圏環状"
     },
     {
@@ -1000,6 +1047,7 @@
       "minutes": 49,
       "tollYen": 1430,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "名神・新名神"
     },
     {
@@ -1009,6 +1057,7 @@
       "minutes": 52,
       "tollYen": 1750,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "名神高速"
     },
     {
@@ -1018,6 +1067,7 @@
       "minutes": 24,
       "tollYen": 700,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "名神・新名神"
     },
     {
@@ -1027,6 +1077,7 @@
       "minutes": 46,
       "tollYen": 1450,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "名神高速"
     },
     {
@@ -1036,6 +1087,7 @@
       "minutes": 36,
       "tollYen": 1100,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "阪神高速"
     },
     {
@@ -1045,6 +1097,7 @@
       "minutes": 65,
       "tollYen": 1870,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "伊勢道・名阪"
     },
     {
@@ -1054,6 +1107,7 @@
       "minutes": 69,
       "tollYen": 2000,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "伊勢道・名阪"
     },
     {
@@ -1063,6 +1117,7 @@
       "minutes": 35,
       "tollYen": 1020,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "伊勢道・名阪"
     },
     {
@@ -1072,6 +1127,7 @@
       "minutes": 39,
       "tollYen": 1150,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "京奈和・阪和・紀勢"
     },
     {
@@ -1081,6 +1137,7 @@
       "minutes": 81,
       "tollYen": 2370,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "京奈和・阪和・紀勢"
     },
     {
@@ -1090,6 +1147,7 @@
       "minutes": 68,
       "tollYen": 1980,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "京奈和・阪和・紀勢"
     },
     {
@@ -1099,6 +1157,7 @@
       "minutes": 65,
       "tollYen": 1890,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "京奈和・阪和・紀勢"
     },
     {
@@ -1108,6 +1167,7 @@
       "minutes": 127,
       "tollYen": 3680,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "京奈和・阪和・紀勢"
     },
     {
@@ -1117,6 +1177,7 @@
       "minutes": 65,
       "tollYen": 1880,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "阪和連絡"
     },
     {
@@ -1126,6 +1187,7 @@
       "minutes": 54,
       "tollYen": 1560,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "山陽道"
     },
     {
@@ -1135,6 +1197,7 @@
       "minutes": 78,
       "tollYen": 2270,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "山陽道"
     },
     {
@@ -1144,6 +1207,7 @@
       "minutes": 52,
       "tollYen": 1620,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "山陽自動車道"
     },
     {
@@ -1153,6 +1217,7 @@
       "minutes": 56,
       "tollYen": 1750,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "山陽自動車道"
     },
     {
@@ -1162,6 +1227,7 @@
       "minutes": 32,
       "tollYen": 920,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "山陽道"
     },
     {
@@ -1171,6 +1237,7 @@
       "minutes": 38,
       "tollYen": 1110,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "山陽道"
     },
     {
@@ -1180,6 +1247,7 @@
       "minutes": 82,
       "tollYen": 2390,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "山陽道"
     },
     {
@@ -1188,7 +1256,8 @@
       "km": 78.0,
       "minutes": 62,
       "tollYen": 1650,
-      "bridgeTollYen": 550,
+      "bridgeTollYen": 440,
+      "bridgeHolidayTollYen": 350,
       "road": "中国道・関門橋"
     },
     {
@@ -1198,6 +1267,7 @@
       "minutes": 91,
       "tollYen": 2640,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "中国・鳥取・松江道"
     },
     {
@@ -1207,6 +1277,7 @@
       "minutes": 86,
       "tollYen": 2510,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "中国・鳥取・松江道"
     },
     {
@@ -1216,6 +1287,7 @@
       "minutes": 30,
       "tollYen": 880,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "中国・鳥取・松江道"
     },
     {
@@ -1225,6 +1297,7 @@
       "minutes": 137,
       "tollYen": 3960,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "中国・鳥取・松江道"
     },
     {
@@ -1234,6 +1307,7 @@
       "minutes": 105,
       "tollYen": 3040,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "岡山・米子道"
     },
     {
@@ -1242,7 +1316,8 @@
       "km": 52.0,
       "minutes": 48,
       "tollYen": 850,
-      "bridgeTollYen": 3600,
+      "bridgeTollYen": 2310,
+      "bridgeHolidayTollYen": 1990,
       "road": "瀬戸中央道(瀬戸大橋)"
     },
     {
@@ -1252,6 +1327,7 @@
       "minutes": 45,
       "tollYen": 1650,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "高松自動車道"
     },
     {
@@ -1261,6 +1337,7 @@
       "minutes": 25,
       "tollYen": 650,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "高松自動車道"
     },
     {
@@ -1270,6 +1347,7 @@
       "minutes": 61,
       "tollYen": 1770,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "高松連絡"
     },
     {
@@ -1278,7 +1356,8 @@
       "km": 136.0,
       "minutes": 122,
       "tollYen": 1200,
-      "bridgeTollYen": 4400,
+      "bridgeTollYen": 2950,
+      "bridgeHolidayTollYen": 2310,
       "road": "しまなみ海道・今治小松道"
     },
     {
@@ -1287,7 +1366,8 @@
       "km": 112.0,
       "minutes": 95,
       "tollYen": 1100,
-      "bridgeTollYen": 4800,
+      "bridgeTollYen": 3110,
+      "bridgeHolidayTollYen": 2570,
       "road": "神戸淡路鳴門道(明石海峡・大鳴門橋)"
     },
     {
@@ -1297,6 +1377,7 @@
       "minutes": 78,
       "tollYen": 2550,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "徳島自動車道"
     },
     {
@@ -1306,6 +1387,7 @@
       "minutes": 56,
       "tollYen": 2050,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "高知自動車道"
     },
     {
@@ -1315,6 +1397,7 @@
       "minutes": 115,
       "tollYen": 950,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "高知道・国道56号"
     },
     {
@@ -1324,6 +1407,7 @@
       "minutes": 49,
       "tollYen": 1410,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "四国高速網"
     },
     {
@@ -1333,6 +1417,7 @@
       "minutes": 76,
       "tollYen": 1100,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "松山自動車道"
     },
     {
@@ -1342,6 +1427,7 @@
       "minutes": 74,
       "tollYen": 2450,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "松山自動車道"
     },
     {
@@ -1351,6 +1437,7 @@
       "minutes": 61,
       "tollYen": 1760,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "九州道"
     },
     {
@@ -1360,6 +1447,7 @@
       "minutes": 32,
       "tollYen": 930,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "九州道"
     },
     {
@@ -1369,6 +1457,7 @@
       "minutes": 71,
       "tollYen": 2060,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "九州道"
     },
     {
@@ -1378,6 +1467,7 @@
       "minutes": 142,
       "tollYen": 4120,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "九州道"
     },
     {
@@ -1387,6 +1477,7 @@
       "minutes": 29,
       "tollYen": 850,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "長崎道"
     },
     {
@@ -1396,6 +1487,7 @@
       "minutes": 75,
       "tollYen": 2170,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "長崎道"
     },
     {
@@ -1405,6 +1497,7 @@
       "minutes": 104,
       "tollYen": 3030,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "大分・東九州道"
     },
     {
@@ -1414,6 +1507,7 @@
       "minutes": 155,
       "tollYen": 4500,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "大分・東九州道"
     },
     {
@@ -1423,6 +1517,7 @@
       "minutes": 96,
       "tollYen": 2790,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "大分・東九州道"
     },
     {
@@ -1432,6 +1527,7 @@
       "minutes": 108,
       "tollYen": 3120,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "九州横断(鳥栖-大分)"
     },
     {
@@ -1441,6 +1537,7 @@
       "minutes": 126,
       "tollYen": 3660,
       "bridgeTollYen": 0,
+      "bridgeHolidayTollYen": 0,
       "road": "九州横断(熊本-宮崎)"
     }
   ]

@@ -18,6 +18,7 @@ interface RoadGraphEdge {
   minutes: number;
   tollYen: number;
   bridgeTollYen?: number;
+  bridgeHolidayTollYen?: number;
   road: string;
 }
 
@@ -28,6 +29,7 @@ export interface RoadRoutePlan {
   driveMinutes: number;
   baseTollYen: number;
   bridgeTollYen: number;
+  bridgeHolidayTollYen: number;
   roadSummary: string;
 }
 
@@ -84,6 +86,7 @@ export function findShortestRoadRoute(fromHubId: string, toHubId: string): RoadR
       driveMinutes: 0,
       baseTollYen: 0,
       bridgeTollYen: 0,
+      bridgeHolidayTollYen: 0,
       roadSummary: '同一エリア内（一般道・近距離移動）',
     };
   }
@@ -137,12 +140,14 @@ export function findShortestRoadRoute(fromHubId: string, toHubId: string): RoadR
   let driveMinutes = 0;
   let baseTollYen = 0;
   let bridgeTollYen = 0;
+  let bridgeHolidayTollYen = 0;
   const roads: string[] = [];
   for (const e of foundPath) {
     roadKm += e.km;
     driveMinutes += e.minutes;
     baseTollYen += e.tollYen;
     bridgeTollYen += e.bridgeTollYen ?? 0;
+    bridgeHolidayTollYen += e.bridgeHolidayTollYen ?? e.bridgeTollYen ?? 0;
     if (roads.length === 0 || roads[roads.length - 1] !== e.road) {
       roads.push(e.road);
     }
@@ -155,6 +160,7 @@ export function findShortestRoadRoute(fromHubId: string, toHubId: string): RoadR
     driveMinutes: Math.round(driveMinutes),
     baseTollYen: Math.round(baseTollYen / 10) * 10,
     bridgeTollYen: Math.round(bridgeTollYen / 10) * 10,
+    bridgeHolidayTollYen: Math.round(bridgeHolidayTollYen / 10) * 10,
     roadSummary: roads.slice(0, 3).join(' → '),
   };
   roadCache.set(cacheKey, plan);

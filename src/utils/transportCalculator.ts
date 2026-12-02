@@ -312,6 +312,71 @@ const ETC_DISCOUNT_MULTIPLIER: Record<EtcDiscountMode, { rate: number; label: st
   night: { rate: 0.7, label: 'ETC深夜割引（約30%OFF）' },
 };
 
+const JP_HOLIDAYS = new Set([
+  // 2026年
+  '2026-01-01', '2026-01-12', '2026-02-11', '2026-02-23', '2026-03-20',
+  '2026-04-29', '2026-05-03', '2026-05-04', '2026-05-05', '2026-05-06',
+  '2026-07-20', '2026-08-11', '2026-09-21', '2026-09-22', '2026-09-23',
+  '2026-10-12', '2026-11-03', '2026-11-23',
+  // 2027年
+  '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21', '2027-03-22',
+  '2027-04-29', '2027-05-03', '2027-05-04', '2027-05-05',
+  '2027-07-19', '2027-08-11', '2027-09-20', '2027-09-23',
+  '2027-10-11', '2027-11-03', '2027-11-23',
+]);
+
+function isWeekendOrHolidayYmd(ymd: string): boolean {
+  if (JP_HOLIDAYS.has(ymd)) return true;
+  const parts = parseIsoDateParts(ymd);
+  if (!parts) return false;
+  const dow = new Date(Date.UTC(parts.year, parts.month - 1, parts.day)).getUTCDay();
+  return dow === 0 || dow === 6;
+}
+
+function isEtcHolidayExcludedDate(ymd: string): { excluded: boolean; reason: string } {
+  const parts = parseIsoDateParts(ymd);
+  if (!parts) return { excluded: false, reason: '' };
+  const mmdd = `${String(parts.month).padStart(2, '0')}-${String(parts.day).padStart(2, '0')}`;
+  if ((mmdd >= '04-29' && mmdd <= '05-06') || (mmdd >= '08-09' && mmdd <= '08-17') || mmdd >= '12-28' || mmdd <= '01-04') {
+    return { excluded: true, reason: 'GW・お盆・年末年始のため休日割引除外' };
+  }
+  if (!isWeekendOrHolidayYmd(ymd)) {
+    return { excluded: true, reason: '平日のため休日割引対象外' };
+  }
+  // 3連休以上の連続休日ブロックに属するかチェック
+  let streak = 1;
+  for (let d = -1; d >= -3; d--) {
+    if (isWeekendOrHolidayYmd(addDaysYmd(ymd, d))) streak++;
+    else break;
+  }
+  for (let d = 1; d <= 3; d++) {
+    if (isWeekendOrHolidayYmd(addDaysYmd(ymd, d))) streak++;
+    else break;
+  }
+  if (streak >= 3) {
+    return { excluded: true, reason: '3連休以上はETC休日割引の適用除外日' };
+  }
+  return { excluded: false, reason: '' };
+}
+
+function resolveEffectiveEtcDiscount(
+  mode: EtcDiscountMode,
+  departYmd: string
+): { rate: number; bridgeMode: 'normal' | 'holiday' | 'night'; label: string } {
+  const base = ETC_DISCOUNT_MULTIPLIER[mode] || ETC_DISCOUNT_MULTIPLIER.normal;
+  if (mode === 'night') {
+    return { rate: 0.7, bridgeMode: 'night', label: base.label };
+  }
+  if (mode === 'holiday') {
+    const check = isEtcHolidayExcludedDate(departYmd);
+    if (check.excluded) {
+      return { rate: 1.0, bridgeMode: 'normal', label: `ETC通常料金（${check.reason}）` };
+    }
+    return { rate: 0.7, bridgeMode: 'holiday', label: 'ETC休日割引（本四橋・NEXCO適用）' };
+  }
+  return { rate: 1.0, bridgeMode: 'normal', label: base.label };
+}
+
 function expandAirportCityAliases(ap: AirportNode, place: PlacePoint): string[] {
   const keys = [place.name, ap.shortName, ap.prefecture.replace(/[都道府県]$/, '')];
   if (ap.code === 'HND') keys.push('羽田', '東京');
@@ -619,13 +684,24 @@ export function calculateHubTransportEstimates(
       highlights: ['離島・沖縄発着のため車両航送なし計算'],
     };
   } else {
-    const etcInfo = ETC_DISCOUNT_MULTIPLIER[query.etcDiscount] || ETC_DISCOUNT_MULTIPLIER.normal;
+    const etcInfo = resolveEffectiveEtcDiscount(query.etcDiscount, safeDepartDate);
     const hasGraphRoad = Boolean(roadPlan && roadPlan.roadKm > 0);
     const highwayRatio = directRoadKm >= 120 ? 0.85 : directRoadKm >= 50 ? 0.65 : 0.25;
     const highwayKm = hasGraphRoad ? Math.round(roadPlan!.roadKm) : Math.round(directRoadKm * highwayRatio);
+    const isSeikanFerry = Boolean(hasGraphRoad && roadPlan!.roadSummary.includes('青函フェリー'));
+    const effectiveBridgeTollYen = !hasGraphRoad
+      ? 0
+      : isSeikanFerry
+      ? roadPlan!.bridgeTollYen
+      : etcInfo.bridgeMode === 'holiday'
+      ? roadPlan!.bridgeHolidayTollYen
+      : etcInfo.bridgeMode === 'night'
+      ? Math.round((roadPlan!.bridgeTollYen * 0.7) / 10) * 10
+      : roadPlan!.bridgeTollYen;
+
     const baseHighwayOneWay = hasGraphRoad
       ? Math.round(
-          ((roadPlan!.baseTollYen * etcInfo.rate + roadPlan!.bridgeTollYen) * vehicleMeta.tollRate) / 10
+          ((roadPlan!.baseTollYen * etcInfo.rate + effectiveBridgeTollYen) * vehicleMeta.tollRate) / 10
         ) * 10
       : highwayKm > 0
       ? Math.round(((highwayKm * 24.6 + 150) * 1.1 * vehicleMeta.tollRate * etcInfo.rate) / 10) *
