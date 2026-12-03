@@ -54,20 +54,27 @@ function roundTo10(yen: number): number {
 
 function calcBaseFareYen(totalKm: number, involvesLocalJrCompany: boolean, involvesHonshiBridge: boolean): number {
   if (totalKm <= 10) return 210;
-  if (totalKm <= 50) return roundTo10(190 + totalKm * 16.5);
+  if (totalKm <= 50) {
+    const base = 190 + totalKm * 16.5;
+    return roundTo10(involvesLocalJrCompany ? base * 1.12 : base);
+  }
 
-  let fare = 0;
-  const band1 = Math.min(totalKm, 300);
-  const band2 = Math.max(0, Math.min(totalKm, 600) - 300);
-  const band3 = Math.max(0, totalKm - 600);
-  fare = band1 * 16.2 + band2 * 12.85 + band3 * 7.05;
+  // JR営業キロ帯の中央値で計算（101〜600kmは20km刻み、601km〜は40km刻み）
+  let calcKm = totalKm;
+  if (totalKm > 100 && totalKm <= 600) {
+    calcKm = Math.ceil((totalKm - 100) / 20) * 20 + 90;
+  } else if (totalKm > 600) {
+    calcKm = Math.ceil((totalKm - 600) / 40) * 40 + 580;
+  }
 
-  // 消費税10%・端数調整
-  fare *= 1.1;
+  const band1 = Math.min(calcKm, 300);
+  const band2 = Math.max(0, Math.min(calcKm, 600) - 300);
+  const band3 = Math.max(0, calcKm - 600);
+  let fare = (band1 * 16.2 + band2 * 12.85 + band3 * 7.05) * 1.1;
 
-  // JR北海道・四国・九州区間を含む場合の運賃水準調整
+  // JR北海道・四国・九州区間を含む場合の運賃水準調整（三島会社加算・改定反映）
   if (involvesLocalJrCompany) {
-    fare *= 1.09;
+    fare *= 1.13;
   }
   // 本四備讃線（瀬戸大橋）加算運賃目安
   if (involvesHonshiBridge) {
@@ -95,13 +102,14 @@ function calcShinkansenExpressFee(km: number, isFreeSeat: boolean): number {
 
 function calcLimitedExpressFee(km: number, isFreeSeat: boolean): number {
   if (km <= 0) return 0;
+  // JR在来線 A特急料金（通常期指定席基準）
   let reserved = 1290;
   if (km <= 50) reserved = 1290;
   else if (km <= 100) reserved = 1730;
-  else if (km <= 150) reserved = 2260;
+  else if (km <= 150) reserved = 2390;
   else if (km <= 200) reserved = 2730;
-  else if (km <= 300) reserved = 3060;
-  else reserved = 3490;
+  else if (km <= 300) reserved = 3260;
+  else reserved = 3590;
 
   return isFreeSeat ? Math.max(760, reserved - 530) : reserved;
 }
@@ -193,6 +201,7 @@ export function findShortestRailRoute(fromStationId: string, toStationId: string
   const shinkBlocks: number[] = [];
   const limExpBlocks: number[] = [];
   let curBlockType: 'shink' | 'lim' | 'loc' | null = null;
+  let curBlockLine: string | null = null;
   let curBlockKm = 0;
 
   const transferStations: string[] = [];
@@ -239,7 +248,11 @@ export function findShortestRailRoute(fromStationId: string, toStationId: string
     else if (blockType === 'lim') limitedExpressKm += edge.km;
     else localKm += edge.km;
 
-    if (curBlockType !== blockType) {
+    // 在来線特急同士でも別路線・別列車（例: 予讃線しおかぜ → 土讃線南風）に乗り換える場合は特急券を別計算にする
+    const isLimLineSwitch =
+      curBlockType === 'lim' && blockType === 'lim' && curBlockLine !== null && curBlockLine !== edge.line;
+
+    if (curBlockType !== blockType || isLimLineSwitch) {
       flushBlock();
       if (i > 0 && stFrom && (curBlockType === 'shink' || blockType === 'shink' || curBlockType === 'lim')) {
         if (!transferStations.includes(stFrom.name)) {
@@ -247,6 +260,7 @@ export function findShortestRailRoute(fromStationId: string, toStationId: string
         }
       }
       curBlockType = blockType;
+      curBlockLine = edge.line;
     }
     curBlockKm += edge.km;
 

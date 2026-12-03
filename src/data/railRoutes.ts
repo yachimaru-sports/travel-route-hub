@@ -6,8 +6,10 @@
 export interface RailRouteBenchmark {
   fromId: string;
   toId: string;
-  /** 通常期 片道基準運賃＋特急料金（円） */
+  /** 通常期 片道基準運賃＋特急料金（指定席目安・円） */
   regularOneWayYen: number;
+  /** 自由席利用時の片道基準運賃＋特急料金（円・任意） */
+  freeSeatOneWayYen?: number;
   /** 標準片道乗車時間（分・乗換標準待ち含む） */
   rideMinutes: number;
   /** ルート補足（列車名など） */
@@ -67,22 +69,46 @@ const RAIL_BENCHMARKS: RailRouteBenchmark[] = [
   { fromId: 'okayama', toId: 'kochi', regularOneWayYen: 5920, rideMinutes: 152, routeLabel: 'JR土讃線特急 南風' },
 
   // 四国内 JR特急・在来線（新幹線なし区間）
-  { fromId: 'takamatsu', toId: 'matsuyama', regularOneWayYen: 6360, rideMinutes: 145, routeLabel: 'JR予讃線特急 いしづち' },
-  { fromId: 'takamatsu', toId: 'kochi', regularOneWayYen: 5370, rideMinutes: 135, routeLabel: 'JR土讃線特急 しまんと' },
-  { fromId: 'takamatsu', toId: 'tokushima', regularOneWayYen: 3170, rideMinutes: 68, routeLabel: 'JR高徳線特急 うずしお' },
-  { fromId: 'matsuyama', toId: 'uwajima', regularOneWayYen: 3430, rideMinutes: 82, routeLabel: 'JR予讃線特急 宇和海' },
-  { fromId: 'matsuyama', toId: 'imabari', regularOneWayYen: 2150, rideMinutes: 38, routeLabel: 'JR予讃線特急 しおかぜ・いしづち' },
-  { fromId: 'tokushima', toId: 'awaikeda', regularOneWayYen: 2950, rideMinutes: 72, routeLabel: 'JR徳島線特急 剣山' },
-  { fromId: 'kochi', toId: 'nakamura', regularOneWayYen: 4470, rideMinutes: 105, routeLabel: 'JR土讃線・くろしお鉄道特急 あしずり' },
+  { fromId: 'matsuyama', toId: 'kochi', regularOneWayYen: 10950, freeSeatOneWayYen: 9890, rideMinutes: 264, routeLabel: 'JR特急しおかぜ＋南風（多度津乗換）' },
+  { fromId: 'matsuyama', toId: 'tokushima', regularOneWayYen: 9200, freeSeatOneWayYen: 7700, rideMinutes: 225, routeLabel: 'JR特急いしづち＋うずしお（高松乗換）' },
+  { fromId: 'kochi', toId: 'tokushima', regularOneWayYen: 6360, freeSeatOneWayYen: 5830, rideMinutes: 205, routeLabel: 'JR特急南風＋剣山（阿波池田乗換）' },
+  { fromId: 'takamatsu', toId: 'matsuyama', regularOneWayYen: 6360, freeSeatOneWayYen: 5830, rideMinutes: 145, routeLabel: 'JR予讃線特急 いしづち' },
+  { fromId: 'takamatsu', toId: 'kochi', regularOneWayYen: 5370, freeSeatOneWayYen: 4840, rideMinutes: 135, routeLabel: 'JR土讃線特急 しまんと' },
+  { fromId: 'takamatsu', toId: 'tokushima', regularOneWayYen: 3170, freeSeatOneWayYen: 2640, rideMinutes: 68, routeLabel: 'JR高徳線特急 うずしお' },
+  { fromId: 'takamatsu', toId: 'uwajima', regularOneWayYen: 9690, freeSeatOneWayYen: 8630, rideMinutes: 235, routeLabel: 'JR特急いしづち＋宇和海（松山乗換）' },
+  { fromId: 'takamatsu', toId: 'nakamura', regularOneWayYen: 8740, freeSeatOneWayYen: 7680, rideMinutes: 245, routeLabel: 'JR特急しまんと＋あしずり' },
+  { fromId: 'matsuyama', toId: 'uwajima', regularOneWayYen: 3430, freeSeatOneWayYen: 2900, rideMinutes: 82, routeLabel: 'JR予讃線特急 宇和海' },
+  { fromId: 'matsuyama', toId: 'imabari', regularOneWayYen: 2150, freeSeatOneWayYen: 1620, rideMinutes: 38, routeLabel: 'JR予讃線特急 しおかぜ・いしづち' },
+  { fromId: 'matsuyama', toId: 'niihama', regularOneWayYen: 3830, freeSeatOneWayYen: 3300, rideMinutes: 70, routeLabel: 'JR予讃線特急 しおかぜ・いしづち' },
+  { fromId: 'tokushima', toId: 'awaikeda', regularOneWayYen: 2950, freeSeatOneWayYen: 2420, rideMinutes: 72, routeLabel: 'JR徳島線特急 剣山' },
+  { fromId: 'kochi', toId: 'nakamura', regularOneWayYen: 4470, freeSeatOneWayYen: 3940, rideMinutes: 105, routeLabel: 'JR土讃線・くろしお鉄道特急 あしずり' },
 
   // 九州主要特急・新幹線
-  { fromId: 'hakata', toId: 'kumamoto', regularOneWayYen: 5230, rideMinutes: 38, routeLabel: '九州新幹線 つばめ・みずほ' },
-  { fromId: 'hakata', toId: 'kagoshimachuo', regularOneWayYen: 10640, rideMinutes: 82, routeLabel: '九州新幹線 みずほ・さくら' },
-  { fromId: 'hakata', toId: 'nagasaki', regularOneWayYen: 6050, rideMinutes: 88, routeLabel: 'リレーかもめ＋西九州新幹線' },
-  { fromId: 'hakata', toId: 'oita', regularOneWayYen: 6140, rideMinutes: 128, routeLabel: 'JR日豊本線特急 ソニック' },
-  { fromId: 'hakata', toId: 'beppu', regularOneWayYen: 5920, rideMinutes: 118, routeLabel: 'JR日豊本線特急 ソニック' },
-  { fromId: 'hakata', toId: 'yufuin', regularOneWayYen: 5190, rideMinutes: 132, routeLabel: 'JR久大本線特急 ゆふいんの森' },
-  { fromId: 'oita', toId: 'miyazaki', regularOneWayYen: 6470, rideMinutes: 188, routeLabel: 'JR日豊本線特急 にちりん' },
+  { fromId: 'hakata', toId: 'kumamoto', regularOneWayYen: 5230, freeSeatOneWayYen: 4700, rideMinutes: 38, routeLabel: '九州新幹線 つばめ・みずほ' },
+  { fromId: 'hakata', toId: 'kagoshimachuo', regularOneWayYen: 10640, freeSeatOneWayYen: 10110, rideMinutes: 82, routeLabel: '九州新幹線 みずほ・さくら' },
+  { fromId: 'hakata', toId: 'nagasaki', regularOneWayYen: 6050, freeSeatOneWayYen: 5520, rideMinutes: 88, routeLabel: 'リレーかもめ＋西九州新幹線' },
+  { fromId: 'hakata', toId: 'sasebo', regularOneWayYen: 4410, freeSeatOneWayYen: 3880, rideMinutes: 112, routeLabel: 'JR佐世保線特急 みどり' },
+  { fromId: 'hakata', toId: 'saga', regularOneWayYen: 2630, freeSeatOneWayYen: 2100, rideMinutes: 39, routeLabel: 'JR長崎本線特急 リレーかもめ・みどり' },
+  { fromId: 'hakata', toId: 'oita', regularOneWayYen: 6140, freeSeatOneWayYen: 5610, rideMinutes: 128, routeLabel: 'JR日豊本線特急 ソニック' },
+  { fromId: 'hakata', toId: 'beppu', regularOneWayYen: 5920, freeSeatOneWayYen: 5390, rideMinutes: 118, routeLabel: 'JR日豊本線特急 ソニック' },
+  { fromId: 'hakata', toId: 'yufuin', regularOneWayYen: 5190, freeSeatOneWayYen: 4660, rideMinutes: 132, routeLabel: 'JR久大本線特急 ゆふいんの森' },
+  { fromId: 'hakata', toId: 'miyazaki', regularOneWayYen: 11160, freeSeatOneWayYen: 10630, rideMinutes: 330, routeLabel: 'JR日豊本線特急 にちりんシーガイア' },
+  { fromId: 'oita', toId: 'miyazaki', regularOneWayYen: 6470, freeSeatOneWayYen: 5940, rideMinutes: 188, routeLabel: 'JR日豊本線特急 にちりん' },
+  { fromId: 'kumamoto', toId: 'kagoshimachuo', regularOneWayYen: 7240, freeSeatOneWayYen: 6710, rideMinutes: 50, routeLabel: '九州新幹線 さくら・つばめ' },
+  { fromId: 'kagoshimachuo', toId: 'miyazaki', regularOneWayYen: 4510, freeSeatOneWayYen: 3980, rideMinutes: 130, routeLabel: 'JR日豊本線特急 きりしま' },
+
+  // 中国・関西・中部・東北の追加主要特急・新幹線連絡ルート
+  { fromId: 'hiroshima', toId: 'matsuyama', regularOneWayYen: 8450, freeSeatOneWayYen: 7920, rideMinutes: 210, routeLabel: '山陽新幹線＋JR特急しおかぜ（岡山乗換）' },
+  { fromId: 'hiroshima', toId: 'kochi', regularOneWayYen: 7460, freeSeatOneWayYen: 6930, rideMinutes: 200, routeLabel: '山陽新幹線＋JR特急南風（岡山乗換）' },
+  { fromId: 'hiroshima', toId: 'matsue', regularOneWayYen: 7820, freeSeatOneWayYen: 7290, rideMinutes: 205, routeLabel: '山陽新幹線＋JR特急やくも（岡山乗換）' },
+  { fromId: 'shinosaka', toId: 'matsuyama', regularOneWayYen: 11260, freeSeatOneWayYen: 10200, rideMinutes: 225, routeLabel: '山陽新幹線＋JR特急しおかぜ（岡山乗換）' },
+  { fromId: 'shinosaka', toId: 'kochi', regularOneWayYen: 10270, freeSeatOneWayYen: 9210, rideMinutes: 215, routeLabel: '山陽新幹線＋JR特急南風（岡山乗換）' },
+  { fromId: 'shinosaka', toId: 'takamatsu', regularOneWayYen: 6820, freeSeatOneWayYen: 6290, rideMinutes: 112, routeLabel: '山陽新幹線＋快速マリンライナー（岡山乗換）' },
+  { fromId: 'sendai', toId: 'akita', regularOneWayYen: 8370, freeSeatOneWayYen: 7840, rideMinutes: 135, routeLabel: '東北・秋田新幹線 こまち' },
+  { fromId: 'sendai', toId: 'morioka', regularOneWayYen: 6690, freeSeatOneWayYen: 6160, rideMinutes: 40, routeLabel: '東北新幹線 はやぶさ・やまびこ' },
+  { fromId: 'sendai', toId: 'shinaomori', regularOneWayYen: 11520, freeSeatOneWayYen: 10990, rideMinutes: 100, routeLabel: '東北新幹線 はやぶさ' },
+  { fromId: 'kanazawa', toId: 'nagano', regularOneWayYen: 9410, freeSeatOneWayYen: 8880, rideMinutes: 66, routeLabel: '北陸新幹線 かがやき・はくたか' },
+  { fromId: 'kanazawa', toId: 'toyama', regularOneWayYen: 2860, freeSeatOneWayYen: 2330, rideMinutes: 23, routeLabel: '北陸新幹線 つるぎ・はくたか' },
 ];
 
 const BENCHMARK_MAP = new Map<string, RailRouteBenchmark>();

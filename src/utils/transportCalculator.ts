@@ -1098,7 +1098,9 @@ export function calculateHubTransportEstimates(
     const regularOneWay = benchmark
       ? benchmark.regularOneWayYen
       : railPlan!.regularOneWayYen;
-    const minRailOneWay = benchmark
+    const minRailOneWay = benchmark?.freeSeatOneWayYen
+      ? benchmark.freeSeatOneWayYen
+      : benchmark
       ? Math.max(800, roundTo100(regularOneWay * 0.92))
       : Math.max(800, Math.min(regularOneWay, railPlan!.minFreeSeatOneWayYen));
     const maxRailOneWay = regularOneWay + (season.type === 'peak' ? 200 : 0);
@@ -1149,10 +1151,10 @@ export function calculateHubTransportEstimates(
         reason: `JR在来線・特急の運行区間（${railPlan!.lineSummary}・約${railPlan!.totalKm}km）です。特急指定席（${formatShortMd(releaseDateStr)} 10:00発売）または自由席・高速バス・マイカーと比較してご判断ください。`,
       },
       highlights: [
-        `${railPlan!.lineSummary}（実路線 約${railPlan!.totalKm}km）`,
-        `JR片道目安 ${formatYen(minRailOneWay)}〜${formatYen(maxRailOneWay)}/片道`,
+        `${railPlan!.lineSummary}（実路線 約${railPlan!.totalKm}km${railPlan!.transferStations.length > 0 ? ` / ${railPlan!.transferStations.join('・')}乗換` : ''}）`,
+        `JR片道目安（自由席〜指定席） ${formatYen(minRailOneWay)}〜${formatYen(maxRailOneWay)}/片道`,
       ],
-      cautionNote: '特急利用時は乗車券＋特急券が必要です。正確な時刻・乗換はYahoo!路線でご確認ください',
+      cautionNote: '特急利用時は乗車券＋特急券（乗換時は列車ごとの合算）が必要です。高速バスや普通列車も比較してご確認ください',
     };
   } else {
     const isEastNorth = /東北|秋田|山形|上越|北陸|北海道/.test(fromSt.line + toSt.line);
