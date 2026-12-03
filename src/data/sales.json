@@ -626,40 +626,6 @@
     "verifiedAt": "2026-11-29T05:10:00+09:00"
   },
   {
-    "id": "spring-japan-sale-2026",
-    "carrier": "spring",
-    "carrierName": "スプリング・ジャパン",
-    "category": "flight",
-    "title": "SPRING JAPAN 国内線737スペシャル（成田⇔新千歳・広島）",
-    "summary": "成田＝新千歳・成田＝広島の国内主要2路線を中心としたLCCタイムセール。",
-    "saleStart": "2026-11-28T10:00:00+09:00",
-    "saleEnd": "2026-12-03T18:00:00+09:00",
-    "travelPeriod": "2026年12月〜2027年2月搭乗分",
-    "minPriceYen": 3780,
-    "departureHubs": [
-      "東京",
-      "千葉（成田）",
-      "札幌",
-      "広島"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "広島",
-        "priceYen": 3780
-      },
-      {
-        "from": "東京",
-        "to": "札幌",
-        "priceYen": 4280
-      }
-    ],
-    "officialUrl": "https://jp.ch.com/",
-    "sourceType": "official",
-    "verifiedAt": "2026-11-29T05:10:00+09:00",
-    "notes": "広島⇔東京（成田）のLCC最安枠として重宝"
-  },
-  {
     "id": "fda-waribiki-2026",
     "carrier": "fda",
     "carrierName": "フジドリームエアラインズ (FDA)",
