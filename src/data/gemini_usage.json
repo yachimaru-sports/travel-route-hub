@@ -4,15 +4,15 @@
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,
-  "totalRequests": 11,
+  "totalRequests": 13,
   "freeRequests": 0,
-  "paidRequests": 11,
-  "totalGroundedRequests": 11,
-  "totalInputTokens": 10431,
-  "totalOutputTokens": 1040,
+  "paidRequests": 13,
+  "totalGroundedRequests": 13,
+  "totalInputTokens": 12043,
+  "totalOutputTokens": 1047,
   "totalThinkingTokens": 543,
-  "estimatedCostYen": 1.8556,
-  "estimatedWorstCaseYen": 26.2338,
+  "estimatedCostYen": 2.0512,
+  "estimatedWorstCaseYen": 30.8618,
   "dailyRequests": {
     "2026-12-02": {
       "requests": 7,
@@ -24,35 +24,35 @@
       "costYen": 1.0209
     },
     "2026-12-03": {
-      "requests": 4,
-      "freeRequests": 0,
-      "paidRequests": 4,
-      "grounded": 4,
-      "inputTokens": 4296,
-      "outputTokens": 547,
-      "costYen": 0.8347
-    }
-  },
-  "byPurpose": {
-    "sales_major_airlines": {
       "requests": 6,
       "freeRequests": 0,
       "paidRequests": 6,
       "grounded": 6,
-      "inputTokens": 6363,
-      "outputTokens": 778,
+      "inputTokens": 5908,
+      "outputTokens": 554,
+      "costYen": 1.0303
+    }
+  },
+  "byPurpose": {
+    "sales_major_airlines": {
+      "requests": 7,
+      "freeRequests": 0,
+      "paidRequests": 7,
+      "grounded": 7,
+      "inputTokens": 7420,
+      "outputTokens": 779,
       "thinkingTokens": 543,
-      "costYen": 1.2172
+      "costYen": 1.3433
     },
     "sales_lcc_airlines": {
-      "requests": 1,
+      "requests": 2,
       "freeRequests": 0,
-      "paidRequests": 1,
-      "grounded": 1,
-      "inputTokens": 718,
-      "outputTokens": 1,
+      "paidRequests": 2,
+      "grounded": 2,
+      "inputTokens": 1273,
+      "outputTokens": 7,
       "thinkingTokens": 0,
-      "costYen": 0.0858
+      "costYen": 0.1553
     },
     "sales_regional_airlines": {
       "requests": 2,
@@ -85,5 +85,5 @@
       "costYen": 0.2307
     }
   },
-  "lastUpdatedAt": "2026-12-03T19:10:50+09:00"
+  "lastUpdatedAt": "2026-12-03T22:18:59+09:00"
 }
