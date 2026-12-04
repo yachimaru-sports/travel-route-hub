@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-05",
+    "timeJst": "04:41",
+    "type": "sale_added",
+    "title": "新着セール検知: ソラシドスペシャル",
+    "detail": "ソラシドエア / 最安¥9900〜",
+    "saleId": "solaseed-special-202612"
+  },
+  {
+    "date": "2026-12-05",
     "timeJst": "01:56",
     "type": "sale_added",
     "title": "新着セール検知: 博多⇔くまもっと！仲間と冒険きっぷ（期間延長）",

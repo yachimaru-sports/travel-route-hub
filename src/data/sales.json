@@ -1,5 +1,42 @@
 [
   {
+    "id": "solaseed-special-202612",
+    "carrier": "solaseed",
+    "carrierName": "ソラシドエア",
+    "category": "flight",
+    "title": "ソラシドスペシャル",
+    "summary": "羽田〜那覇が片道9,900円からなど全8路線対象タイムセール",
+    "saleStart": "2026-12-08T00:00:00+09:00",
+    "saleEnd": "2026-12-13T23:59:59+09:00",
+    "travelPeriod": "2027年1月6日〜2027年3月11日",
+    "minPriceYen": 9900,
+    "departureHubs": [
+      "東京",
+      "中部",
+      "那覇"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "東京",
+        "to": "那覇",
+        "priceYen": 9900
+      },
+      {
+        "from": "那覇",
+        "to": "宮崎",
+        "priceYen": 10450
+      },
+      {
+        "from": "東京",
+        "to": "宮崎",
+        "priceYen": 10890
+      }
+    ],
+    "officialUrl": "https://www.solaseedair.jp/fare/limited-special-saver/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-05T04:41:59+09:00"
+  },
+  {
     "id": "jrkyushu-kumamotto-nakama-ext-2027",
     "carrier": "jr_shinkansen",
     "carrierName": "JR九州",
