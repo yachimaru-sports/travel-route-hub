@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-04",
+    "timeJst": "13:08",
+    "type": "sale_updated",
+    "title": "セール情報更新: 奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール",
+    "detail": "JAL（日本航空） / 最安¥8,800・対象期間更新・注目路線補完",
+    "saleId": "jal-amami-5th-anniversary-timesale-2026-12"
+  },
+  {
     "date": "2026-12-02",
     "timeJst": "14:44",
     "type": "sale_added",
