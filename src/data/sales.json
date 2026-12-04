@@ -1,5 +1,30 @@
 [
   {
+    "id": "jrkyushu-kumamotto-nakama-ext-2027",
+    "carrier": "jr_shinkansen",
+    "carrierName": "JR九州",
+    "category": "shinkansen",
+    "title": "博多⇔くまもっと！仲間と冒険きっぷ（期間延長）",
+    "summary": "博多〜熊本の九州新幹線往復＋熊本フリー区間がセット。2027年3月末まで設定延長",
+    "saleStart": "2026-11-26",
+    "saleEnd": "2027-03-29",
+    "travelPeriod": "〜2027-03-31（1/1〜1/5除く）",
+    "minPriceYen": 9990,
+    "departureHubs": [
+      "福岡"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "博多",
+        "to": "熊本",
+        "priceYen": 9990
+      }
+    ],
+    "officialUrl": "https://www.jrkyushu.co.jp/train/kumamoto-dc/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-05T01:56:25+09:00"
+  },
+  {
     "id": "ana-kyushu-fukko-saga-2026-12",
     "carrier": "ana",
     "carrierName": "全日空",
@@ -407,102 +432,6 @@
     "sourceType": "regular_rule",
     "verifiedAt": "2026-12-01T21:43:46+09:00",
     "notes": "毎月29日開催の定期キャンペーン（0時スタート）"
-  },
-  {
-    "id": "jal-timesale-winter-2026",
-    "carrier": "jal",
-    "carrierName": "JAL（日本航空）",
-    "category": "flight",
-    "title": "JAL 国内線航空券タイムセール（冬・春先取り）",
-    "summary": "JALの国内線全方面を対象とした期間限定タイムセール。羽田・伊丹発着の主要幹線や地方路線が片道6,600円〜設定される定番セール。",
-    "saleStart": "2026-12-03T00:00:00+09:00",
-    "saleEnd": "2026-12-04T23:59:59+09:00",
-    "travelPeriod": "2027年1月〜3月搭乗分",
-    "minPriceYen": 6600,
-    "departureHubs": [
-      "全国",
-      "東京",
-      "大阪",
-      "札幌",
-      "福岡",
-      "広島",
-      "那覇"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "大阪",
-        "priceYen": 6600
-      },
-      {
-        "from": "東京",
-        "to": "札幌",
-        "priceYen": 7700
-      },
-      {
-        "from": "東京",
-        "to": "福岡",
-        "priceYen": 8250
-      },
-      {
-        "from": "東京",
-        "to": "広島",
-        "priceYen": 7700
-      }
-    ],
-    "officialUrl": "https://www.jal.co.jp/jp/ja/dom/special/timesale/",
-    "sourceType": "official",
-    "verifiedAt": "2026-11-29T05:10:00+09:00",
-    "notes": "開始直後は仮想待合室が発生するため開始15分前の待機が推奨"
-  },
-  {
-    "id": "jetstar-friday-sale-2026",
-    "carrier": "jetstar",
-    "carrierName": "Jetstar（ジェットスター）",
-    "category": "flight",
-    "title": "スーパースターセール（成田・関空・中部発 国内線）",
-    "summary": "成田発着の札幌・福岡・高松・松山・那覇など国内各路線が特別価格で登場。Club Jetstar会員は先行アクセスあり。",
-    "saleStart": "2026-12-04T12:00:00+09:00",
-    "saleEnd": "2026-12-04T23:59:59+11:00",
-    "travelPeriod": "2027-01-01〜2027-09-30",
-    "minPriceYen": 3696,
-    "departureHubs": [
-      "東京",
-      "千葉（成田）",
-      "大阪",
-      "名古屋",
-      "札幌",
-      "福岡",
-      "高松",
-      "松山",
-      "那覇"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "高松",
-        "priceYen": 3980
-      },
-      {
-        "from": "東京",
-        "to": "札幌",
-        "priceYen": 4580
-      },
-      {
-        "from": "東京",
-        "to": "福岡",
-        "priceYen": 4980
-      },
-      {
-        "from": "大阪",
-        "to": "札幌",
-        "priceYen": 4880
-      }
-    ],
-    "officialUrl": "https://www.jetstar.com/jp/ja/deals",
-    "sourceType": "official",
-    "verifiedAt": "2026-12-01T21:43:46+09:00",
-    "notes": "機内持込手荷物は合計7kgまで無料。支払手数料別途"
   },
   {
     "id": "skymark-campaign-2026",
