@@ -1,5 +1,35 @@
 [
   {
+    "id": "jrkyushu-kodomo-bouken-winter-2026-2027",
+    "carrier": "jr_shinkansen",
+    "carrierName": "JR九州",
+    "category": "shinkansen",
+    "title": "こどもぼうけんきっぷ（2026-2027冬休み）",
+    "summary": "小学生以下1日100円！別途特急券購入で新幹線・特急も乗車可能",
+    "saleStart": "2026-11-24",
+    "saleEnd": "2027-01-10",
+    "travelPeriod": "2026年12月24日〜2027年1月11日",
+    "minPriceYen": 100,
+    "departureHubs": [
+      "九州各駅"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "博多",
+        "to": "鹿児島中央",
+        "priceYen": 100
+      },
+      {
+        "from": "博多",
+        "to": "熊本",
+        "priceYen": 100
+      }
+    ],
+    "officialUrl": "https://www.jrkyushu.co.jp/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-05T20:48:32+09:00"
+  },
+  {
     "id": "solaseed-special-202612",
     "carrier": "solaseed",
     "carrierName": "ソラシドエア",

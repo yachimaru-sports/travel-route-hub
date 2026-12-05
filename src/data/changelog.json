@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-05",
+    "timeJst": "20:48",
+    "type": "sale_added",
+    "title": "新着セール検知: こどもぼうけんきっぷ（2026-2027冬休み）",
+    "detail": "JR九州 / 最安¥100〜",
+    "saleId": "jrkyushu-kodomo-bouken-winter-2026-2027"
+  },
+  {
+    "date": "2026-12-05",
     "timeJst": "04:41",
     "type": "sale_added",
     "title": "新着セール検知: ソラシドスペシャル",
