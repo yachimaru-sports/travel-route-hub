@@ -50,7 +50,7 @@ import {
   formatJpDateWithWeekday,
   getUpcomingHolidayPeaks,
 } from '../utils/releaseDateCalculator';
-import { getEnabledAffiliateLinks } from '../utils/affiliateLinks';
+import { buildBushikakuBusUrl, getEnabledAffiliateLinks } from '../utils/affiliateLinks';
 import {
   buildGoogleFlightsUrl,
   buildGoogleMapsDrivingUrl,
@@ -250,6 +250,10 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
   );
   const rakutenBusLink = useMemo(
     () => buildRakutenBusAffiliateUrl(fromPlace, toPlace, query),
+    [fromPlace, toPlace, query]
+  );
+  const bushikakuBusLink = useMemo(
+    () => buildBushikakuBusUrl(fromPlace, toPlace, query),
     [fromPlace, toPlace, query]
   );
 
@@ -1417,27 +1421,63 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                 {activeEstimate.mode === 'bus' && (
                   <>
                     <a
-                      href={rakutenBusLink.url}
+                      href={bushikakuBusLink.url}
                       target="_blank"
-                      rel="noopener noreferrer sponsored"
+                      rel="noopener noreferrer"
                       className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#4338CA] px-4 py-2.5 text-sm font-bold text-white shadow-sm"
                     >
                       <span>
-                        {rakutenBusLink.isPrefilled
-                          ? '楽天トラベル高速バス (PR・条件入力済)'
-                          : '楽天トラベル高速バス (PR)'}
+                        {bushikakuBusLink.isPrefilled
+                          ? 'バス比較なびで全社比較（条件入力済）'
+                          : 'バス比較なびで全国検索'}
                       </span>
                       <ExternalLink className="h-4 w-4" />
                     </a>
-                    <a
-                      href={buildYahooTransitBusUrl(hubs, toPlace, query)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
-                    >
-                      <span>Yahoo!路線でバス便検索（条件入力済）</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                    </a>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <a
+                        href={rakutenBusLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-bold text-slate-700"
+                      >
+                        <span>楽天高速バス(PR)</span>
+                        <ExternalLink className="h-3 w-3 text-slate-400" />
+                      </a>
+                      <a
+                        href={buildYahooTransitBusUrl(hubs, toPlace, query)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-bold text-slate-700"
+                      >
+                        <span>Yahoo!路線(バス)</span>
+                        <ExternalLink className="h-3 w-3 text-slate-400" />
+                      </a>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <a
+                        href="https://secure.j-bus.co.jp/hon"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-600"
+                      >
+                        <span>発車オ〜ライネット</span>
+                        <ExternalLink className="h-3 w-3 text-slate-400" />
+                      </a>
+                      <a
+                        href="https://www.kousokubus.net/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-600"
+                      >
+                        <span>高速バスネット</span>
+                        <ExternalLink className="h-3 w-3 text-slate-400" />
+                      </a>
+                    </div>
+                    {(bushikakuBusLink.shiftedDateLabel || rakutenBusLink.shiftedDateLabel) && (
+                      <p className="text-[11px] font-medium text-amber-700">
+                        ※発売前のため直近の同曜日（{bushikakuBusLink.shiftedDateLabel || rakutenBusLink.shiftedDateLabel}）で便・料金を表示します
+                      </p>
+                    )}
                   </>
                 )}
 

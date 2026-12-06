@@ -1,4 +1,5 @@
 import { PlacePoint, ResolvedRouteHubs, TripQuery } from '../types';
+import { resolveBusReferenceDate } from './affiliateLinks';
 import { addDaysYmd } from './releaseDateCalculator';
 import {
   buildDirectRakutenTravelUrl,
@@ -73,14 +74,15 @@ export function buildYahooTransitBusUrl(
 ): string {
   const fromStation = hubs.fromStation.node.name;
   const toStation = hubs.toStation.node.name;
-  const [y, m, d] = query.departDate.split('-');
+  const refDate = resolveBusReferenceDate(query.departDate);
+  const [y, m, d] = refDate.date.split('-');
   const params = new URLSearchParams({
     from: fromStation,
     to: toStation,
     y,
     m: pad2(Number(m)),
     d: pad2(Number(d)),
-    hh: '22',
+    hh: '09',
     m1: '0',
     m2: '0',
     type: '1',
@@ -135,10 +137,11 @@ export function buildRakutenBusAffiliateUrl(
   fromPlace: PlacePoint,
   toPlace: PlacePoint,
   query: TripQuery
-): { url: string; isPrefilled: boolean } {
+): { url: string; isPrefilled: boolean; shiftedDateLabel?: string } {
   const info = buildRakutenBusLinkInfo(fromPlace, toPlace, query);
   return {
     url: buildDirectRakutenTravelUrl(info.rawUrl),
     isPrefilled: info.isPrefilled,
+    shiftedDateLabel: info.shiftedDateLabel,
   };
 }

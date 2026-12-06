@@ -9,7 +9,47 @@ import {
 } from '../data/rakutenCodes';
 import { AffiliatePartner, PlacePoint, ResolvedRouteHubs, TripQuery } from '../types';
 import { calcDistanceKm } from './hubResolver';
-import { addDaysYmd } from './releaseDateCalculator';
+import { addDaysYmd, diffDaysYmd, getTodayJstYmd, parseIsoDateParts } from './releaseDateCalculator';
+
+export interface BusReferenceDateResult {
+  date: string;
+  isShifted: boolean;
+  shortLabel: string;
+}
+
+/**
+ * 高速バスは1ヶ月〜2ヶ月前からしか発売されないため、29日以上先の日付の場合は
+ * 直近（14〜20日後）の同じ曜日にシフトして時刻・相場が0件にならないようにする。
+ */
+export function resolveBusReferenceDate(
+  departDate: string,
+  nowMs: number = Date.now()
+): BusReferenceDateResult {
+  const today = getTodayJstYmd(nowMs);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(departDate)) {
+    const fallback = addDaysYmd(today, 14);
+    return { date: fallback, isShifted: true, shortLabel: formatShortMd(fallback) };
+  }
+  const diff = diffDaysYmd(today, departDate);
+  if (diff <= 28) {
+    return { date: departDate, isShifted: false, shortLabel: formatShortMd(departDate) };
+  }
+  const targetParts = parseIsoDateParts(departDate);
+  const baseDate = addDaysYmd(today, 14);
+  const baseParts = parseIsoDateParts(baseDate);
+  if (!targetParts || !baseParts) {
+    return { date: baseDate, isShifted: true, shortLabel: formatShortMd(baseDate) };
+  }
+  const targetDow = new Date(Date.UTC(targetParts.year, targetParts.month - 1, targetParts.day)).getUTCDay();
+  const baseDow = new Date(Date.UTC(baseParts.year, baseParts.month - 1, baseParts.day)).getUTCDay();
+  const delta = (targetDow - baseDow + 7) % 7;
+  const shifted = addDaysYmd(baseDate, delta);
+  return {
+    date: shifted,
+    isShifted: true,
+    shortLabel: formatShortMd(shifted),
+  };
+}
 
 const affiliates = affiliatesRaw as AffiliatePartner[];
 
@@ -18,6 +58,7 @@ export interface RakutenLinkBuildResult {
   prefillSummary: string;
   isPrefilled: boolean;
   ctaLabel: string;
+  shiftedDateLabel?: string;
 }
 
 export interface ResolvedAffiliateLink {
@@ -26,6 +67,7 @@ export interface ResolvedAffiliateLink {
   prefillSummary: string;
   isPrefilled: boolean;
   ctaLabel: string;
+  shiftedDateLabel?: string;
 }
 
 function pad2(value: number | string): string {
@@ -243,7 +285,8 @@ export function buildRakutenBusLinkInfo(
     };
   }
 
-  const [y, m, d] = query.departDate.split('-');
+  const refDate = resolveBusReferenceDate(query.departDate);
+  const [y, m, d] = refDate.date.split('-');
   const people = Math.max(1, query.people);
 
   const params = new URLSearchParams({
@@ -260,9 +303,45 @@ export function buildRakutenBusLinkInfo(
 
   return {
     rawUrl: `https://bus.travel.rakuten.co.jp/bus/SearchOpenSeatAction.do?${params.toString()}`,
-    prefillSummary: `${shortPrefName(from.prefecture, from.name)}→${shortPrefName(to.prefecture, to.name)}・${formatShortMd(query.departDate)}発・${people}名`,
+    prefillSummary: refDate.isShifted
+      ? `${shortPrefName(from.prefecture, from.name)}→${shortPrefName(to.prefecture, to.name)}・${refDate.shortLabel}発(同曜日で相場表示)・${people}名`
+      : `${shortPrefName(from.prefecture, from.name)}→${shortPrefName(to.prefecture, to.name)}・${refDate.shortLabel}発・${people}名`,
     isPrefilled: true,
     ctaLabel: '空席・料金を見る →',
+    shiftedDateLabel: refDate.isShifted ? refDate.shortLabel : undefined,
+  };
+}
+
+function toBushikakuPrefSlug(prefOrName: string): string | null {
+  const code = toRakutenPrefCode(prefOrName);
+  if (!code) return null;
+  if (code === 'kouchi') return 'kochi';
+  if (code === 'ooita') return 'oita';
+  return code;
+}
+
+/**
+ * バス比較なび（全国横断比較：地方路線・発車オ〜ライ・JRバス等をまとめて比較）
+ */
+export function buildBushikakuBusUrl(
+  from: PlacePoint,
+  to: PlacePoint,
+  query: TripQuery
+): { url: string; isPrefilled: boolean; shiftedDateLabel?: string } {
+  const fromPrefCode = toBushikakuPrefSlug(from.prefecture) ?? toBushikakuPrefSlug(from.name);
+  const toPrefCode = toBushikakuPrefSlug(to.prefecture) ?? toBushikakuPrefSlug(to.name);
+  const straightKm = calcDistanceKm(from, to);
+
+  if (!fromPrefCode || !toPrefCode || !hasDirectHighwayBus(from.prefecture, to.prefecture, straightKm)) {
+    return { url: 'https://www.bushikaku.net/', isPrefilled: false };
+  }
+
+  const refDate = resolveBusReferenceDate(query.departDate);
+  const yyyymmdd = refDate.date.replace(/-/g, '');
+  return {
+    url: `https://www.bushikaku.net/search/${fromPrefCode}_${toPrefCode}/${yyyymmdd}/`,
+    isPrefilled: true,
+    shiftedDateLabel: refDate.isShifted ? refDate.shortLabel : undefined,
   };
 }
 
