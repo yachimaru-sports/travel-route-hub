@@ -19,6 +19,8 @@ export interface FacilityItem {
 }
 
 export interface VenueFacilities {
+  lat?: number;
+  lng?: number;
   ics: FacilityItem[];
   restAreas: FacilityItem[];
   onsens: FacilityItem[];
@@ -72,13 +74,79 @@ export async function preloadRoadChunkForPlace(place: PlacePoint): Promise<boole
   return p;
 }
 
+const MAX_COORD_FALLBACK_KM = 3.0;
+
+function calcApproxDistKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const rad = Math.PI / 180;
+  const avgLatRad = ((lat1 + lat2) * 0.5) * rad;
+  const dLatKm = (lat2 - lat1) * 111.32;
+  const dLngKm = (lng2 - lng1) * 111.32 * Math.cos(avgLatRad);
+  return Math.hypot(dLatKm, dLngKm);
+}
+
+function hasValidFacilityItems(f: VenueFacilities | undefined): f is VenueFacilities {
+  return Boolean(
+    f &&
+      (f.ics?.length > 0 ||
+        f.restAreas?.length > 0 ||
+        f.onsens?.length > 0 ||
+        (f.conveniences?.length ?? 0) > 0)
+  );
+}
+
+function resolveClosestKnownPlace(
+  place: PlacePoint
+): { key: string; facilities: VenueFacilities } | null {
+  if (
+    !Number.isFinite(place.lat) ||
+    !Number.isFinite(place.lng) ||
+    (place.lat === 0 && place.lng === 0)
+  ) {
+    return null;
+  }
+
+  let bestKey = '';
+  let bestFacilities: VenueFacilities | null = null;
+  let bestDistKm = MAX_COORD_FALLBACK_KM;
+
+  for (const [key, entry] of Object.entries(facilitiesData)) {
+    if (
+      typeof entry.lat !== 'number' ||
+      typeof entry.lng !== 'number' ||
+      !hasValidFacilityItems(entry)
+    ) {
+      continue;
+    }
+    // 高速な事前フィルタ（約3km圏外を即除外）
+    if (Math.abs(entry.lat - place.lat) > 0.04 || Math.abs(entry.lng - place.lng) > 0.05) {
+      continue;
+    }
+    const distKm = calcApproxDistKm(place.lat, place.lng, entry.lat, entry.lng);
+    if (distKm <= bestDistKm) {
+      bestDistKm = distKm;
+      bestKey = key;
+      bestFacilities = entry;
+    }
+  }
+
+  return bestFacilities ? { key: bestKey, facilities: bestFacilities } : null;
+}
+
 function getPlaceKeyCandidates(place: PlacePoint): string[] {
   const id = place.id || '';
-  if (!id) return [];
+  if (!id) {
+    const closest = resolveClosestKnownPlace(place);
+    return closest ? [closest.key] : [];
+  }
   if (id.startsWith('city:') || id.startsWith('spot:') || id.startsWith('event:') || id.startsWith('storigin:')) {
     return [id];
   }
-  return [`city:${id}`, `spot:${id}`, `event:${id}`, `storigin:${id}`, id];
+  const candidates = [`city:${id}`, `spot:${id}`, `event:${id}`, `storigin:${id}`, id];
+  const closest = resolveClosestKnownPlace(place);
+  if (closest && !candidates.includes(closest.key)) {
+    candidates.push(closest.key);
+  }
+  return candidates;
 }
 
 export function lookupLastMileRoad(
@@ -146,15 +214,9 @@ export function lookupCityToPlaceRoad(
 export function lookupVenueFacilities(place: PlacePoint): VenueFacilities | null {
   for (const key of getPlaceKeyCandidates(place)) {
     const f = facilitiesData[key];
-    if (
-      f &&
-      (f.ics?.length > 0 ||
-        f.restAreas?.length > 0 ||
-        f.onsens?.length > 0 ||
-        (f.conveniences?.length ?? 0) > 0)
-    ) {
+    if (hasValidFacilityItems(f)) {
       return f;
     }
   }
-  return null;
+  return resolveClosestKnownPlace(place)?.facilities ?? null;
 }

@@ -92,11 +92,14 @@ def main():
         json.dump(precomputed, f, ensure_ascii=False, separators=(",", ":"))
 
     # 3. 都道府県チャンク保存 ([km, min] または [km, min, tollKm])
-    station_origins = osrm.get("stationOriginToPlace", {})
-    chunk_count = 0
-    if station_origins and TARGETS_PATH.exists():
+    targets = None
+    if TARGETS_PATH.exists():
         with open(TARGETS_PATH, encoding="utf-8") as f:
             targets = json.load(f)
+
+    station_origins = osrm.get("stationOriginToPlace", {})
+    chunk_count = 0
+    if station_origins and targets:
         origin_pref = {o["id"]: o.get("prefecture", "") for o in targets.get("origins", [])}
         by_slug = defaultdict(dict)
         for oid, routes in station_origins.items():
@@ -110,9 +113,18 @@ def main():
                 json.dump(chunk_data, f, ensure_ascii=False, separators=(",", ":"))
             chunk_count += 1
 
-    # 4. 会場周辺施設保存 (IC・道の駅・温泉・コンビニ)
+    # 4. 会場周辺施設保存 (IC・道の駅・温泉・コンビニ + URL地点フォールバック用座標)
     facilities = osrm.get("venueFacilities", {})
     if facilities:
+        if targets:
+            place_coords = {
+                p["id"]: (round(float(p["lat"]), 5), round(float(p["lng"]), 5))
+                for p in targets.get("places", [])
+                if p.get("lat") is not None and p.get("lng") is not None
+            }
+            for pid, entry in facilities.items():
+                if isinstance(entry, dict) and pid in place_coords:
+                    entry["lat"], entry["lng"] = place_coords[pid]
         with open(OUT_FACILITIES_PATH, "w", encoding="utf-8") as f:
             json.dump(facilities, f, ensure_ascii=False, separators=(",", ":"))
 
