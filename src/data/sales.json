@@ -590,49 +590,6 @@
     "notes": "全席革張り＆シートピッチが広く長距離移動の疲労が少ない"
   },
   {
-    "id": "solaseed-special-2026",
-    "carrier": "solaseed",
-    "carrierName": "ソラシドエア",
-    "category": "flight",
-    "title": "ソラシドスペシャル（九州・沖縄方面タイムセール）",
-    "summary": "羽田発着の宮崎・熊本・長崎・鹿児島・大分・那覇、および那覇発着の九州・中部・神戸線が対象の特別運賃。",
-    "saleStart": "2026-12-01T10:00:00+09:00",
-    "saleEnd": "2026-12-06T23:59:59+09:00",
-    "travelPeriod": "2027年1月〜3月搭乗分",
-    "minPriceYen": 6800,
-    "departureHubs": [
-      "東京",
-      "名古屋",
-      "神戸",
-      "宮崎",
-      "熊本",
-      "長崎",
-      "鹿児島",
-      "大分",
-      "那覇"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "宮崎",
-        "priceYen": 6800
-      },
-      {
-        "from": "東京",
-        "to": "熊本",
-        "priceYen": 7200
-      },
-      {
-        "from": "東京",
-        "to": "那覇",
-        "priceYen": 7900
-      }
-    ],
-    "officialUrl": "https://www.solaseedair.jp/campaign/",
-    "sourceType": "official",
-    "verifiedAt": "2026-11-29T05:10:00+09:00"
-  },
-  {
     "id": "fda-waribiki-2026",
     "carrier": "fda",
     "carrierName": "フジドリームエアラインズ (FDA)",
