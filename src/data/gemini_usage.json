@@ -4,15 +4,15 @@
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,
-  "totalRequests": 48,
+  "totalRequests": 50,
   "freeRequests": 0,
-  "paidRequests": 48,
-  "totalGroundedRequests": 48,
-  "totalInputTokens": 40475,
-  "totalOutputTokens": 5240,
+  "paidRequests": 50,
+  "totalGroundedRequests": 50,
+  "totalInputTokens": 42039,
+  "totalOutputTokens": 5460,
   "totalThinkingTokens": 2538,
-  "estimatedCostYen": 7.9159,
-  "estimatedWorstCaseYen": 114.2935,
+  "estimatedCostYen": 8.2322,
+  "estimatedWorstCaseYen": 119.0422,
   "dailyRequests": {
     "2026-12-02": {
       "requests": 7,
@@ -51,13 +51,13 @@
       "costYen": 2.5572
     },
     "2026-12-06": {
-      "requests": 9,
+      "requests": 11,
       "freeRequests": 0,
-      "paidRequests": 9,
-      "grounded": 9,
-      "inputTokens": 8187,
-      "outputTokens": 2098,
-      "costYen": 2.2174
+      "paidRequests": 11,
+      "grounded": 11,
+      "inputTokens": 9751,
+      "outputTokens": 2318,
+      "costYen": 2.5337
     }
   },
   "byPurpose": {
@@ -82,14 +82,14 @@
       "costYen": 0.4723
     },
     "sales_regional_airlines": {
-      "requests": 9,
+      "requests": 10,
       "freeRequests": 0,
-      "paidRequests": 9,
-      "grounded": 9,
-      "inputTokens": 9539,
-      "outputTokens": 2615,
+      "paidRequests": 10,
+      "grounded": 10,
+      "inputTokens": 10533,
+      "outputTokens": 2834,
       "thinkingTokens": 1643,
-      "costYen": 2.6848
+      "costYen": 2.9328
     },
     "sales_shinkansen_rail": {
       "requests": 8,
@@ -102,15 +102,15 @@
       "costYen": 1.1781
     },
     "sales_highway_bus": {
-      "requests": 9,
+      "requests": 10,
       "freeRequests": 0,
-      "paidRequests": 9,
-      "grounded": 9,
-      "inputTokens": 5216,
-      "outputTokens": 518,
+      "paidRequests": 10,
+      "grounded": 10,
+      "inputTokens": 5786,
+      "outputTokens": 519,
       "thinkingTokens": 0,
-      "costYen": 0.927
+      "costYen": 0.9953
     }
   },
-  "lastUpdatedAt": "2026-12-06T04:13:28+09:00"
+  "lastUpdatedAt": "2026-12-06T10:41:07+09:00"
 }
