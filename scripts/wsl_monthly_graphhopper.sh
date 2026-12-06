@@ -31,7 +31,7 @@ cat > config.yml << 'YAML'
 graphhopper:
   datareader.file: japan-latest.osm.pbf
   graph.location: graph-cache
-  graph.encoded_values: car_access, car_average_speed, road_access
+  graph.encoded_values: car_access, car_average_speed, road_access, toll
   profiles:
     - name: car
       custom_model_files: [car.json]
@@ -61,7 +61,7 @@ cleanup() {
 trap cleanup EXIT
 
 for i in $(seq 1 360); do
-  if "$PY_BIN" -c "import urllib.request,json; r=json.loads(urllib.request.urlopen('http://127.0.0.1:8989/route?point=35.6812,139.7671&point=34.7335,135.5003&profile=car&instructions=false&calc_points=false',timeout=2).read()); assert 'paths' in r" 2>/dev/null; then
+  if "$PY_BIN" -c "import urllib.request,json; r=json.loads(urllib.request.urlopen('http://127.0.0.1:8989/route?point=35.6812,139.7671&point=34.7335,135.5003&profile=car&instructions=false&points_encoded=false&details=toll',timeout=2).read()); assert 'paths' in r" 2>/dev/null; then
     echo "✅ GraphHopper 稼働確認OK (待機 ${i}回)"
     break
   fi
@@ -85,6 +85,7 @@ with open(TARGETS, encoding="utf-8") as f:
     data = json.load(f)
 
 places = data["places"]
+origins = data.get("origins", [p for p in places if p["kind"] == "city"])
 hubs = data["hubs"]
 road_node_map = {n["id"]: n for n in hubs["roadNodes"]}
 
@@ -95,15 +96,36 @@ def haversine_km(a, b):
     h = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
     return 2 * R * math.asin(math.sqrt(h))
 
-def gh_route(a, b):
-    url = f"http://127.0.0.1:8989/route?point={a['lat']},{a['lng']}&point={b['lat']},{b['lng']}&profile=car&instructions=false&calc_points=false"
+def seg_km(c1, c2):
+    R = 6371.0
+    lon1, lat1, lon2, lat2 = map(math.radians, [c1[0], c1[1], c2[0], c2[1]])
+    dlat, dlon = lat2 - lat1, lon2 - lon1
+    h = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(h))
+
+def gh_route(a, b, with_toll=False):
+    if with_toll:
+        url = f"http://127.0.0.1:8989/route?point={a['lat']},{a['lng']}&point={b['lat']},{b['lng']}&profile=car&instructions=false&points_encoded=false&details=toll"
+    else:
+        url = f"http://127.0.0.1:8989/route?point={a['lat']},{a['lng']}&point={b['lat']},{b['lng']}&profile=car&instructions=false&calc_points=false"
     try:
         with urllib.request.urlopen(url, timeout=15) as r:
             res = json.loads(r.read().decode())
         paths = res.get("paths")
         if paths:
             p0 = paths[0]
-            return round(p0["distance"] / 1000.0, 1), max(1, round(p0["time"] / 60000.0))
+            km = round(p0["distance"] / 1000.0, 1)
+            mins = max(1, round(p0["time"] / 60000.0))
+            if not with_toll:
+                return km, mins, 0.0
+            coords = p0.get("points", {}).get("coordinates", [])
+            toll_segs = p0.get("details", {}).get("toll", [])
+            toll_km = 0.0
+            for s_idx, e_idx, val in toll_segs:
+                if val in (True, "ALL", "HGV", "all"):
+                    for idx in range(s_idx, min(e_idx, len(coords) - 1)):
+                        toll_km += seg_km(coords[idx], coords[idx + 1])
+            return km, mins, round(toll_km, 1)
     except Exception:
         pass
     return None
@@ -114,7 +136,7 @@ road_edges_out = []
 for e in hubs["roadEdges"]:
     if "青函フェリー" in e["road"]:
         continue
-    r = gh_route(road_node_map[e["u"]], road_node_map[e["v"]])
+    r = gh_route(road_node_map[e["u"]], road_node_map[e["v"]], with_toll=False)
     if r:
         road_edges_out.append({"u": e["u"], "v": e["v"], "km": r[0], "minutes": r[1]})
 print(f"1. 道路エッジ実測校正: {len(road_edges_out)}件 ({time.time()-t0:.1f}s)")
@@ -128,7 +150,7 @@ for p in places:
 
 last_mile = {p["id"]: {"stations": {}, "airports": {}, "busHubs": {}, "roadNodes": {}} for p in places}
 with ThreadPoolExecutor(max_workers=16) as ex:
-    fut_map = {ex.submit(gh_route, p, h): (p["id"], h_key, h["id"]) for p, h_key, h in lm_tasks}
+    fut_map = {ex.submit(gh_route, p, h, False): (p["id"], h_key, h["id"]) for p, h_key, h in lm_tasks}
     for fut in as_completed(fut_map):
         pid, h_key, hid = fut_map[fut]
         res = fut.result()
@@ -136,36 +158,41 @@ with ThreadPoolExecutor(max_workers=16) as ex:
             last_mile[pid][h_key][hid] = [res[0], res[1]]
 print(f"2. ラストワンマイル計算完了: {len(last_mile)}地点 ({time.time()-t0:.1f}s)")
 
-cities = [p for p in places if p["kind"] == "city"]
-city_tasks = []
-for c in cities:
+route_tasks = []
+for o in origins:
     for p in places:
-        if c["id"] == p["id"]:
+        if o["id"] == p["id"]:
             continue
-        if c.get("prefecture") == "沖縄県" or p.get("prefecture") == "沖縄県":
-            if c.get("prefecture") != p.get("prefecture"):
+        if o.get("prefecture") == "沖縄県" or p.get("prefecture") == "沖縄県":
+            if o.get("prefecture") != p.get("prefecture"):
                 continue
-        city_tasks.append((c, p))
+        route_tasks.append((o, p))
 
 city_to_place = {}
+station_origin_to_place = {}
 with ThreadPoolExecutor(max_workers=16) as ex:
-    fut_map = {ex.submit(gh_route, c, p): (c["id"], p["id"]) for c, p in city_tasks}
+    fut_map = {ex.submit(gh_route, o, p, True): (o["id"], p["id"]) for o, p in route_tasks}
     done_cnt = 0
     for fut in as_completed(fut_map):
-        cid, pid = fut_map[fut]
+        oid, pid = fut_map[fut]
         res = fut.result()
         if res and res[0] < 3000:
-            city_to_place.setdefault(cid, {})[pid] = [res[0], res[1]]
+            val = [res[0], res[1], res[2]]
+            if oid.startswith("city:"):
+                city_to_place.setdefault(oid, {})[pid] = val
+            else:
+                station_origin_to_place.setdefault(oid, {})[pid] = val
         done_cnt += 1
-        if done_cnt % 4000 == 0:
-            print(f"   都市×地点進捗: {done_cnt}/{len(city_tasks)} ({time.time()-t0:.1f}s)")
+        if done_cnt % 10000 == 0:
+            print(f"   全国ルート計算進捗: {done_cnt}/{len(route_tasks)} ({time.time()-t0:.1f}s)")
 
 out_obj = {
     "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-    "source": "OpenStreetMap Japan + GraphHopper 11.1 (WSL2 Monthly Auto)",
+    "source": "OpenStreetMap Japan + GraphHopper 11.1 (WSL2 Weekly Auto + Toll)",
     "roadEdges": road_edges_out,
     "lastMile": last_mile,
     "cityToPlace": city_to_place,
+    "stationOriginToPlace": station_origin_to_place,
 }
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(out_obj, f, ensure_ascii=False, separators=(",", ":"))

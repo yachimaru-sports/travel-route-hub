@@ -43,11 +43,11 @@ try {
     Write-Host "`n[5/5] GitHub へ自動コミット＆プッシュ中..." -ForegroundColor Yellow
     git checkout -- public/sales-calendar.ics
     git fetch origin main
-    git add scripts/osrm_targets.json src/data/roadGraph.json src/data/osrmPrecomputed.json
+    git add scripts/osrm_targets.json src/data/roadGraph.json src/data/osrmPrecomputed.json public/data/road-chunks
     $diffStatus = git diff --cached --name-only
     if ($diffStatus) {
-        $ym = Get-Date -Format "yyyy-MM"
-        git commit -m "chore: 月次自動更新 日本全国実道路DB ($ym)"
+        $ymd = Get-Date -Format "yyyy-MM-dd"
+        git commit -m "chore: 自動更新 日本全国実道路DB ($ymd)"
         git rebase origin/main
         git push origin main
         if ($LASTEXITCODE -ne 0) { throw "git push に失敗しました" }
