@@ -615,7 +615,7 @@ export function calculateHubTransportEstimates(
   const season = getSeasonFactor(safeDepartDate);
   const fromRoadNode = findNearestRoadNode(fromPlace);
   const toRoadNode = findNearestRoadNode(toPlace);
-  const osrmDirect = lookupCityToPlaceRoad(fromPlace, toPlace);
+  const osrmDirect = lookupCityToPlaceRoad(fromPlace, toPlace, hubs.fromStation.node.id);
   const roadPlan =
     fromRoadNode && toRoadNode
       ? findShortestRoadRoute(fromRoadNode.node.id, toRoadNode.node.id)

@@ -2793,6 +2793,2016 @@
       "kind": "event"
     }
   ],
+  "origins": [
+    {
+      "id": "city:sapporo",
+      "name": "札幌",
+      "prefecture": "北海道",
+      "lat": 43.0621,
+      "lng": 141.3544,
+      "kind": "city"
+    },
+    {
+      "id": "city:hakodate",
+      "name": "函館",
+      "prefecture": "北海道",
+      "lat": 41.7687,
+      "lng": 140.7288,
+      "kind": "city"
+    },
+    {
+      "id": "city:asahikawa",
+      "name": "旭川",
+      "prefecture": "北海道",
+      "lat": 43.7706,
+      "lng": 142.365,
+      "kind": "city"
+    },
+    {
+      "id": "city:aomori",
+      "name": "青森",
+      "prefecture": "青森県",
+      "lat": 40.8222,
+      "lng": 140.7474,
+      "kind": "city"
+    },
+    {
+      "id": "city:morioka",
+      "name": "盛岡",
+      "prefecture": "岩手県",
+      "lat": 39.702,
+      "lng": 141.1545,
+      "kind": "city"
+    },
+    {
+      "id": "city:sendai",
+      "name": "仙台",
+      "prefecture": "宮城県",
+      "lat": 38.2682,
+      "lng": 140.8694,
+      "kind": "city"
+    },
+    {
+      "id": "city:akita",
+      "name": "秋田",
+      "prefecture": "秋田県",
+      "lat": 39.72,
+      "lng": 140.1024,
+      "kind": "city"
+    },
+    {
+      "id": "city:yamagata",
+      "name": "山形",
+      "prefecture": "山形県",
+      "lat": 38.2554,
+      "lng": 140.3396,
+      "kind": "city"
+    },
+    {
+      "id": "city:fukushima",
+      "name": "福島",
+      "prefecture": "福島県",
+      "lat": 37.7608,
+      "lng": 140.4747,
+      "kind": "city"
+    },
+    {
+      "id": "city:mito",
+      "name": "水戸",
+      "prefecture": "茨城県",
+      "lat": 36.3659,
+      "lng": 140.4712,
+      "kind": "city"
+    },
+    {
+      "id": "city:utsunomiya",
+      "name": "宇都宮",
+      "prefecture": "栃木県",
+      "lat": 36.5551,
+      "lng": 139.8828,
+      "kind": "city"
+    },
+    {
+      "id": "city:maebashi",
+      "name": "前橋・高崎",
+      "prefecture": "群馬県",
+      "lat": 36.3895,
+      "lng": 139.0634,
+      "kind": "city"
+    },
+    {
+      "id": "city:saitama",
+      "name": "さいたま（大宮）",
+      "prefecture": "埼玉県",
+      "lat": 35.8617,
+      "lng": 139.6455,
+      "kind": "city"
+    },
+    {
+      "id": "city:chiba",
+      "name": "千葉（成田）",
+      "prefecture": "千葉県",
+      "lat": 35.6074,
+      "lng": 140.1065,
+      "kind": "city"
+    },
+    {
+      "id": "city:tokyo",
+      "name": "東京",
+      "prefecture": "東京都",
+      "lat": 35.6812,
+      "lng": 139.7671,
+      "kind": "city"
+    },
+    {
+      "id": "city:yokohama",
+      "name": "横浜",
+      "prefecture": "神奈川県",
+      "lat": 35.4658,
+      "lng": 139.6225,
+      "kind": "city"
+    },
+    {
+      "id": "city:niigata",
+      "name": "新潟",
+      "prefecture": "新潟県",
+      "lat": 37.9162,
+      "lng": 139.0364,
+      "kind": "city"
+    },
+    {
+      "id": "city:toyama",
+      "name": "富山",
+      "prefecture": "富山県",
+      "lat": 36.6953,
+      "lng": 137.2114,
+      "kind": "city"
+    },
+    {
+      "id": "city:kanazawa",
+      "name": "金沢",
+      "prefecture": "石川県",
+      "lat": 36.5613,
+      "lng": 136.6562,
+      "kind": "city"
+    },
+    {
+      "id": "city:fukui",
+      "name": "福井",
+      "prefecture": "福井県",
+      "lat": 36.0641,
+      "lng": 136.2195,
+      "kind": "city"
+    },
+    {
+      "id": "city:kofu",
+      "name": "甲府",
+      "prefecture": "山梨県",
+      "lat": 35.6623,
+      "lng": 138.5683,
+      "kind": "city"
+    },
+    {
+      "id": "city:nagano",
+      "name": "長野",
+      "prefecture": "長野県",
+      "lat": 36.6485,
+      "lng": 138.1942,
+      "kind": "city"
+    },
+    {
+      "id": "city:gifu",
+      "name": "岐阜",
+      "prefecture": "岐阜県",
+      "lat": 35.4233,
+      "lng": 136.7607,
+      "kind": "city"
+    },
+    {
+      "id": "city:shizuoka",
+      "name": "静岡",
+      "prefecture": "静岡県",
+      "lat": 34.9756,
+      "lng": 138.3828,
+      "kind": "city"
+    },
+    {
+      "id": "city:nagoya",
+      "name": "名古屋",
+      "prefecture": "愛知県",
+      "lat": 35.1709,
+      "lng": 136.8815,
+      "kind": "city"
+    },
+    {
+      "id": "city:tsu",
+      "name": "津・四日市",
+      "prefecture": "三重県",
+      "lat": 34.7186,
+      "lng": 136.5057,
+      "kind": "city"
+    },
+    {
+      "id": "city:otsu",
+      "name": "大津・草津",
+      "prefecture": "滋賀県",
+      "lat": 35.0179,
+      "lng": 135.8549,
+      "kind": "city"
+    },
+    {
+      "id": "city:kyoto",
+      "name": "京都",
+      "prefecture": "京都府",
+      "lat": 34.9858,
+      "lng": 135.7588,
+      "kind": "city"
+    },
+    {
+      "id": "city:osaka",
+      "name": "大阪",
+      "prefecture": "大阪府",
+      "lat": 34.7025,
+      "lng": 135.4959,
+      "kind": "city"
+    },
+    {
+      "id": "city:kobe",
+      "name": "神戸",
+      "prefecture": "兵庫県",
+      "lat": 34.6901,
+      "lng": 135.1955,
+      "kind": "city"
+    },
+    {
+      "id": "city:nara",
+      "name": "奈良",
+      "prefecture": "奈良県",
+      "lat": 34.6851,
+      "lng": 135.805,
+      "kind": "city"
+    },
+    {
+      "id": "city:wakayama",
+      "name": "和歌山",
+      "prefecture": "和歌山県",
+      "lat": 34.226,
+      "lng": 135.1675,
+      "kind": "city"
+    },
+    {
+      "id": "city:tottori",
+      "name": "鳥取",
+      "prefecture": "鳥取県",
+      "lat": 35.5011,
+      "lng": 134.2351,
+      "kind": "city"
+    },
+    {
+      "id": "city:matsue",
+      "name": "松江・出雲",
+      "prefecture": "島根県",
+      "lat": 35.4681,
+      "lng": 133.0484,
+      "kind": "city"
+    },
+    {
+      "id": "city:okayama",
+      "name": "岡山",
+      "prefecture": "岡山県",
+      "lat": 34.6665,
+      "lng": 133.918,
+      "kind": "city"
+    },
+    {
+      "id": "city:hiroshima",
+      "name": "広島",
+      "prefecture": "広島県",
+      "lat": 34.3977,
+      "lng": 132.4754,
+      "kind": "city"
+    },
+    {
+      "id": "city:yamaguchi",
+      "name": "山口・新山口",
+      "prefecture": "山口県",
+      "lat": 34.1785,
+      "lng": 131.4737,
+      "kind": "city"
+    },
+    {
+      "id": "city:tokushima",
+      "name": "徳島",
+      "prefecture": "徳島県",
+      "lat": 34.0703,
+      "lng": 134.5548,
+      "kind": "city"
+    },
+    {
+      "id": "city:takamatsu",
+      "name": "高松",
+      "prefecture": "香川県",
+      "lat": 34.3428,
+      "lng": 134.0466,
+      "kind": "city"
+    },
+    {
+      "id": "city:matsuyama",
+      "name": "松山",
+      "prefecture": "愛媛県",
+      "lat": 33.8392,
+      "lng": 132.7657,
+      "kind": "city"
+    },
+    {
+      "id": "city:kochi",
+      "name": "高知",
+      "prefecture": "高知県",
+      "lat": 33.5597,
+      "lng": 133.5311,
+      "kind": "city"
+    },
+    {
+      "id": "city:fukuoka",
+      "name": "福岡",
+      "prefecture": "福岡県",
+      "lat": 33.5904,
+      "lng": 130.4207,
+      "kind": "city"
+    },
+    {
+      "id": "city:saga",
+      "name": "佐賀",
+      "prefecture": "佐賀県",
+      "lat": 33.2635,
+      "lng": 130.3009,
+      "kind": "city"
+    },
+    {
+      "id": "city:nagasaki",
+      "name": "長崎",
+      "prefecture": "長崎県",
+      "lat": 32.7503,
+      "lng": 129.8777,
+      "kind": "city"
+    },
+    {
+      "id": "city:kumamoto",
+      "name": "熊本",
+      "prefecture": "熊本県",
+      "lat": 32.8031,
+      "lng": 130.7079,
+      "kind": "city"
+    },
+    {
+      "id": "city:oita",
+      "name": "大分",
+      "prefecture": "大分県",
+      "lat": 33.2382,
+      "lng": 131.6126,
+      "kind": "city"
+    },
+    {
+      "id": "city:miyazaki",
+      "name": "宮崎",
+      "prefecture": "宮崎県",
+      "lat": 31.9077,
+      "lng": 131.4202,
+      "kind": "city"
+    },
+    {
+      "id": "city:kagoshima",
+      "name": "鹿児島",
+      "prefecture": "鹿児島県",
+      "lat": 31.5966,
+      "lng": 130.5571,
+      "kind": "city"
+    },
+    {
+      "id": "city:naha",
+      "name": "那覇（沖縄）",
+      "prefecture": "沖縄県",
+      "lat": 26.2124,
+      "lng": 127.6809,
+      "kind": "city"
+    },
+    {
+      "id": "storigin:shinagawa",
+      "name": "品川駅",
+      "prefecture": "東京都",
+      "lat": 35.6285,
+      "lng": 139.7388,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:odawara",
+      "name": "小田原駅",
+      "prefecture": "神奈川県",
+      "lat": 35.2562,
+      "lng": 139.1556,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:omiya",
+      "name": "大宮駅",
+      "prefecture": "埼玉県",
+      "lat": 35.9064,
+      "lng": 139.624,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kumagaya",
+      "name": "熊谷駅",
+      "prefecture": "埼玉県",
+      "lat": 36.1397,
+      "lng": 139.3899,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:oyama",
+      "name": "小山駅",
+      "prefecture": "栃木県",
+      "lat": 36.3129,
+      "lng": 139.8065,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nasushiobara",
+      "name": "那須塩原駅",
+      "prefecture": "栃木県",
+      "lat": 36.9316,
+      "lng": 140.0209,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:takasaki",
+      "name": "高崎駅",
+      "prefecture": "群馬県",
+      "lat": 36.3224,
+      "lng": 139.0129,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:jomokogen",
+      "name": "上毛高原駅",
+      "prefecture": "群馬県",
+      "lat": 36.6933,
+      "lng": 138.9774,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinshirakawa",
+      "name": "新白河駅",
+      "prefecture": "福島県",
+      "lat": 37.1228,
+      "lng": 140.1892,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:koriyama",
+      "name": "郡山駅",
+      "prefecture": "福島県",
+      "lat": 37.3985,
+      "lng": 140.3885,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:yonezawa",
+      "name": "米沢駅",
+      "prefecture": "山形県",
+      "lat": 37.9096,
+      "lng": 140.1282,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinjo",
+      "name": "新庄駅",
+      "prefecture": "山形県",
+      "lat": 38.7621,
+      "lng": 140.3081,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:furukawa",
+      "name": "古川駅",
+      "prefecture": "宮城県",
+      "lat": 38.5707,
+      "lng": 140.9675,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:ichinoseki",
+      "name": "一ノ関駅",
+      "prefecture": "岩手県",
+      "lat": 38.9265,
+      "lng": 141.1387,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kitakami",
+      "name": "北上駅",
+      "prefecture": "岩手県",
+      "lat": 39.2818,
+      "lng": 141.1221,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tazawako",
+      "name": "田沢湖駅",
+      "prefecture": "秋田県",
+      "lat": 39.7001,
+      "lng": 140.7224,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kakunodate",
+      "name": "角館駅",
+      "prefecture": "秋田県",
+      "lat": 39.5917,
+      "lng": 140.5715,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:omagari",
+      "name": "大曲駅",
+      "prefecture": "秋田県",
+      "lat": 39.4658,
+      "lng": 140.4795,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hachinohe",
+      "name": "八戸駅",
+      "prefecture": "青森県",
+      "lat": 40.5092,
+      "lng": 141.4314,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shichinohetowada",
+      "name": "七戸十和田駅",
+      "prefecture": "青森県",
+      "lat": 40.7215,
+      "lng": 141.1524,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinhakodatehokuto",
+      "name": "新函館北斗駅",
+      "prefecture": "北海道",
+      "lat": 41.9046,
+      "lng": 140.6484,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:obihiro",
+      "name": "帯広駅",
+      "prefecture": "北海道",
+      "lat": 42.918,
+      "lng": 143.202,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kushiro",
+      "name": "釧路駅",
+      "prefecture": "北海道",
+      "lat": 42.9906,
+      "lng": 144.3822,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:echigoyuzawa",
+      "name": "越後湯沢駅",
+      "prefecture": "新潟県",
+      "lat": 36.9358,
+      "lng": 138.8096,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nagaoka",
+      "name": "長岡駅",
+      "prefecture": "新潟県",
+      "lat": 37.4478,
+      "lng": 138.854,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:joetsumyoko",
+      "name": "上越妙高駅",
+      "prefecture": "新潟県",
+      "lat": 37.0815,
+      "lng": 138.2456,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:itoigawa",
+      "name": "糸魚川駅",
+      "prefecture": "新潟県",
+      "lat": 37.0434,
+      "lng": 137.8617,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:karuizawa",
+      "name": "軽井沢駅",
+      "prefecture": "長野県",
+      "lat": 36.3426,
+      "lng": 138.6349,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:ueda",
+      "name": "上田駅",
+      "prefecture": "長野県",
+      "lat": 36.3963,
+      "lng": 138.2504,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:matsumoto",
+      "name": "松本駅",
+      "prefecture": "長野県",
+      "lat": 36.2308,
+      "lng": 137.9643,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kagaonsen",
+      "name": "加賀温泉駅",
+      "prefecture": "石川県",
+      "lat": 36.3204,
+      "lng": 136.3514,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tsuruga",
+      "name": "敦賀駅",
+      "prefecture": "福井県",
+      "lat": 35.6448,
+      "lng": 136.0762,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:atami",
+      "name": "熱海駅",
+      "prefecture": "静岡県",
+      "lat": 35.1037,
+      "lng": 139.0777,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:mishima",
+      "name": "三島駅",
+      "prefecture": "静岡県",
+      "lat": 35.1264,
+      "lng": 138.9107,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hamamatsu",
+      "name": "浜松駅",
+      "prefecture": "静岡県",
+      "lat": 34.7037,
+      "lng": 137.7347,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:toyohashi",
+      "name": "豊橋駅",
+      "prefecture": "愛知県",
+      "lat": 34.7629,
+      "lng": 137.3819,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:gifuhashima",
+      "name": "岐阜羽島駅",
+      "prefecture": "岐阜県",
+      "lat": 35.3156,
+      "lng": 136.6856,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:maibara",
+      "name": "米原駅",
+      "prefecture": "滋賀県",
+      "lat": 35.3147,
+      "lng": 136.2896,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:himeji",
+      "name": "姫路駅",
+      "prefecture": "兵庫県",
+      "lat": 34.8273,
+      "lng": 134.6908,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:fukuyama",
+      "name": "福山駅",
+      "prefecture": "広島県",
+      "lat": 34.4893,
+      "lng": 133.3612,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:mihara",
+      "name": "三原駅",
+      "prefecture": "広島県",
+      "lat": 34.4005,
+      "lng": 133.0825,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:higashihiroshima",
+      "name": "東広島駅",
+      "prefecture": "広島県",
+      "lat": 34.3917,
+      "lng": 132.7393,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shiniwakuni",
+      "name": "新岩国駅",
+      "prefecture": "山口県",
+      "lat": 34.1481,
+      "lng": 132.1472,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tokuyama",
+      "name": "徳山駅",
+      "prefecture": "山口県",
+      "lat": 34.0513,
+      "lng": 131.8027,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinyamaguchi",
+      "name": "新山口駅",
+      "prefecture": "山口県",
+      "lat": 34.0933,
+      "lng": 131.397,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinshimonoseki",
+      "name": "新下関駅",
+      "prefecture": "山口県",
+      "lat": 34.0061,
+      "lng": 130.9489,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:yonago",
+      "name": "米子駅",
+      "prefecture": "鳥取県",
+      "lat": 35.4232,
+      "lng": 133.3372,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:izumoshi",
+      "name": "出雲市駅",
+      "prefecture": "島根県",
+      "lat": 35.3609,
+      "lng": 132.7556,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kokura",
+      "name": "小倉駅",
+      "prefecture": "福岡県",
+      "lat": 33.8867,
+      "lng": 130.8825,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kurume",
+      "name": "久留米駅",
+      "prefecture": "福岡県",
+      "lat": 33.3198,
+      "lng": 130.5015,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shintosu",
+      "name": "新鳥栖駅",
+      "prefecture": "佐賀県",
+      "lat": 33.3703,
+      "lng": 130.491,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:takeoonsen",
+      "name": "武雄温泉駅",
+      "prefecture": "佐賀県",
+      "lat": 33.1965,
+      "lng": 130.0226,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinyatsushiro",
+      "name": "新八代駅",
+      "prefecture": "熊本県",
+      "lat": 32.5179,
+      "lng": 130.6348,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:beppu",
+      "name": "別府駅",
+      "prefecture": "大分県",
+      "lat": 33.2793,
+      "lng": 131.5003,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:sendai-kagoshima",
+      "name": "川内駅",
+      "prefecture": "鹿児島県",
+      "lat": 31.8136,
+      "lng": 130.3125,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinchitosekuko",
+      "name": "新千歳空港駅",
+      "prefecture": "北海道",
+      "lat": 42.7875,
+      "lng": 141.6813,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:otaru",
+      "name": "小樽駅",
+      "prefecture": "北海道",
+      "lat": 43.1976,
+      "lng": 140.9938,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tomakomai",
+      "name": "苫小牧駅",
+      "prefecture": "北海道",
+      "lat": 42.6396,
+      "lng": 141.5966,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:muroran",
+      "name": "東室蘭駅",
+      "prefecture": "北海道",
+      "lat": 42.3469,
+      "lng": 141.0235,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kutchan",
+      "name": "倶知安駅",
+      "prefecture": "北海道",
+      "lat": 42.9019,
+      "lng": 140.7453,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:furano",
+      "name": "富良野駅",
+      "prefecture": "北海道",
+      "lat": 43.3467,
+      "lng": 142.3917,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kitami",
+      "name": "北見駅",
+      "prefecture": "北海道",
+      "lat": 43.8054,
+      "lng": 143.8965,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:abashiri",
+      "name": "網走駅",
+      "prefecture": "北海道",
+      "lat": 44.0199,
+      "lng": 144.2542,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:wakkanai",
+      "name": "稚内駅",
+      "prefecture": "北海道",
+      "lat": 45.4167,
+      "lng": 141.6772,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nemuro",
+      "name": "根室駅",
+      "prefecture": "北海道",
+      "lat": 43.3266,
+      "lng": 145.5829,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hirosaki",
+      "name": "弘前駅",
+      "prefecture": "青森県",
+      "lat": 40.5992,
+      "lng": 140.4851,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:misawa",
+      "name": "三沢駅",
+      "prefecture": "青森県",
+      "lat": 40.6694,
+      "lng": 141.3529,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:odate",
+      "name": "大館駅",
+      "prefecture": "秋田県",
+      "lat": 40.2869,
+      "lng": 140.5582,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:yokote",
+      "name": "横手駅",
+      "prefecture": "秋田県",
+      "lat": 39.3105,
+      "lng": 140.5605,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:noshiro",
+      "name": "東能代駅",
+      "prefecture": "秋田県",
+      "lat": 40.1912,
+      "lng": 140.0604,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:miyako",
+      "name": "宮古駅",
+      "prefecture": "岩手県",
+      "lat": 39.6401,
+      "lng": 141.9471,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hanamaki",
+      "name": "新花巻駅",
+      "prefecture": "岩手県",
+      "lat": 39.4063,
+      "lng": 141.1731,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:ishinomaki",
+      "name": "石巻駅",
+      "prefecture": "宮城県",
+      "lat": 38.4352,
+      "lng": 141.3032,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shiroishizao",
+      "name": "白石蔵王駅",
+      "prefecture": "宮城県",
+      "lat": 37.9949,
+      "lng": 140.6327,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:sakata",
+      "name": "酒田駅",
+      "prefecture": "山形県",
+      "lat": 38.9221,
+      "lng": 139.8465,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tsuruoka",
+      "name": "鶴岡駅",
+      "prefecture": "山形県",
+      "lat": 38.7393,
+      "lng": 139.8351,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tendo",
+      "name": "天童駅",
+      "prefecture": "山形県",
+      "lat": 38.3601,
+      "lng": 140.3702,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:aizuwakamatsu",
+      "name": "会津若松駅",
+      "prefecture": "福島県",
+      "lat": 37.5082,
+      "lng": 139.9301,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:iwaki",
+      "name": "いわき駅",
+      "prefecture": "福島県",
+      "lat": 37.0581,
+      "lng": 140.8924,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tsuchiura",
+      "name": "土浦駅",
+      "prefecture": "茨城県",
+      "lat": 36.0785,
+      "lng": 140.2064,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hitachi",
+      "name": "日立駅",
+      "prefecture": "茨城県",
+      "lat": 36.591,
+      "lng": 140.6621,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nikko",
+      "name": "日光駅",
+      "prefecture": "栃木県",
+      "lat": 36.7475,
+      "lng": 139.622,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:minakami",
+      "name": "水上駅",
+      "prefecture": "群馬県",
+      "lat": 36.7785,
+      "lng": 138.9693,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:honjowaseda",
+      "name": "本庄早稲田駅",
+      "prefecture": "埼玉県",
+      "lat": 36.2188,
+      "lng": 139.1806,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:chichibu",
+      "name": "西武秩父駅",
+      "prefecture": "埼玉県",
+      "lat": 35.9896,
+      "lng": 139.0836,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:narita",
+      "name": "成田駅",
+      "prefecture": "千葉県",
+      "lat": 35.7775,
+      "lng": 140.3142,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tateyama",
+      "name": "館山駅",
+      "prefecture": "千葉県",
+      "lat": 34.9963,
+      "lng": 139.8615,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:chosi",
+      "name": "銚子駅",
+      "prefecture": "千葉県",
+      "lat": 35.7294,
+      "lng": 140.8276,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kisarazu",
+      "name": "木更津駅",
+      "prefecture": "千葉県",
+      "lat": 35.3814,
+      "lng": 139.9261,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinjuku",
+      "name": "新宿駅",
+      "prefecture": "東京都",
+      "lat": 35.6896,
+      "lng": 139.7006,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hachioji",
+      "name": "八王子駅",
+      "prefecture": "東京都",
+      "lat": 35.6556,
+      "lng": 139.3389,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tachikawa",
+      "name": "立川駅",
+      "prefecture": "東京都",
+      "lat": 35.698,
+      "lng": 139.4138,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:ome",
+      "name": "青梅駅",
+      "prefecture": "東京都",
+      "lat": 35.7905,
+      "lng": 139.2582,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kamakura",
+      "name": "鎌倉駅",
+      "prefecture": "神奈川県",
+      "lat": 35.319,
+      "lng": 139.5504,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hadano",
+      "name": "秦野駅",
+      "prefecture": "神奈川県",
+      "lat": 35.3703,
+      "lng": 139.2259,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:otsuki",
+      "name": "大月駅",
+      "prefecture": "山梨県",
+      "lat": 35.6132,
+      "lng": 138.9428,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kawaguchiko",
+      "name": "河口湖駅",
+      "prefecture": "山梨県",
+      "lat": 35.4982,
+      "lng": 138.7688,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kobuchizawa",
+      "name": "小淵沢駅",
+      "prefecture": "山梨県",
+      "lat": 35.864,
+      "lng": 138.3168,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:chino",
+      "name": "茅野駅",
+      "prefecture": "長野県",
+      "lat": 35.9942,
+      "lng": 138.1522,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shiojiri",
+      "name": "塩尻駅",
+      "prefecture": "長野県",
+      "lat": 36.1146,
+      "lng": 137.948,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hakuba",
+      "name": "白馬駅",
+      "prefecture": "長野県",
+      "lat": 36.6975,
+      "lng": 137.8617,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:iiyama",
+      "name": "飯山駅",
+      "prefecture": "長野県",
+      "lat": 36.845,
+      "lng": 138.3596,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:sakudaira",
+      "name": "佐久平駅",
+      "prefecture": "長野県",
+      "lat": 36.2775,
+      "lng": 138.4631,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:iida",
+      "name": "飯田駅",
+      "prefecture": "長野県",
+      "lat": 35.5194,
+      "lng": 137.8213,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tsubamesanjo",
+      "name": "燕三条駅",
+      "prefecture": "新潟県",
+      "lat": 37.6481,
+      "lng": 138.939,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:urasa",
+      "name": "浦佐駅",
+      "prefecture": "新潟県",
+      "lat": 37.1678,
+      "lng": 138.9225,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:naoezsu",
+      "name": "直江津駅",
+      "prefecture": "新潟県",
+      "lat": 37.1704,
+      "lng": 138.2423,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:murakami",
+      "name": "村上駅",
+      "prefecture": "新潟県",
+      "lat": 38.2216,
+      "lng": 139.4651,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kurobeunazukionsen",
+      "name": "黒部宇奈月温泉駅",
+      "prefecture": "富山県",
+      "lat": 36.8741,
+      "lng": 137.4809,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shintakaoka",
+      "name": "新高岡駅",
+      "prefecture": "富山県",
+      "lat": 36.7267,
+      "lng": 137.0117,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nanao",
+      "name": "七尾駅",
+      "prefecture": "石川県",
+      "lat": 37.0434,
+      "lng": 136.9636,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:komatsu",
+      "name": "小松駅",
+      "prefecture": "石川県",
+      "lat": 36.4017,
+      "lng": 136.4533,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:echizentakefu",
+      "name": "越前たけふ駅",
+      "prefecture": "福井県",
+      "lat": 35.9016,
+      "lng": 136.1972,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:obama",
+      "name": "小浜駅",
+      "prefecture": "福井県",
+      "lat": 35.4926,
+      "lng": 135.7478,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shin-fuji",
+      "name": "新富士駅",
+      "prefecture": "静岡県",
+      "lat": 35.1421,
+      "lng": 138.6634,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kakegawa",
+      "name": "掛川駅",
+      "prefecture": "静岡県",
+      "lat": 34.7692,
+      "lng": 138.0148,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:ito",
+      "name": "伊東駅",
+      "prefecture": "静岡県",
+      "lat": 34.9746,
+      "lng": 139.0921,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shimoda",
+      "name": "伊豆急下田駅",
+      "prefecture": "静岡県",
+      "lat": 34.6788,
+      "lng": 138.9442,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:gotemba",
+      "name": "御殿場駅",
+      "prefecture": "静岡県",
+      "lat": 35.3005,
+      "lng": 138.9345,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:mikawaanjo",
+      "name": "三河安城駅",
+      "prefecture": "愛知県",
+      "lat": 34.969,
+      "lng": 137.0609,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:takayama",
+      "name": "高山駅",
+      "prefecture": "岐阜県",
+      "lat": 36.1408,
+      "lng": 137.2512,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tajimi",
+      "name": "多治見駅",
+      "prefecture": "岐阜県",
+      "lat": 35.335,
+      "lng": 137.1211,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nakatsugawa",
+      "name": "中津川駅",
+      "prefecture": "岐阜県",
+      "lat": 35.5008,
+      "lng": 137.5036,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:yokkaichi",
+      "name": "四日市駅",
+      "prefecture": "三重県",
+      "lat": 34.9628,
+      "lng": 136.6298,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:matsusaka",
+      "name": "松阪駅",
+      "prefecture": "三重県",
+      "lat": 34.5772,
+      "lng": 136.5356,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:iseshi",
+      "name": "伊勢市駅",
+      "prefecture": "三重県",
+      "lat": 34.4914,
+      "lng": 136.7097,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:owase",
+      "name": "尾鷲駅",
+      "prefecture": "三重県",
+      "lat": 34.0744,
+      "lng": 136.1903,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kumanoshi",
+      "name": "熊野市駅",
+      "prefecture": "三重県",
+      "lat": 33.8891,
+      "lng": 136.0981,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kusatsu",
+      "name": "草津駅",
+      "prefecture": "滋賀県",
+      "lat": 35.0226,
+      "lng": 135.9616,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nagahama",
+      "name": "長浜駅",
+      "prefecture": "滋賀県",
+      "lat": 35.3782,
+      "lng": 136.2654,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:fukuchiyama",
+      "name": "福知山駅",
+      "prefecture": "京都府",
+      "lat": 35.2966,
+      "lng": 135.1193,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:maizuru",
+      "name": "西舞鶴駅",
+      "prefecture": "京都府",
+      "lat": 35.4426,
+      "lng": 135.3312,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:amanohashidate",
+      "name": "天橋立駅",
+      "prefecture": "京都府",
+      "lat": 35.557,
+      "lng": 135.1843,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tennoji",
+      "name": "天王寺駅",
+      "prefecture": "大阪府",
+      "lat": 34.6466,
+      "lng": 135.5136,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kansaiairport-st",
+      "name": "関西空港駅",
+      "prefecture": "大阪府",
+      "lat": 34.4348,
+      "lng": 135.2442,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nishiakashi",
+      "name": "西明石駅",
+      "prefecture": "兵庫県",
+      "lat": 34.6665,
+      "lng": 134.9606,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:aioi",
+      "name": "相生駅",
+      "prefecture": "兵庫県",
+      "lat": 34.8178,
+      "lng": 134.4744,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:toyooka",
+      "name": "豊岡駅",
+      "prefecture": "兵庫県",
+      "lat": 35.5441,
+      "lng": 134.8141,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kinosakionsen",
+      "name": "城崎温泉駅",
+      "prefecture": "兵庫県",
+      "lat": 35.6244,
+      "lng": 134.8136,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kashihara",
+      "name": "大和八木駅",
+      "prefecture": "奈良県",
+      "lat": 34.5131,
+      "lng": 135.792,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tanabe",
+      "name": "紀伊田辺駅",
+      "prefecture": "和歌山県",
+      "lat": 33.7335,
+      "lng": 135.3834,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shingu",
+      "name": "新宮駅",
+      "prefecture": "和歌山県",
+      "lat": 33.7263,
+      "lng": 135.9939,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kurayoshi",
+      "name": "倉吉駅",
+      "prefecture": "鳥取県",
+      "lat": 35.4557,
+      "lng": 133.8482,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:oda",
+      "name": "大田市駅",
+      "prefecture": "島根県",
+      "lat": 35.1932,
+      "lng": 132.4979,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hamada",
+      "name": "浜田駅",
+      "prefecture": "島根県",
+      "lat": 34.8944,
+      "lng": 132.0882,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:masuda",
+      "name": "益田駅",
+      "prefecture": "島根県",
+      "lat": 34.6776,
+      "lng": 131.8369,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tsuwano",
+      "name": "津和野駅",
+      "prefecture": "島根県",
+      "lat": 34.4706,
+      "lng": 131.7717,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinkurashiki",
+      "name": "新倉敷駅",
+      "prefecture": "岡山県",
+      "lat": 34.565,
+      "lng": 133.6787,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kurashiki",
+      "name": "倉敷駅",
+      "prefecture": "岡山県",
+      "lat": 34.602,
+      "lng": 133.7654,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:tsuyama",
+      "name": "津山駅",
+      "prefecture": "岡山県",
+      "lat": 35.0564,
+      "lng": 134.0005,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:niimi",
+      "name": "新見駅",
+      "prefecture": "岡山県",
+      "lat": 34.9854,
+      "lng": 133.4573,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinonomichi",
+      "name": "新尾道駅",
+      "prefecture": "広島県",
+      "lat": 34.4326,
+      "lng": 133.1924,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:miyoshi",
+      "name": "三次駅",
+      "prefecture": "広島県",
+      "lat": 34.8012,
+      "lng": 132.8529,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kure",
+      "name": "呉駅",
+      "prefecture": "広島県",
+      "lat": 34.2442,
+      "lng": 132.5567,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:iwakuni",
+      "name": "岩国駅",
+      "prefecture": "山口県",
+      "lat": 34.1722,
+      "lng": 132.2266,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hagi",
+      "name": "東萩駅",
+      "prefecture": "山口県",
+      "lat": 34.4096,
+      "lng": 131.4119,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:asa",
+      "name": "厚狭駅",
+      "prefecture": "山口県",
+      "lat": 34.0537,
+      "lng": 131.1585,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shimonoseki",
+      "name": "下関駅",
+      "prefecture": "山口県",
+      "lat": 33.9499,
+      "lng": 130.9222,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:sakaide",
+      "name": "坂出駅",
+      "prefecture": "香川県",
+      "lat": 34.3125,
+      "lng": 133.8569,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:marugame",
+      "name": "丸亀駅",
+      "prefecture": "香川県",
+      "lat": 34.2923,
+      "lng": 133.7927,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kotohira",
+      "name": "琴平駅",
+      "prefecture": "香川県",
+      "lat": 34.1904,
+      "lng": 133.8211,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kanonji",
+      "name": "観音寺駅",
+      "prefecture": "香川県",
+      "lat": 34.1223,
+      "lng": 133.6531,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:iyomishima",
+      "name": "伊予三島駅",
+      "prefecture": "愛媛県",
+      "lat": 33.9781,
+      "lng": 133.5484,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:niihama",
+      "name": "新居浜駅",
+      "prefecture": "愛媛県",
+      "lat": 33.9519,
+      "lng": 133.2974,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:iyo-saijo",
+      "name": "伊予西条駅",
+      "prefecture": "愛媛県",
+      "lat": 33.9122,
+      "lng": 133.1782,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:imabari",
+      "name": "今治駅",
+      "prefecture": "愛媛県",
+      "lat": 34.0643,
+      "lng": 132.9935,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:iyo-ozu",
+      "name": "伊予大洲駅",
+      "prefecture": "愛媛県",
+      "lat": 33.5162,
+      "lng": 132.5446,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:yawatahama",
+      "name": "八幡浜駅",
+      "prefecture": "愛媛県",
+      "lat": 33.4573,
+      "lng": 132.4293,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:uwajima",
+      "name": "宇和島駅",
+      "prefecture": "愛媛県",
+      "lat": 33.2279,
+      "lng": 132.5621,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:naruto",
+      "name": "鳴門駅",
+      "prefecture": "徳島県",
+      "lat": 34.1752,
+      "lng": 134.6095,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:awakamojima",
+      "name": "鴨島駅",
+      "prefecture": "徳島県",
+      "lat": 34.0715,
+      "lng": 134.3547,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:awaikeda",
+      "name": "阿波池田駅",
+      "prefecture": "徳島県",
+      "lat": 34.0279,
+      "lng": 133.8056,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:anan",
+      "name": "阿南駅",
+      "prefecture": "徳島県",
+      "lat": 33.9182,
+      "lng": 134.6611,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kaifu",
+      "name": "阿波海南駅",
+      "prefecture": "徳島県",
+      "lat": 33.6063,
+      "lng": 134.3519,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:oboke",
+      "name": "大歩危駅",
+      "prefecture": "徳島県",
+      "lat": 33.8842,
+      "lng": 133.7606,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:gomen",
+      "name": "後免駅",
+      "prefecture": "高知県",
+      "lat": 33.5786,
+      "lng": 133.6438,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:susaki",
+      "name": "須崎駅",
+      "prefecture": "高知県",
+      "lat": 33.3905,
+      "lng": 133.2858,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kubokawa",
+      "name": "窪川駅",
+      "prefecture": "高知県",
+      "lat": 33.2121,
+      "lng": 133.1369,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nakamura",
+      "name": "中村駅",
+      "prefecture": "高知県",
+      "lat": 32.9873,
+      "lng": 132.9442,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:sukumo",
+      "name": "宿毛駅",
+      "prefecture": "高知県",
+      "lat": 32.9317,
+      "lng": 132.7204,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:ororio",
+      "name": "折尾駅",
+      "prefecture": "福岡県",
+      "lat": 33.8639,
+      "lng": 130.7115,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:chikugofunagoya",
+      "name": "筑後船小屋駅",
+      "prefecture": "福岡県",
+      "lat": 33.1782,
+      "lng": 130.4912,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinoomuta",
+      "name": "新大牟田駅",
+      "prefecture": "福岡県",
+      "lat": 33.0637,
+      "lng": 130.491,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:yukuhashi",
+      "name": "行橋駅",
+      "prefecture": "福岡県",
+      "lat": 33.7294,
+      "lng": 130.9718,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:karatsu",
+      "name": "唐津駅",
+      "prefecture": "佐賀県",
+      "lat": 33.4465,
+      "lng": 129.9685,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:ureshinoonsen",
+      "name": "嬉野温泉駅",
+      "prefecture": "佐賀県",
+      "lat": 33.1032,
+      "lng": 130.0056,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:sasebo",
+      "name": "佐世保駅",
+      "prefecture": "長崎県",
+      "lat": 33.1642,
+      "lng": 129.7254,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:isahaya",
+      "name": "諫早駅",
+      "prefecture": "長崎県",
+      "lat": 32.8519,
+      "lng": 130.0419,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinomura",
+      "name": "新大村駅",
+      "prefecture": "長崎県",
+      "lat": 32.9277,
+      "lng": 129.9585,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shintamana",
+      "name": "新玉名駅",
+      "prefecture": "熊本県",
+      "lat": 32.9426,
+      "lng": 130.5736,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:aso",
+      "name": "阿蘇駅",
+      "prefecture": "熊本県",
+      "lat": 32.9367,
+      "lng": 131.0801,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hitoyoshi",
+      "name": "人吉駅",
+      "prefecture": "熊本県",
+      "lat": 32.2158,
+      "lng": 130.7541,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:shinminamata",
+      "name": "新水俣駅",
+      "prefecture": "熊本県",
+      "lat": 32.2122,
+      "lng": 130.4282,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nakatsu",
+      "name": "中津駅",
+      "prefecture": "大分県",
+      "lat": 33.5992,
+      "lng": 131.1885,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:yufuin",
+      "name": "由布院駅",
+      "prefecture": "大分県",
+      "lat": 33.2622,
+      "lng": 131.3551,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:hita",
+      "name": "日田駅",
+      "prefecture": "大分県",
+      "lat": 33.3175,
+      "lng": 130.9389,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:saiki",
+      "name": "佐伯駅",
+      "prefecture": "大分県",
+      "lat": 32.9681,
+      "lng": 131.9022,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:nobeoka",
+      "name": "延岡駅",
+      "prefecture": "宮崎県",
+      "lat": 32.5897,
+      "lng": 131.6736,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:miyakonojo",
+      "name": "都城駅",
+      "prefecture": "宮崎県",
+      "lat": 31.7351,
+      "lng": 131.0746,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:izumi-kagoshima",
+      "name": "出水駅",
+      "prefecture": "鹿児島県",
+      "lat": 32.0897,
+      "lng": 130.3587,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:kirishimajingu",
+      "name": "霧島神宮駅",
+      "prefecture": "鹿児島県",
+      "lat": 31.8256,
+      "lng": 130.8617,
+      "kind": "station_origin"
+    },
+    {
+      "id": "storigin:ibusuki",
+      "name": "指宿駅",
+      "prefecture": "鹿児島県",
+      "lat": 31.2369,
+      "lng": 130.6431,
+      "kind": "station_origin"
+    }
+  ],
   "hubs": {
     "stations": [
       {

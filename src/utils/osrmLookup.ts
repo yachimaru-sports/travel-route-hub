@@ -1,4 +1,6 @@
 import osrmRaw from '../data/osrmPrecomputed.json';
+import facilitiesRaw from '../data/venueFacilities.json';
+import { toRakutenPrefCode } from '../data/rakutenCodes';
 import { PlacePoint } from '../types';
 
 type HubKind = 'stations' | 'airports' | 'busHubs' | 'roadNodes';
@@ -9,15 +11,69 @@ interface OsrmPrecomputedData {
   cityToPlace: Record<string, Record<string, [number, number]>>;
 }
 
+export interface FacilityItem {
+  name: string;
+  km: number;
+}
+
+export interface VenueFacilities {
+  ics: FacilityItem[];
+  restAreas: FacilityItem[];
+  onsens: FacilityItem[];
+}
+
 const osrmData = osrmRaw as unknown as OsrmPrecomputedData;
+const facilitiesData = facilitiesRaw as unknown as Record<string, VenueFacilities>;
+
+// オンデマンド取得した都道府県別実道路チャンクのメモリキャッシュ
+const loadedPrefChunks = new Map<string, Record<string, Record<string, [number, number]>>>();
+const loadingPromises = new Map<string, Promise<boolean>>();
+
+function toChunkPrefSlug(place: PlacePoint): string | null {
+  const code = toRakutenPrefCode(place.prefecture) ?? toRakutenPrefCode(place.name);
+  if (!code) return null;
+  if (code === 'kouchi') return 'kochi';
+  if (code === 'ooita') return 'oita';
+  return code;
+}
+
+/**
+ * 出発地の都道府県チャンク (public/data/road-chunks/<pref>.json) を裏で非同期取得する。
+ * 初期ロードには含めないため、初期表示速度を一切落とさずに地方都市発の実道路ルートを補完できる。
+ */
+export async function preloadRoadChunkForPlace(place: PlacePoint): Promise<boolean> {
+  if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
+  const slug = toChunkPrefSlug(place);
+  if (!slug) return false;
+  if (loadedPrefChunks.has(slug)) return true;
+  if (loadingPromises.has(slug)) return loadingPromises.get(slug)!;
+
+  const base = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
+  const url = `${base.replace(/\/$/, '')}/data/road-chunks/${slug}.json`;
+
+  const p = fetch(url)
+    .then(async (res) => {
+      if (!res.ok) return false;
+      const json = (await res.json()) as Record<string, Record<string, [number, number]>>;
+      loadedPrefChunks.set(slug, json);
+      return true;
+    })
+    .catch(() => false)
+    .finally(() => {
+      loadingPromises.delete(slug);
+    });
+
+  loadingPromises.set(slug, p);
+  return p;
+}
 
 function getPlaceKeyCandidates(place: PlacePoint): string[] {
   const id = place.id || '';
   if (!id) return [];
-  if (id.startsWith('city:') || id.startsWith('spot:') || id.startsWith('event:')) {
+  if (id.startsWith('city:') || id.startsWith('spot:') || id.startsWith('event:') || id.startsWith('storigin:')) {
     return [id];
   }
-  return [`city:${id}`, `spot:${id}`, `event:${id}`, id];
+  return [`city:${id}`, `spot:${id}`, `event:${id}`, `storigin:${id}`, id];
 }
 
 export function lookupLastMileRoad(
@@ -36,8 +92,10 @@ export function lookupLastMileRoad(
 
 export function lookupCityToPlaceRoad(
   fromPlace: PlacePoint,
-  toPlace: PlacePoint
+  toPlace: PlacePoint,
+  nearestFromStationId?: string
 ): { km: number; minutes: number } | null {
+  // 1. コア49都市マトリクス
   for (const fromKey of getPlaceKeyCandidates(fromPlace)) {
     const row = osrmData.cityToPlace?.[fromKey];
     if (!row) continue;
@@ -46,6 +104,37 @@ export function lookupCityToPlaceRoad(
       if (Array.isArray(entry) && entry.length === 2) {
         return { km: entry[0], minutes: entry[1] };
       }
+    }
+  }
+
+  // 2. オンデマンド取得済みの都道府県チャンク（地方駅拠点マトリクス）
+  const slug = toChunkPrefSlug(fromPlace);
+  if (slug && loadedPrefChunks.has(slug)) {
+    const chunk = loadedPrefChunks.get(slug)!;
+    const candidates = [
+      ...getPlaceKeyCandidates(fromPlace),
+      ...(nearestFromStationId ? [`storigin:${nearestFromStationId}`] : []),
+    ];
+    for (const fromKey of candidates) {
+      const row = chunk[fromKey];
+      if (!row) continue;
+      for (const toKey of getPlaceKeyCandidates(toPlace)) {
+        const entry = row[toKey];
+        if (Array.isArray(entry) && entry.length === 2) {
+          return { km: entry[0], minutes: entry[1] };
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+export function lookupVenueFacilities(place: PlacePoint): VenueFacilities | null {
+  for (const key of getPlaceKeyCandidates(place)) {
+    const f = facilitiesData[key];
+    if (f && (f.ics.length > 0 || f.restAreas.length > 0 || f.onsens.length > 0)) {
+      return f;
     }
   }
   return null;

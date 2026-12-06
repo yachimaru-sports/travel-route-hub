@@ -1,4 +1,5 @@
 import json
+import math
 from pathlib import Path
 
 TRAVEL_ROOT = Path(r"d:\AI-System\Travel")
@@ -8,6 +9,13 @@ OUT_PATH = TRAVEL_ROOT / "scripts" / "osrm_targets.json"
 def load_json(p: Path):
     with open(p, encoding="utf-8") as f:
         return json.load(f)
+
+def haversine_km(a, b):
+    R = 6371.0
+    lat1, lon1, lat2, lon2 = map(math.radians, [a["lat"], a["lng"], b["lat"], b["lng"]])
+    dlat, dlon = lat2 - lat1, lon2 - lon1
+    h = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(h))
 
 stations = load_json(TRAVEL_ROOT / "src" / "data" / "stations.json")
 airports = load_json(TRAVEL_ROOT / "src" / "data" / "airports.json")
@@ -56,6 +64,22 @@ for sp in spots:
     })
 places.extend(events)
 
+# 全国約300自治体出発地リスト（49都市 + 260駅所在エリアのうち近接5km以内重複を統合）
+origins = list([p for p in places if p["kind"] == "city"])
+for s in stations:
+    if s.get("islandGroup") == "okinawa":
+        continue
+    if any(haversine_km(s, o) < 5.0 for o in origins):
+        continue
+    origins.append({
+        "id": f"storigin:{s['id']}",
+        "name": s["name"],
+        "prefecture": s.get("prefecture", ""),
+        "lat": s["lat"],
+        "lng": s["lng"],
+        "kind": "station_origin",
+    })
+
 hubs = {
     "stations": [{"id": s["id"], "name": s["name"], "lat": s["lat"], "lng": s["lng"], "islandGroup": s.get("islandGroup")} for s in stations],
     "airports": [{"id": a["code"], "name": a["shortName"], "lat": a["lat"], "lng": a["lng"], "islandGroup": a.get("islandGroup")} for a in airports],
@@ -66,6 +90,7 @@ hubs = {
 
 payload = {
     "places": places,
+    "origins": origins,
     "hubs": hubs,
 }
 
@@ -73,5 +98,6 @@ with open(OUT_PATH, "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False, indent=2)
 
 print(f"出力完了: {OUT_PATH}")
-print(f"  対象地点(都市+観光地+国内大会): {len(places)}件 (内 大会={len(events)}件)")
+print(f"  目的地(都市+観光地+国内大会): {len(places)}件 (内 大会={len(events)}件)")
+print(f"  出発地(49都市+地方駅拠点): {len(origins)}件 (想定計算ルート数: 約{len(origins)*len(places):,}件)")
 print(f"  ハブ: 駅={len(stations)}, 空港={len(airports)}, バス={len(bus_hubs)}, 道路ノード={len(road_graph['nodes'])}, 道路エッジ={len(road_graph['edges'])}")

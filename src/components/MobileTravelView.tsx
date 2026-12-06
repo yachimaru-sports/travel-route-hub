@@ -38,6 +38,7 @@ import {
   VEHICLE_CLASS_META,
 } from '../utils/carProfile';
 import { calcDistanceKm, selectActiveHubs } from '../utils/hubResolver';
+import { lookupVenueFacilities, preloadRoadChunkForPlace } from '../utils/osrmLookup';
 import {
   BOOKING_ADVICE_STYLE,
   calculateHubTransportEstimates,
@@ -181,6 +182,18 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
     [fromPlace, toPlace, query.hubOverrides]
   );
 
+  const [roadChunkTick, setRoadChunkTick] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    preloadRoadChunkForPlace(fromPlace).then((loaded) => {
+      if (active && loaded) setRoadChunkTick((t) => t + 1);
+    });
+    return () => {
+      active = false;
+    };
+  }, [fromPlace]);
+
   const estimates = useMemo(
     () =>
       calculateHubTransportEstimates(
@@ -192,7 +205,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
         Date.now(),
         appliedActualFlightYen
       ),
-    [fromPlace, toPlace, hubs, query, sales, appliedActualFlightYen]
+    [fromPlace, toPlace, hubs, query, sales, appliedActualFlightYen, roadChunkTick]
   );
 
   const { cheapestEst, fastestEst } = useMemo(() => {
@@ -256,6 +269,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
     () => buildBushikakuBusUrl(fromPlace, toPlace, query),
     [fromPlace, toPlace, query]
   );
+  const venueFacilities = useMemo(() => lookupVenueFacilities(toPlace), [toPlace]);
 
   const isUsingSavedHome =
     fromPlace.name === homePlace.name && fromPlace.prefecture === homePlace.prefecture;
@@ -1463,6 +1477,26 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
 
                 {activeEstimate.mode === 'car' && (
                   <>
+                    {venueFacilities && (
+                      <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-[11px] leading-relaxed text-amber-950">
+                        <span className="font-extrabold">現地ドライブ：</span>
+                        {venueFacilities.ics.length > 0 && (
+                          <span>
+                            IC={venueFacilities.ics[0].name}({venueFacilities.ics[0].km}km)
+                          </span>
+                        )}
+                        {venueFacilities.restAreas.length > 0 && (
+                          <span>
+                            {' '}／ 道の駅={venueFacilities.restAreas[0].name}({venueFacilities.restAreas[0].km}km)
+                          </span>
+                        )}
+                        {venueFacilities.onsens.length > 0 && (
+                          <span>
+                            {' '}／ 温泉={venueFacilities.onsens[0].name}({venueFacilities.onsens[0].km}km)
+                          </span>
+                        )}
+                      </div>
+                    )}
                     <a
                       href={buildGoogleMapsDrivingUrl(fromPlace, toPlace)}
                       target="_blank"

@@ -43,6 +43,7 @@ import {
   VEHICLE_CLASS_META,
 } from '../utils/carProfile';
 import { calcDistanceKm, selectActiveHubs } from '../utils/hubResolver';
+import { lookupVenueFacilities, preloadRoadChunkForPlace } from '../utils/osrmLookup';
 import {
   BOOKING_ADVICE_STYLE,
   calculateHubTransportEstimates,
@@ -212,6 +213,18 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
     [fromPlace, toPlace, query.hubOverrides]
   );
 
+  const [roadChunkTick, setRoadChunkTick] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    preloadRoadChunkForPlace(fromPlace).then((loaded) => {
+      if (active && loaded) setRoadChunkTick((t) => t + 1);
+    });
+    return () => {
+      active = false;
+    };
+  }, [fromPlace]);
+
   // Step 3: 特定された主要拠点＋車直行で4手段を比較計算
   const estimates = useMemo(
     () =>
@@ -224,7 +237,7 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
         Date.now(),
         appliedActualFlightYen
       ),
-    [fromPlace, toPlace, hubs, query, sales, appliedActualFlightYen]
+    [fromPlace, toPlace, hubs, query, sales, appliedActualFlightYen, roadChunkTick]
   );
 
   const handleApplyFlightActual = () => {
@@ -1595,6 +1608,7 @@ const TransportCard: React.FC<TransportCardProps> = ({
     () => buildBushikakuBusUrl(fromPlace, toPlace, query),
     [fromPlace, toPlace, query]
   );
+  const venueFacilities = useMemo(() => lookupVenueFacilities(toPlace), [toPlace]);
 
   return (
     <div
@@ -2224,7 +2238,28 @@ const TransportCard: React.FC<TransportCardProps> = ({
               )}
 
               {estimate.mode === 'car' && (
-                <>
+                <div className="flex w-full flex-col gap-2">
+                  {venueFacilities && (
+                    <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-[11px] text-amber-950">
+                      <span className="font-extrabold">現地ドライブサポート：</span>
+                      {venueFacilities.ics.length > 0 && (
+                        <span className="mr-2">
+                          最寄りIC={venueFacilities.ics.map((x) => `${x.name}(${x.km}km)`).join('・')}
+                        </span>
+                      )}
+                      {venueFacilities.restAreas.length > 0 && (
+                        <span className="mr-2">
+                          ／ 道の駅・SA={venueFacilities.restAreas[0].name}({venueFacilities.restAreas[0].km}km)
+                        </span>
+                      )}
+                      {venueFacilities.onsens.length > 0 && (
+                        <span>
+                          ／ 温泉={venueFacilities.onsens[0].name}({venueFacilities.onsens[0].km}km)
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  <div className="flex flex-wrap gap-2">
                   <a
                     href={buildGoogleMapsDrivingUrl(fromPlace, toPlace)}
                     target="_blank"
@@ -2243,7 +2278,8 @@ const TransportCard: React.FC<TransportCardProps> = ({
                     <span>ドラぷら高速料金検索</span>
                     <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
                   </a>
-                </>
+                  </div>
+                </div>
               )}
             </div>
           )}
