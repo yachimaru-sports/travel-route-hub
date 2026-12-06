@@ -711,7 +711,23 @@ export function calculateHubTransportEstimates(
       ? Math.round((roadPlan!.bridgeTollYen * 0.7) / 10) * 10
       : roadPlan!.bridgeTollYen;
 
-    const baseHighwayOneWay = hasGraphRoad
+    const hasExactTollKm = osrmDirect && typeof osrmDirect.tollKm === 'number';
+    const exactTollKm = hasExactTollKm ? osrmDirect!.tollKm! : 0;
+    const nexcoTollKm =
+      hasExactTollKm && effectiveBridgeTollYen > 0 && !isSeikanFerry
+        ? Math.max(0, exactTollKm - 32)
+        : exactTollKm;
+    const nexcoLongDiscount = nexcoTollKm > 200 ? 0.78 : nexcoTollKm > 100 ? 0.88 : 1.0;
+
+    const baseHighwayOneWay = hasExactTollKm
+      ? Math.round(
+          (((nexcoTollKm > 0 ? (nexcoTollKm * 24.6 * nexcoLongDiscount + 150) * 1.1 : 0) *
+            etcInfo.rate +
+            effectiveBridgeTollYen) *
+            vehicleMeta.tollRate) /
+            10
+        ) * 10
+      : hasGraphRoad
       ? Math.round(
           ((roadPlan!.baseTollYen * etcInfo.rate + effectiveBridgeTollYen) * vehicleMeta.tollRate) / 10
         ) * 10

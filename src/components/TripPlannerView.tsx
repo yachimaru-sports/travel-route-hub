@@ -1768,6 +1768,12 @@ const TransportCard: React.FC<TransportCardProps> = ({
                     {part}
                   </span>
                 ))}
+                {estimate.mode !== 'car' && venueFacilities?.conveniences && venueFacilities.conveniences.length > 0 && (
+                  <span className="mt-0.5 text-[11px] font-semibold text-emerald-700">
+                    会場最寄りコンビニ：{venueFacilities.conveniences[0].name}（約{venueFacilities.conveniences[0].km}km）
+                    {venueFacilities.conveniences[0].km >= 3 ? ' ※やや離れているため事前調達推奨' : ''}
+                  </span>
+                )}
               </div>
               {estimate.mode !== 'car' && onOpenStep2 && (
                 <div className="mt-2 flex items-center justify-between border-t border-slate-200/60 pt-1.5 text-[11px]">
@@ -2240,8 +2246,8 @@ const TransportCard: React.FC<TransportCardProps> = ({
               {estimate.mode === 'car' && (
                 <div className="flex w-full flex-col gap-2">
                   {venueFacilities && (
-                    <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-[11px] text-amber-950">
-                      <span className="font-extrabold">現地ドライブサポート：</span>
+                    <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-[11px] leading-relaxed text-amber-950">
+                      <span className="font-extrabold">現地サポート：</span>
                       {venueFacilities.ics.length > 0 && (
                         <span className="mr-2">
                           最寄りIC={venueFacilities.ics.map((x) => `${x.name}(${x.km}km)`).join('・')}
@@ -2253,9 +2259,17 @@ const TransportCard: React.FC<TransportCardProps> = ({
                         </span>
                       )}
                       {venueFacilities.onsens.length > 0 && (
-                        <span>
+                        <span className="mr-2">
                           ／ 温泉={venueFacilities.onsens[0].name}({venueFacilities.onsens[0].km}km)
                         </span>
+                      )}
+                      {venueFacilities.conveniences && venueFacilities.conveniences.length > 0 ? (
+                        <span>
+                          ／ コンビニ={venueFacilities.conveniences[0].name}({venueFacilities.conveniences[0].km}km)
+                          {venueFacilities.conveniences[0].km >= 3 ? ' ※会場周辺に少ないため事前調達推奨' : ''}
+                        </span>
+                      ) : (
+                        <span>／ ※会場周辺15km圏内にコンビニなし（事前調達推奨）</span>
                       )}
                     </div>
                   )}

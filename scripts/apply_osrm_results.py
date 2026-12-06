@@ -1,9 +1,13 @@
 import json
+import math
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(r"d:\AI-System\Travel")
+STATIONS_PATH = ROOT / "src" / "data" / "stations.json"
+RAIL_GRAPH_PATH = ROOT / "src" / "data" / "railGraph.json"
 ROAD_GRAPH_PATH = ROOT / "src" / "data" / "roadGraph.json"
 TARGETS_PATH = ROOT / "scripts" / "osrm_targets.json"
 OUT_PRECOMPUTED_PATH = ROOT / "src" / "data" / "osrmPrecomputed.json"
@@ -25,6 +29,23 @@ PREF_TO_SLUG = {
     "宮崎県": "miyazaki", "鹿児島県": "kagoshima", "沖縄県": "okinawa",
 }
 
+def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    R = 6371.0
+    p1, l1, p2, l2 = map(math.radians, [lat1, lng1, lat2, lng2])
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin((l2 - l1) / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(h))
+
+def infer_island_group(pref: str) -> str:
+    if pref == "北海道":
+        return "hokkaido"
+    if pref in ("徳島県", "香川県", "愛媛県", "高知県"):
+        return "shikoku"
+    if pref in ("福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県"):
+        return "kyushu"
+    if pref == "沖縄県":
+        return "okinawa"
+    return "honshu"
+
 def main():
     candidates = [
         Path(sys.argv[1]) if len(sys.argv) > 1 else None,
@@ -39,7 +60,7 @@ def main():
     with open(src, encoding="utf-8") as f:
         osrm = json.load(f)
 
-    # 1. roadGraph.json の km / minutes を更新
+    # 1. roadGraph.json 更新
     with open(ROAD_GRAPH_PATH, encoding="utf-8") as f:
         rg = json.load(f)
 
@@ -60,7 +81,7 @@ def main():
     with open(ROAD_GRAPH_PATH, "w", encoding="utf-8") as f:
         json.dump(rg, f, ensure_ascii=False, indent=2)
 
-    # 2. コアキャッシュ (lastMile + 49都市 cityToPlace) 保存
+    # 2. コアキャッシュ保存
     precomputed = {
         "generatedAt": osrm.get("generatedAt"),
         "source": osrm.get("source"),
@@ -70,7 +91,7 @@ def main():
     with open(OUT_PRECOMPUTED_PATH, "w", encoding="utf-8") as f:
         json.dump(precomputed, f, ensure_ascii=False, separators=(",", ":"))
 
-    # 3. 地方駅拠点チャンク (stationOriginToPlace) を都道府県別に分割保存
+    # 3. 都道府県チャンク保存 ([km, min] または [km, min, tollKm])
     station_origins = osrm.get("stationOriginToPlace", {})
     chunk_count = 0
     if station_origins and TARGETS_PATH.exists():
@@ -89,16 +110,85 @@ def main():
                 json.dump(chunk_data, f, ensure_ascii=False, separators=(",", ":"))
             chunk_count += 1
 
-    # 4. 会場周辺施設 (最寄りIC・道の駅・日帰り温泉) 保存
+    # 4. 会場周辺施設保存 (IC・道の駅・温泉・コンビニ)
     facilities = osrm.get("venueFacilities", {})
     if facilities:
         with open(OUT_FACILITIES_PATH, "w", encoding="utf-8") as f:
             json.dump(facilities, f, ensure_ascii=False, separators=(",", ":"))
 
+    # 5. 追加ローカル駅の stations.json & railGraph.json 統合
+    extra_stations = osrm.get("extraStations", [])
+    added_station_count = 0
+    if extra_stations:
+        with open(STATIONS_PATH, encoding="utf-8") as f:
+            stations = json.load(f)
+        # まず既存の基幹駅（extra- で始まらないもの）をベースに保つ
+        core_stations = [s for s in stations if not str(s["id"]).startswith("extra-")]
+        merged = list(core_stations)
+        seen_ids = {s["id"] for s in merged}
+
+        # 先に基幹駅のみで stations.json を書き戻してから build_rail_graph.py を実行（冪等性保証）
+        with open(STATIONS_PATH, "w", encoding="utf-8") as f:
+            json.dump(core_stations, f, ensure_ascii=False, indent=2)
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_rail_graph.py")], check=True)
+        with open(RAIL_GRAPH_PATH, encoding="utf-8") as f:
+            rail_graph = json.load(f)
+
+        for idx, es in enumerate(extra_stations):
+            pref = es.get("prefecture", "")
+            island = infer_island_group(pref)
+            if island == "okinawa":
+                continue
+            # 同一島内の最も近い基幹駅を探す
+            same_island_core = [c for c in core_stations if c.get("islandGroup") == island]
+            if not same_island_core:
+                continue
+            nearest_core = min(
+                same_island_core,
+                key=lambda c: haversine_km(es["lat"], es["lng"], c["lat"], c["lng"]),
+            )
+            dist = haversine_km(es["lat"], es["lng"], nearest_core["lat"], nearest_core["lng"])
+            if dist < 2.0 or dist > 65.0:
+                continue
+            new_id = f"extra-st-{idx + 1}"
+            while new_id in seen_ids:
+                new_id += "x"
+            seen_ids.add(new_id)
+            merged.append({
+                "id": new_id,
+                "name": es["name"],
+                "prefecture": pref or nearest_core["prefecture"],
+                "lat": es["lat"],
+                "lng": es["lng"],
+                "line": es.get("line", "在来線・ローカル線"),
+                "isShinkansen": False,
+                "hubRank": 3,
+                "islandGroup": island,
+            })
+            km = round(max(2.0, dist * 1.22), 1)
+            mins = max(4, round((km / 46.0) * 60 + 3))
+            rail_graph["edges"].append({
+                "u": new_id,
+                "v": nearest_core["id"],
+                "km": km,
+                "minutes": mins,
+                "mode": "local",
+                "line": es.get("line", "在来線・ローカル線"),
+            })
+            added_station_count += 1
+
+        rail_graph["nodes"] = len(merged)
+        with open(STATIONS_PATH, "w", encoding="utf-8") as f:
+            json.dump(merged, f, ensure_ascii=False, indent=2)
+        with open(RAIL_GRAPH_PATH, "w", encoding="utf-8") as f:
+            json.dump(rail_graph, f, ensure_ascii=False, indent=2)
+
     print(f"✅ roadGraph.json 実道路更新: {updated_edges}/{len(rg['edges'])} エッジ")
     print(f"✅ osrmPrecomputed.json 保存: ラストワンマイル {len(precomputed['lastMile'])}地点 / 都市 {len(precomputed['cityToPlace'])}件")
     print(f"✅ 都道府県チャンク生成: {chunk_count}ファイル ({CHUNKS_DIR})")
     print(f"✅ 会場周辺施設DB保存: {len(facilities)}地点 ({OUT_FACILITIES_PATH})")
+    if extra_stations:
+        print(f"✅ 鉄道駅拡張完了: +{added_station_count}駅 (計 {len(merged)}駅 / 路線エッジ {len(rail_graph['edges'])}本)")
 
 if __name__ == "__main__":
     main()

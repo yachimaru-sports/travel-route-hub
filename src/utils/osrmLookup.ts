@@ -5,10 +5,12 @@ import { PlacePoint } from '../types';
 
 type HubKind = 'stations' | 'airports' | 'busHubs' | 'roadNodes';
 
+type RouteTuple = [number, number] | [number, number, number];
+
 interface OsrmPrecomputedData {
   generatedAt: string | null;
   lastMile: Record<string, Partial<Record<HubKind, Record<string, [number, number]>>>>;
-  cityToPlace: Record<string, Record<string, [number, number]>>;
+  cityToPlace: Record<string, Record<string, RouteTuple>>;
 }
 
 export interface FacilityItem {
@@ -20,13 +22,14 @@ export interface VenueFacilities {
   ics: FacilityItem[];
   restAreas: FacilityItem[];
   onsens: FacilityItem[];
+  conveniences?: FacilityItem[];
 }
 
 const osrmData = osrmRaw as unknown as OsrmPrecomputedData;
 const facilitiesData = facilitiesRaw as unknown as Record<string, VenueFacilities>;
 
 // オンデマンド取得した都道府県別実道路チャンクのメモリキャッシュ
-const loadedPrefChunks = new Map<string, Record<string, Record<string, [number, number]>>>();
+const loadedPrefChunks = new Map<string, Record<string, Record<string, RouteTuple>>>();
 const loadingPromises = new Map<string, Promise<boolean>>();
 const ENABLE_REMOTE_ROAD_CHUNKS = false; // public/data/road-chunks 未配置時の404防止
 
@@ -96,15 +99,19 @@ export function lookupCityToPlaceRoad(
   fromPlace: PlacePoint,
   toPlace: PlacePoint,
   nearestFromStationId?: string
-): { km: number; minutes: number } | null {
+): { km: number; minutes: number; tollKm?: number } | null {
   // 1. コア49都市マトリクス
   for (const fromKey of getPlaceKeyCandidates(fromPlace)) {
     const row = osrmData.cityToPlace?.[fromKey];
     if (!row) continue;
     for (const toKey of getPlaceKeyCandidates(toPlace)) {
       const entry = row[toKey];
-      if (Array.isArray(entry) && entry.length === 2) {
-        return { km: entry[0], minutes: entry[1] };
+      if (Array.isArray(entry) && entry.length >= 2) {
+        return {
+          km: entry[0],
+          minutes: entry[1],
+          tollKm: typeof entry[2] === 'number' ? entry[2] : undefined,
+        };
       }
     }
   }
@@ -122,8 +129,12 @@ export function lookupCityToPlaceRoad(
       if (!row) continue;
       for (const toKey of getPlaceKeyCandidates(toPlace)) {
         const entry = row[toKey];
-        if (Array.isArray(entry) && entry.length === 2) {
-          return { km: entry[0], minutes: entry[1] };
+        if (Array.isArray(entry) && entry.length >= 2) {
+          return {
+            km: entry[0],
+            minutes: entry[1],
+            tollKm: typeof entry[2] === 'number' ? entry[2] : undefined,
+          };
         }
       }
     }
@@ -135,7 +146,13 @@ export function lookupCityToPlaceRoad(
 export function lookupVenueFacilities(place: PlacePoint): VenueFacilities | null {
   for (const key of getPlaceKeyCandidates(place)) {
     const f = facilitiesData[key];
-    if (f && (f.ics.length > 0 || f.restAreas.length > 0 || f.onsens.length > 0)) {
+    if (
+      f &&
+      (f.ics?.length > 0 ||
+        f.restAreas?.length > 0 ||
+        f.onsens?.length > 0 ||
+        (f.conveniences?.length ?? 0) > 0)
+    ) {
       return f;
     }
   }

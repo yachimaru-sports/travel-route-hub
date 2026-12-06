@@ -1240,6 +1240,11 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                 {activeEstimate.lastMileNote.split(' / ').map((part, idx) => (
                   <div key={idx}>{part}</div>
                 ))}
+                {activeEstimate.mode !== 'car' && venueFacilities?.conveniences && venueFacilities.conveniences.length > 0 && (
+                  <div className="mt-0.5 text-[11px] font-semibold text-emerald-700">
+                    会場最寄りコンビニ：{venueFacilities.conveniences[0].name}（約{venueFacilities.conveniences[0].km}km）
+                  </div>
+                )}
               </div>
             )}
 
@@ -1479,7 +1484,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                   <>
                     {venueFacilities && (
                       <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-[11px] leading-relaxed text-amber-950">
-                        <span className="font-extrabold">現地ドライブ：</span>
+                        <span className="font-extrabold">現地サポート：</span>
                         {venueFacilities.ics.length > 0 && (
                           <span>
                             IC={venueFacilities.ics[0].name}({venueFacilities.ics[0].km}km)
@@ -1494,6 +1499,14 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                           <span>
                             {' '}／ 温泉={venueFacilities.onsens[0].name}({venueFacilities.onsens[0].km}km)
                           </span>
+                        )}
+                        {venueFacilities.conveniences && venueFacilities.conveniences.length > 0 ? (
+                          <span>
+                            {' '}／ コンビニ={venueFacilities.conveniences[0].name}({venueFacilities.conveniences[0].km}km)
+                            {venueFacilities.conveniences[0].km >= 3 ? ' ※事前調達推奨' : ''}
+                          </span>
+                        ) : (
+                          <span> ／ ※周辺コンビニなし(事前調達推奨)</span>
                         )}
                       </div>
                     )}
