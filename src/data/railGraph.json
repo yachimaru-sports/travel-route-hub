@@ -1,5 +1,5 @@
 {
-  "nodes": 260,
+  "nodes": 1060,
   "edges": [
     {
       "u": "tokyo",
@@ -2856,6 +2856,6406 @@
       "minutes": 65,
       "mode": "local",
       "line": "肥薩・指宿枕崎線"
+    },
+    {
+      "u": "extra-st-1",
+      "v": "yokohama",
+      "km": 4.5,
+      "minutes": 9,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-2",
+      "v": "ueda",
+      "km": 20.4,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-3",
+      "v": "omiya",
+      "km": 15.1,
+      "minutes": 23,
+      "mode": "local",
+      "line": "東武鉄道"
+    },
+    {
+      "u": "extra-st-4",
+      "v": "otsuki",
+      "km": 10.5,
+      "minutes": 17,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-5",
+      "v": "omiya",
+      "km": 12.9,
+      "minutes": 20,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-6",
+      "v": "omiya",
+      "km": 5.2,
+      "minutes": 10,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-7",
+      "v": "sendai",
+      "km": 12.3,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-8",
+      "v": "omiya",
+      "km": 9.6,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-9",
+      "v": "urasa",
+      "km": 13.4,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-10",
+      "v": "iwaki",
+      "km": 9.8,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-11",
+      "v": "niigata",
+      "km": 25.2,
+      "minutes": 36,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-12",
+      "v": "niigata",
+      "km": 19.0,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-13",
+      "v": "mito",
+      "km": 30.4,
+      "minutes": 43,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-14",
+      "v": "hitachi",
+      "km": 37.9,
+      "minutes": 52,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-15",
+      "v": "shinaomori",
+      "km": 14.5,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-16",
+      "v": "akita",
+      "km": 22.1,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-17",
+      "v": "akita",
+      "km": 10.7,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-18",
+      "v": "fukushima",
+      "km": 7.2,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-19",
+      "v": "shiroishizao",
+      "km": 12.4,
+      "minutes": 19,
+      "mode": "local",
+      "line": "阿武隈急行線"
+    },
+    {
+      "u": "extra-st-20",
+      "v": "shiroishizao",
+      "km": 18.7,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-21",
+      "v": "shiroishizao",
+      "km": 16.3,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-22",
+      "v": "shiroishizao",
+      "km": 16.1,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-23",
+      "v": "shiroishizao",
+      "km": 13.6,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-24",
+      "v": "kamakura",
+      "km": 5.1,
+      "minutes": 10,
+      "mode": "local",
+      "line": "湘南モノレール"
+    },
+    {
+      "u": "extra-st-25",
+      "v": "kamakura",
+      "km": 6.3,
+      "minutes": 11,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-26",
+      "v": "kamakura",
+      "km": 5.2,
+      "minutes": 10,
+      "mode": "local",
+      "line": "東日本旅客鉃道"
+    },
+    {
+      "u": "extra-st-27",
+      "v": "miyako",
+      "km": 37.4,
+      "minutes": 52,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-28",
+      "v": "miyako",
+      "km": 23.0,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-29",
+      "v": "miyako",
+      "km": 6.3,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-30",
+      "v": "miyako",
+      "km": 13.1,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-31",
+      "v": "miyako",
+      "km": 53.7,
+      "minutes": 73,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-32",
+      "v": "hachinohe",
+      "km": 62.9,
+      "minutes": 85,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-33",
+      "v": "miyako",
+      "km": 63.2,
+      "minutes": 85,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-34",
+      "v": "miyako",
+      "km": 27.5,
+      "minutes": 39,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-35",
+      "v": "furukawa",
+      "km": 10.3,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-36",
+      "v": "furukawa",
+      "km": 25.0,
+      "minutes": 36,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-37",
+      "v": "ichinoseki",
+      "km": 8.6,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-38",
+      "v": "ichinoseki",
+      "km": 9.9,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-39",
+      "v": "ichinoseki",
+      "km": 22.7,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-40",
+      "v": "ichinoseki",
+      "km": 16.6,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-41",
+      "v": "furukawa",
+      "km": 19.6,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-42",
+      "v": "furukawa",
+      "km": 13.9,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-43",
+      "v": "shiroishizao",
+      "km": 16.9,
+      "minutes": 25,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-44",
+      "v": "fukushima",
+      "km": 10.0,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-45",
+      "v": "fukushima",
+      "km": 13.9,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-46",
+      "v": "fukushima",
+      "km": 19.3,
+      "minutes": 28,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-47",
+      "v": "fukushima",
+      "km": 22.5,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-48",
+      "v": "utsunomiya",
+      "km": 22.7,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-49",
+      "v": "utsunomiya",
+      "km": 18.0,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-50",
+      "v": "aomori",
+      "km": 21.9,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-51",
+      "v": "aomori",
+      "km": 26.4,
+      "minutes": 37,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-52",
+      "v": "aomori",
+      "km": 7.5,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-53",
+      "v": "ito",
+      "km": 17.9,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-54",
+      "v": "ito",
+      "km": 9.8,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-55",
+      "v": "atami",
+      "km": 5.5,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-56",
+      "v": "odawara",
+      "km": 9.1,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-57",
+      "v": "odawara",
+      "km": 4.7,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-58",
+      "v": "odawara",
+      "km": 10.4,
+      "minutes": 17,
+      "mode": "local",
+      "line": "箱根登山鉄道"
+    },
+    {
+      "u": "extra-st-59",
+      "v": "odawara",
+      "km": 7.3,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-60",
+      "v": "gotemba",
+      "km": 11.7,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-61",
+      "v": "shinaomori",
+      "km": 10.5,
+      "minutes": 17,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-62",
+      "v": "shinaomori",
+      "km": 24.9,
+      "minutes": 35,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-63",
+      "v": "shinaomori",
+      "km": 17.0,
+      "minutes": 25,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-64",
+      "v": "nikko",
+      "km": 18.7,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-65",
+      "v": "nikko",
+      "km": 21.9,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-66",
+      "v": "hachinohe",
+      "km": 55.7,
+      "minutes": 76,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-67",
+      "v": "akita",
+      "km": 24.4,
+      "minutes": 35,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-68",
+      "v": "akita",
+      "km": 30.1,
+      "minutes": 42,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-69",
+      "v": "morioka",
+      "km": 20.1,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-70",
+      "v": "morioka",
+      "km": 23.5,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-71",
+      "v": "morioka",
+      "km": 9.1,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-72",
+      "v": "miyako",
+      "km": 11.4,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-73",
+      "v": "miyako",
+      "km": 23.9,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-74",
+      "v": "miyako",
+      "km": 19.4,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-75",
+      "v": "miyako",
+      "km": 10.4,
+      "minutes": 17,
+      "mode": "local",
+      "line": "三陸鉄道"
+    },
+    {
+      "u": "extra-st-76",
+      "v": "miyako",
+      "km": 28.5,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-77",
+      "v": "hachioji",
+      "km": 20.0,
+      "minutes": 29,
+      "mode": "local",
+      "line": "小田急電鉄"
+    },
+    {
+      "u": "extra-st-78",
+      "v": "hanamaki",
+      "km": 16.8,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-79",
+      "v": "hanamaki",
+      "km": 25.6,
+      "minutes": 36,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-80",
+      "v": "hanamaki",
+      "km": 7.0,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-81",
+      "v": "kitakami",
+      "km": 13.5,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-82",
+      "v": "kitakami",
+      "km": 9.0,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-83",
+      "v": "yokote",
+      "km": 29.0,
+      "minutes": 41,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-84",
+      "v": "kitakami",
+      "km": 20.1,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-85",
+      "v": "ichinoseki",
+      "km": 11.9,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-86",
+      "v": "ichinoseki",
+      "km": 12.4,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-87",
+      "v": "ichinoseki",
+      "km": 17.0,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-88",
+      "v": "ichinoseki",
+      "km": 4.8,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-89",
+      "v": "ishinomaki",
+      "km": 32.0,
+      "minutes": 45,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-90",
+      "v": "ishinomaki",
+      "km": 27.1,
+      "minutes": 38,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-91",
+      "v": "ishinomaki",
+      "km": 18.0,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-92",
+      "v": "ishinomaki",
+      "km": 23.9,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-93",
+      "v": "ishinomaki",
+      "km": 23.5,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-94",
+      "v": "furukawa",
+      "km": 6.0,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-95",
+      "v": "shiroishizao",
+      "km": 27.5,
+      "minutes": 39,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-96",
+      "v": "furukawa",
+      "km": 17.6,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-97",
+      "v": "ishinomaki",
+      "km": 15.6,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-98",
+      "v": "hitachi",
+      "km": 6.2,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-99",
+      "v": "iwaki",
+      "km": 26.2,
+      "minutes": 37,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-100",
+      "v": "niigata",
+      "km": 10.4,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-101",
+      "v": "utsunomiya",
+      "km": 14.8,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-102",
+      "v": "nikko",
+      "km": 18.9,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-103",
+      "v": "mito",
+      "km": 25.1,
+      "minutes": 36,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-104",
+      "v": "mito",
+      "km": 20.8,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-105",
+      "v": "niigata",
+      "km": 12.8,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-106",
+      "v": "niigata",
+      "km": 17.0,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-107",
+      "v": "tsubamesanjo",
+      "km": 15.7,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-108",
+      "v": "niigata",
+      "km": 8.1,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-109",
+      "v": "tsubamesanjo",
+      "km": 11.9,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-110",
+      "v": "niigata",
+      "km": 21.0,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-111",
+      "v": "hakodate",
+      "km": 10.7,
+      "minutes": 17,
+      "mode": "local",
+      "line": "道南いさりび鉄道"
+    },
+    {
+      "u": "extra-st-112",
+      "v": "kutchan",
+      "km": 14.0,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-113",
+      "v": "kutchan",
+      "km": 7.5,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-114",
+      "v": "kutchan",
+      "km": 25.3,
+      "minutes": 36,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-115",
+      "v": "kutchan",
+      "km": 33.7,
+      "minutes": 47,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-116",
+      "v": "kutchan",
+      "km": 20.5,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-117",
+      "v": "kutchan",
+      "km": 11.6,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-118",
+      "v": "furano",
+      "km": 26.5,
+      "minutes": 38,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-119",
+      "v": "furano",
+      "km": 5.6,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-120",
+      "v": "furano",
+      "km": 12.2,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-121",
+      "v": "furano",
+      "km": 17.6,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-122",
+      "v": "furano",
+      "km": 26.2,
+      "minutes": 37,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-123",
+      "v": "furano",
+      "km": 21.5,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-124",
+      "v": "sapporo",
+      "km": 12.7,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-125",
+      "v": "sapporo",
+      "km": 29.5,
+      "minutes": 41,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-126",
+      "v": "fukui",
+      "km": 12.7,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-127",
+      "v": "fukui",
+      "km": 8.3,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-128",
+      "v": "fukui",
+      "km": 22.0,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-129",
+      "v": "fukui",
+      "km": 20.6,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-130",
+      "v": "fukui",
+      "km": 10.9,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-131",
+      "v": "fukui",
+      "km": 5.1,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-132",
+      "v": "fukui",
+      "km": 15.5,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-133",
+      "v": "fukui",
+      "km": 23.2,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-134",
+      "v": "morioka",
+      "km": 5.9,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-135",
+      "v": "morioka",
+      "km": 30.3,
+      "minutes": 43,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-136",
+      "v": "nikko",
+      "km": 24.8,
+      "minutes": 35,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-137",
+      "v": "hirosaki",
+      "km": 11.6,
+      "minutes": 18,
+      "mode": "local",
+      "line": "弘南鉄道"
+    },
+    {
+      "u": "extra-st-138",
+      "v": "niigata",
+      "km": 6.9,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-139",
+      "v": "naoezsu",
+      "km": 13.7,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-140",
+      "v": "sakudaira",
+      "km": 5.2,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-141",
+      "v": "sakudaira",
+      "km": 16.7,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-142",
+      "v": "sakudaira",
+      "km": 29.4,
+      "minutes": 41,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-143",
+      "v": "joetsumyoko",
+      "km": 7.5,
+      "minutes": 13,
+      "mode": "local",
+      "line": "えちごトキめき鉄道"
+    },
+    {
+      "u": "extra-st-144",
+      "v": "iiyama",
+      "km": 15.8,
+      "minutes": 24,
+      "mode": "local",
+      "line": "しなの鉄道"
+    },
+    {
+      "u": "extra-st-145",
+      "v": "sakudaira",
+      "km": 5.4,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-146",
+      "v": "sakudaira",
+      "km": 10.4,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-147",
+      "v": "kobuchizawa",
+      "km": 11.1,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-148",
+      "v": "sakudaira",
+      "km": 24.0,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-149",
+      "v": "kobuchizawa",
+      "km": 27.7,
+      "minutes": 39,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-150",
+      "v": "kobuchizawa",
+      "km": 28.6,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-151",
+      "v": "kobuchizawa",
+      "km": 5.2,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-152",
+      "v": "kobuchizawa",
+      "km": 21.3,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-153",
+      "v": "kobuchizawa",
+      "km": 15.1,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-154",
+      "v": "nagano",
+      "km": 8.4,
+      "minutes": 14,
+      "mode": "local",
+      "line": "しなの鉄道"
+    },
+    {
+      "u": "extra-st-155",
+      "v": "urasa",
+      "km": 6.7,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-156",
+      "v": "echigoyuzawa",
+      "km": 12.8,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-157",
+      "v": "urasa",
+      "km": 12.3,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-158",
+      "v": "shibuya",
+      "km": 15.4,
+      "minutes": 23,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-159",
+      "v": "tachikawa",
+      "km": 8.2,
+      "minutes": 14,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-160",
+      "v": "shinyokohama",
+      "km": 9.1,
+      "minutes": 15,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-161",
+      "v": "echigoyuzawa",
+      "km": 5.5,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-162",
+      "v": "echigoyuzawa",
+      "km": 10.1,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-163",
+      "v": "chino",
+      "km": 10.9,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-164",
+      "v": "kofu",
+      "km": 5.5,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-165",
+      "v": "kofu",
+      "km": 9.4,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-166",
+      "v": "kofu",
+      "km": 17.7,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-167",
+      "v": "kobuchizawa",
+      "km": 7.4,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-168",
+      "v": "otsuki",
+      "km": 13.0,
+      "minutes": 20,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-169",
+      "v": "hamamatsu",
+      "km": 44.2,
+      "minutes": 61,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-170",
+      "v": "kakegawa",
+      "km": 48.9,
+      "minutes": 67,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-171",
+      "v": "kakegawa",
+      "km": 47.7,
+      "minutes": 65,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-172",
+      "v": "hamamatsu",
+      "km": 40.2,
+      "minutes": 55,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-173",
+      "v": "toyohashi",
+      "km": 24.8,
+      "minutes": 35,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-174",
+      "v": "toyohashi",
+      "km": 15.7,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-175",
+      "v": "toyohashi",
+      "km": 31.6,
+      "minutes": 44,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-176",
+      "v": "toyohashi",
+      "km": 20.2,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-177",
+      "v": "shinaomori",
+      "km": 22.5,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-178",
+      "v": "karuizawa",
+      "km": 4.7,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-179",
+      "v": "ueda",
+      "km": 16.8,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-180",
+      "v": "takamatsu",
+      "km": 9.8,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-181",
+      "v": "anan",
+      "km": 4.5,
+      "minutes": 9,
+      "mode": "local",
+      "line": "四国旅客鉄道"
+    },
+    {
+      "u": "extra-st-182",
+      "v": "anan",
+      "km": 9.2,
+      "minutes": 15,
+      "mode": "local",
+      "line": "四国旅客鉄道"
+    },
+    {
+      "u": "extra-st-183",
+      "v": "anan",
+      "km": 14.2,
+      "minutes": 22,
+      "mode": "local",
+      "line": "四国旅客鉄道"
+    },
+    {
+      "u": "extra-st-184",
+      "v": "anan",
+      "km": 21.6,
+      "minutes": 31,
+      "mode": "local",
+      "line": "四国旅客鉄道"
+    },
+    {
+      "u": "extra-st-185",
+      "v": "tokushima",
+      "km": 6.5,
+      "minutes": 11,
+      "mode": "local",
+      "line": "四国旅客鉄道"
+    },
+    {
+      "u": "extra-st-186",
+      "v": "gomen",
+      "km": 13.8,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-187",
+      "v": "gomen",
+      "km": 26.8,
+      "minutes": 38,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-188",
+      "v": "gomen",
+      "km": 31.3,
+      "minutes": 44,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-189",
+      "v": "gomen",
+      "km": 20.4,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-190",
+      "v": "gomen",
+      "km": 6.5,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-191",
+      "v": "matsumoto",
+      "km": 19.8,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-192",
+      "v": "ichinoseki",
+      "km": 25.1,
+      "minutes": 36,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-193",
+      "v": "matsuyama",
+      "km": 13.3,
+      "minutes": 20,
+      "mode": "local",
+      "line": "伊予鉄道"
+    },
+    {
+      "u": "extra-st-194",
+      "v": "matsuyama",
+      "km": 10.7,
+      "minutes": 17,
+      "mode": "local",
+      "line": "伊予鉄道"
+    },
+    {
+      "u": "extra-st-195",
+      "v": "matsuyama",
+      "km": 5.9,
+      "minutes": 11,
+      "mode": "local",
+      "line": "伊予鉄道"
+    },
+    {
+      "u": "extra-st-196",
+      "v": "tsu",
+      "km": 13.0,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-197",
+      "v": "tsu",
+      "km": 6.8,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-198",
+      "v": "yokkaichi",
+      "km": 16.0,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-199",
+      "v": "mikawaanjo",
+      "km": 12.3,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-200",
+      "v": "matsusaka",
+      "km": 4.9,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-201",
+      "v": "matsusaka",
+      "km": 25.1,
+      "minutes": 36,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-202",
+      "v": "tsu",
+      "km": 13.6,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-203",
+      "v": "matsusaka",
+      "km": 30.2,
+      "minutes": 42,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-204",
+      "v": "matsusaka",
+      "km": 28.8,
+      "minutes": 41,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-205",
+      "v": "tsu",
+      "km": 18.0,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-206",
+      "v": "iseshi",
+      "km": 10.1,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-207",
+      "v": "iseshi",
+      "km": 4.5,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-208",
+      "v": "iseshi",
+      "km": 14.9,
+      "minutes": 22,
+      "mode": "local",
+      "line": "JR東海"
+    },
+    {
+      "u": "extra-st-209",
+      "v": "iseshi",
+      "km": 8.5,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-210",
+      "v": "iseshi",
+      "km": 12.6,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-211",
+      "v": "owase",
+      "km": 10.0,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-212",
+      "v": "owase",
+      "km": 24.8,
+      "minutes": 35,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-213",
+      "v": "tsu",
+      "km": 17.1,
+      "minutes": 25,
+      "mode": "local",
+      "line": "東海旅客鉄道"
+    },
+    {
+      "u": "extra-st-214",
+      "v": "kumanoshi",
+      "km": 5.3,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-215",
+      "v": "matsusaka",
+      "km": 10.1,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-216",
+      "v": "matsusaka",
+      "km": 36.2,
+      "minutes": 50,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-217",
+      "v": "kumanoshi",
+      "km": 11.5,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-218",
+      "v": "shingu",
+      "km": 12.0,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-219",
+      "v": "matsusaka",
+      "km": 22.5,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-220",
+      "v": "owase",
+      "km": 38.3,
+      "minutes": 53,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-221",
+      "v": "shingu",
+      "km": 5.7,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-222",
+      "v": "matsusaka",
+      "km": 18.2,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-223",
+      "v": "kumanoshi",
+      "km": 7.8,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-224",
+      "v": "owase",
+      "km": 6.6,
+      "minutes": 12,
+      "mode": "local",
+      "line": "JR 東海旅客鉄道"
+    },
+    {
+      "u": "extra-st-225",
+      "v": "owase",
+      "km": 16.3,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-226",
+      "v": "owase",
+      "km": 13.9,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-227",
+      "v": "owase",
+      "km": 33.6,
+      "minutes": 47,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-228",
+      "v": "matsusaka",
+      "km": 28.5,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-229",
+      "v": "takayama",
+      "km": 12.3,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-230",
+      "v": "takayama",
+      "km": 19.3,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-231",
+      "v": "takayama",
+      "km": 17.4,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-232",
+      "v": "tsu",
+      "km": 11.4,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-233",
+      "v": "takayama",
+      "km": 28.1,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-234",
+      "v": "takayama",
+      "km": 26.4,
+      "minutes": 37,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-235",
+      "v": "takayama",
+      "km": 5.4,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-236",
+      "v": "takayama",
+      "km": 10.3,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-237",
+      "v": "tajimi",
+      "km": 33.9,
+      "minutes": 47,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-238",
+      "v": "takayama",
+      "km": 25.8,
+      "minutes": 37,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-239",
+      "v": "tajimi",
+      "km": 18.5,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-240",
+      "v": "tajimi",
+      "km": 24.7,
+      "minutes": 35,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-241",
+      "v": "kofu",
+      "km": 14.3,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-242",
+      "v": "tajimi",
+      "km": 28.0,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-243",
+      "v": "tajimi",
+      "km": 21.6,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-244",
+      "v": "yokkaichi",
+      "km": 5.2,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-245",
+      "v": "nagoya",
+      "km": 14.0,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-246",
+      "v": "nagoya",
+      "km": 4.4,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-247",
+      "v": "nagoya",
+      "km": 8.4,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-248",
+      "v": "yokkaichi",
+      "km": 7.9,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-249",
+      "v": "tsu",
+      "km": 18.3,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-250",
+      "v": "yokkaichi",
+      "km": 14.8,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-251",
+      "v": "shizuoka",
+      "km": 12.6,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-252",
+      "v": "yokkaichi",
+      "km": 11.3,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-253",
+      "v": "beppu",
+      "km": 12.8,
+      "minutes": 20,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-254",
+      "v": "beppu",
+      "km": 4.6,
+      "minutes": 9,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-255",
+      "v": "beppu",
+      "km": 16.5,
+      "minutes": 25,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-256",
+      "v": "beppu",
+      "km": 23.0,
+      "minutes": 33,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-257",
+      "v": "miyazaki",
+      "km": 32.9,
+      "minutes": 46,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-258",
+      "v": "miyazaki",
+      "km": 27.9,
+      "minutes": 39,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-259",
+      "v": "miyazaki",
+      "km": 11.5,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-260",
+      "v": "miyakonojo",
+      "km": 36.6,
+      "minutes": 51,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-261",
+      "v": "miyazaki",
+      "km": 16.2,
+      "minutes": 24,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-262",
+      "v": "miyazaki",
+      "km": 21.7,
+      "minutes": 31,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-263",
+      "v": "yukuhashi",
+      "km": 6.2,
+      "minutes": 11,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-264",
+      "v": "miyakonojo",
+      "km": 20.8,
+      "minutes": 30,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-265",
+      "v": "miyazaki",
+      "km": 6.2,
+      "minutes": 11,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-266",
+      "v": "kagoshimachuo",
+      "km": 24.4,
+      "minutes": 35,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-267",
+      "v": "kirishimajingu",
+      "km": 17.9,
+      "minutes": 26,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-268",
+      "v": "miyazaki",
+      "km": 18.1,
+      "minutes": 27,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-269",
+      "v": "miyazaki",
+      "km": 14.2,
+      "minutes": 22,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-270",
+      "v": "kagoshimachuo",
+      "km": 18.2,
+      "minutes": 27,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-271",
+      "v": "oita",
+      "km": 6.2,
+      "minutes": 11,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-272",
+      "v": "aso",
+      "km": 20.9,
+      "minutes": 30,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-273",
+      "v": "ibusuki",
+      "km": 23.2,
+      "minutes": 33,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-274",
+      "v": "ibusuki",
+      "km": 17.6,
+      "minutes": 26,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-275",
+      "v": "kagoshimachuo",
+      "km": 12.0,
+      "minutes": 19,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-276",
+      "v": "ibusuki",
+      "km": 24.7,
+      "minutes": 35,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-277",
+      "v": "ibusuki",
+      "km": 12.2,
+      "minutes": 19,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-278",
+      "v": "ibusuki",
+      "km": 10.6,
+      "minutes": 17,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-279",
+      "v": "ibusuki",
+      "km": 15.1,
+      "minutes": 23,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-280",
+      "v": "ibusuki",
+      "km": 6.1,
+      "minutes": 11,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-281",
+      "v": "ibusuki",
+      "km": 17.6,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-282",
+      "v": "aso",
+      "km": 4.3,
+      "minutes": 9,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-283",
+      "v": "kagoshimachuo",
+      "km": 18.4,
+      "minutes": 27,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-284",
+      "v": "kagoshimachuo",
+      "km": 5.4,
+      "minutes": 10,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-285",
+      "v": "ibusuki",
+      "km": 29.0,
+      "minutes": 41,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-286",
+      "v": "aso",
+      "km": 10.4,
+      "minutes": 17,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-287",
+      "v": "aso",
+      "km": 15.3,
+      "minutes": 23,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-288",
+      "v": "shinyatsushiro",
+      "km": 23.2,
+      "minutes": 33,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-289",
+      "v": "yufuin",
+      "km": 17.4,
+      "minutes": 26,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-290",
+      "v": "yufuin",
+      "km": 12.1,
+      "minutes": 19,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-291",
+      "v": "yufuin",
+      "km": 20.5,
+      "minutes": 30,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-292",
+      "v": "ororio",
+      "km": 11.9,
+      "minutes": 19,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-293",
+      "v": "hakata",
+      "km": 29.1,
+      "minutes": 41,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-294",
+      "v": "hakata",
+      "km": 23.6,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-295",
+      "v": "hakata",
+      "km": 12.6,
+      "minutes": 19,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-296",
+      "v": "nishiakashi",
+      "km": 4.3,
+      "minutes": 9,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-297",
+      "v": "okayama",
+      "km": 12.3,
+      "minutes": 19,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-298",
+      "v": "kurashiki",
+      "km": 4.7,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-299",
+      "v": "higashihiroshima",
+      "km": 5.4,
+      "minutes": 10,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-300",
+      "v": "higashihiroshima",
+      "km": 15.7,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-301",
+      "v": "hakata",
+      "km": 8.0,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-302",
+      "v": "hakata",
+      "km": 7.6,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-303",
+      "v": "iwakuni",
+      "km": 11.3,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-304",
+      "v": "tokuyama",
+      "km": 7.7,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-305",
+      "v": "shiniwakuni",
+      "km": 16.1,
+      "minutes": 24,
+      "mode": "local",
+      "line": "JR西日本"
+    },
+    {
+      "u": "extra-st-306",
+      "v": "kokura",
+      "km": 22.3,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-307",
+      "v": "fukuchiyama",
+      "km": 6.8,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-308",
+      "v": "maizuru",
+      "km": 22.9,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-309",
+      "v": "kinosakionsen",
+      "km": 21.1,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-310",
+      "v": "toyooka",
+      "km": 11.0,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-311",
+      "v": "toyooka",
+      "km": 6.7,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-312",
+      "v": "kyoto",
+      "km": 35.8,
+      "minutes": 50,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-313",
+      "v": "kinosakionsen",
+      "km": 5.1,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-314",
+      "v": "maizuru",
+      "km": 36.8,
+      "minutes": 51,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-315",
+      "v": "fukuchiyama",
+      "km": 26.6,
+      "minutes": 38,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-316",
+      "v": "kinosakionsen",
+      "km": 14.6,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-317",
+      "v": "fukuchiyama",
+      "km": 9.9,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-318",
+      "v": "kyoto",
+      "km": 17.7,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-319",
+      "v": "fukuchiyama",
+      "km": 13.7,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-320",
+      "v": "kyoto",
+      "km": 34.5,
+      "minutes": 48,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-321",
+      "v": "kinosakionsen",
+      "km": 7.2,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-322",
+      "v": "fukuchiyama",
+      "km": 21.7,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-323",
+      "v": "maizuru",
+      "km": 32.8,
+      "minutes": 46,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-324",
+      "v": "kyoto",
+      "km": 14.1,
+      "minutes": 21,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-325",
+      "v": "kinosakionsen",
+      "km": 26.5,
+      "minutes": 38,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-326",
+      "v": "tottori",
+      "km": 16.3,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-327",
+      "v": "tottori",
+      "km": 19.5,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-328",
+      "v": "tottori",
+      "km": 9.8,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-329",
+      "v": "tottori",
+      "km": 20.8,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-330",
+      "v": "tottori",
+      "km": 10.7,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-331",
+      "v": "tottori",
+      "km": 28.6,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-332",
+      "v": "kurayoshi",
+      "km": 18.2,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-333",
+      "v": "tottori",
+      "km": 5.2,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-334",
+      "v": "yonago",
+      "km": 8.6,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-335",
+      "v": "izumoshi",
+      "km": 7.7,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-336",
+      "v": "izumoshi",
+      "km": 13.2,
+      "minutes": 20,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-337",
+      "v": "izumoshi",
+      "km": 18.1,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-338",
+      "v": "izumoshi",
+      "km": 17.3,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-339",
+      "v": "yonago",
+      "km": 14.4,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-340",
+      "v": "matsue",
+      "km": 13.7,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-341",
+      "v": "matsue",
+      "km": 7.6,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-342",
+      "v": "oda",
+      "km": 15.1,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-343",
+      "v": "izumoshi",
+      "km": 6.5,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-344",
+      "v": "oda",
+      "km": 7.1,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-345",
+      "v": "hagi",
+      "km": 13.7,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-346",
+      "v": "hagi",
+      "km": 20.5,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-347",
+      "v": "kokura",
+      "km": 19.1,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-348",
+      "v": "kokura",
+      "km": 29.2,
+      "minutes": 41,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-349",
+      "v": "hagi",
+      "km": 30.6,
+      "minutes": 43,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-350",
+      "v": "hagi",
+      "km": 45.2,
+      "minutes": 62,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-351",
+      "v": "shinshimonoseki",
+      "km": 44.8,
+      "minutes": 61,
+      "mode": "local",
+      "line": "JR 西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-352",
+      "v": "shinshimonoseki",
+      "km": 22.3,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-353",
+      "v": "shinshimonoseki",
+      "km": 37.6,
+      "minutes": 52,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-354",
+      "v": "hagi",
+      "km": 24.0,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-355",
+      "v": "shinshimonoseki",
+      "km": 27.6,
+      "minutes": 39,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-356",
+      "v": "asa",
+      "km": 46.3,
+      "minutes": 63,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-357",
+      "v": "hagi",
+      "km": 39.9,
+      "minutes": 55,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-358",
+      "v": "shinshimonoseki",
+      "km": 33.6,
+      "minutes": 47,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-359",
+      "v": "niimi",
+      "km": 15.0,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-360",
+      "v": "niimi",
+      "km": 23.4,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-361",
+      "v": "niimi",
+      "km": 9.8,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-362",
+      "v": "niimi",
+      "km": 25.9,
+      "minutes": 37,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-363",
+      "v": "higashihiroshima",
+      "km": 27.2,
+      "minutes": 38,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-364",
+      "v": "hiroshima",
+      "km": 18.8,
+      "minutes": 28,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-365",
+      "v": "higashihiroshima",
+      "km": 22.6,
+      "minutes": 32,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-366",
+      "v": "miyoshi",
+      "km": 29.2,
+      "minutes": 41,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-367",
+      "v": "hiroshima",
+      "km": 8.3,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-368",
+      "v": "shiniwakuni",
+      "km": 13.7,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-369",
+      "v": "tokuyama",
+      "km": 19.1,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-370",
+      "v": "tokuyama",
+      "km": 15.0,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-371",
+      "v": "tokuyama",
+      "km": 9.7,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-372",
+      "v": "asa",
+      "km": 19.8,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-373",
+      "v": "asa",
+      "km": 14.9,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-374",
+      "v": "asa",
+      "km": 25.4,
+      "minutes": 36,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-375",
+      "v": "hagi",
+      "km": 28.7,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-376",
+      "v": "tsuwano",
+      "km": 20.8,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-377",
+      "v": "yamaguchi",
+      "km": 8.6,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-378",
+      "v": "yamaguchi",
+      "km": 17.0,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-379",
+      "v": "hagi",
+      "km": 24.5,
+      "minutes": 35,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-380",
+      "v": "shinyokohama",
+      "km": 12.1,
+      "minutes": 19,
+      "mode": "local",
+      "line": "東京急行電鉄"
+    },
+    {
+      "u": "extra-st-381",
+      "v": "shinyokohama",
+      "km": 11.8,
+      "minutes": 18,
+      "mode": "local",
+      "line": "東京急行電鉄"
+    },
+    {
+      "u": "extra-st-382",
+      "v": "shinyokohama",
+      "km": 10.1,
+      "minutes": 16,
+      "mode": "local",
+      "line": "東急電鉄"
+    },
+    {
+      "u": "extra-st-383",
+      "v": "niimi",
+      "km": 10.9,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-384",
+      "v": "niimi",
+      "km": 6.4,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-385",
+      "v": "niimi",
+      "km": 9.7,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-386",
+      "v": "izumoshi",
+      "km": 35.9,
+      "minutes": 50,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-387",
+      "v": "matsue",
+      "km": 28.1,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-388",
+      "v": "izumoshi",
+      "km": 32.7,
+      "minutes": 46,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-389",
+      "v": "matsue",
+      "km": 39.0,
+      "minutes": 54,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-390",
+      "v": "izumoshi",
+      "km": 20.6,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-391",
+      "v": "matsue",
+      "km": 34.9,
+      "minutes": 49,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-392",
+      "v": "izumoshi",
+      "km": 22.6,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-393",
+      "v": "niimi",
+      "km": 40.5,
+      "minutes": 56,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-394",
+      "v": "fukuyama",
+      "km": 10.4,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-395",
+      "v": "fukuyama",
+      "km": 16.8,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-396",
+      "v": "fukuyama",
+      "km": 8.7,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-397",
+      "v": "fukuyama",
+      "km": 4.4,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-398",
+      "v": "shinonomichi",
+      "km": 16.6,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-399",
+      "v": "shinonomichi",
+      "km": 21.5,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-400",
+      "v": "yonago",
+      "km": 15.3,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-401",
+      "v": "yonago",
+      "km": 8.0,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-402",
+      "v": "yonago",
+      "km": 19.9,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-403",
+      "v": "himeji",
+      "km": 10.6,
+      "minutes": 17,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-404",
+      "v": "tsuyama",
+      "km": 21.6,
+      "minutes": 31,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-405",
+      "v": "aioi",
+      "km": 28.1,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-406",
+      "v": "tsuyama",
+      "km": 30.0,
+      "minutes": 42,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-407",
+      "v": "tsuyama",
+      "km": 7.6,
+      "minutes": 13,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-408",
+      "v": "tsuyama",
+      "km": 4.8,
+      "minutes": 9,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-409",
+      "v": "tsuyama",
+      "km": 13.4,
+      "minutes": 20,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-410",
+      "v": "aioi",
+      "km": 10.8,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-411",
+      "v": "niimi",
+      "km": 8.0,
+      "minutes": 13,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-412",
+      "v": "tsuyama",
+      "km": 10.5,
+      "minutes": 17,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-413",
+      "v": "tsuyama",
+      "km": 20.0,
+      "minutes": 29,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-414",
+      "v": "niimi",
+      "km": 13.5,
+      "minutes": 21,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-415",
+      "v": "tsuyama",
+      "km": 9.1,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-416",
+      "v": "okayama",
+      "km": 17.1,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-417",
+      "v": "okayama",
+      "km": 8.6,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-418",
+      "v": "tsuyama",
+      "km": 22.9,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-419",
+      "v": "tsuyama",
+      "km": 18.4,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-420",
+      "v": "tsuyama",
+      "km": 27.4,
+      "minutes": 39,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-421",
+      "v": "tottori",
+      "km": 24.8,
+      "minutes": 35,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-422",
+      "v": "tottori",
+      "km": 5.1,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-423",
+      "v": "tottori",
+      "km": 19.0,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-424",
+      "v": "tsuyama",
+      "km": 34.6,
+      "minutes": 48,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-425",
+      "v": "tottori",
+      "km": 13.0,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-426",
+      "v": "tsuyama",
+      "km": 23.4,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-427",
+      "v": "tsuyama",
+      "km": 12.0,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-428",
+      "v": "tsuyama",
+      "km": 16.8,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-429",
+      "v": "tottori",
+      "km": 9.6,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-430",
+      "v": "tsuyama",
+      "km": 8.0,
+      "minutes": 13,
+      "mode": "local",
+      "line": "日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-431",
+      "v": "fukuchiyama",
+      "km": 36.8,
+      "minutes": 51,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-432",
+      "v": "fukuchiyama",
+      "km": 34.3,
+      "minutes": 48,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-433",
+      "v": "himeji",
+      "km": 8.9,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-434",
+      "v": "himeji",
+      "km": 36.7,
+      "minutes": 51,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-435",
+      "v": "himeji",
+      "km": 33.3,
+      "minutes": 46,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-436",
+      "v": "fukuchiyama",
+      "km": 39.7,
+      "minutes": 55,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-437",
+      "v": "fukuchiyama",
+      "km": 33.9,
+      "minutes": 47,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-438",
+      "v": "nishiakashi",
+      "km": 19.2,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-439",
+      "v": "himeji",
+      "km": 26.4,
+      "minutes": 37,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-440",
+      "v": "nishiakashi",
+      "km": 23.2,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-441",
+      "v": "kansaiairport-st",
+      "km": 11.4,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-442",
+      "v": "nagahama",
+      "km": 25.9,
+      "minutes": 37,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-443",
+      "v": "kusatsu",
+      "km": 18.2,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-444",
+      "v": "komatsu",
+      "km": 6.8,
+      "minutes": 12,
+      "mode": "local",
+      "line": "IRいしかわ鉄道"
+    },
+    {
+      "u": "extra-st-445",
+      "v": "echizentakefu",
+      "km": 9.5,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-446",
+      "v": "kagaonsen",
+      "km": 11.3,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-447",
+      "v": "fukui",
+      "km": 7.0,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-448",
+      "v": "nagahama",
+      "km": 13.0,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-449",
+      "v": "echizentakefu",
+      "km": 5.9,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-450",
+      "v": "nara",
+      "km": 7.5,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-451",
+      "v": "wakayama",
+      "km": 27.2,
+      "minutes": 38,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-452",
+      "v": "wakayama",
+      "km": 17.6,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-453",
+      "v": "wakayama",
+      "km": 21.1,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-454",
+      "v": "wakayama",
+      "km": 6.0,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-455",
+      "v": "wakayama",
+      "km": 10.9,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-456",
+      "v": "kashihara",
+      "km": 31.3,
+      "minutes": 44,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-457",
+      "v": "kashihara",
+      "km": 35.8,
+      "minutes": 50,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-458",
+      "v": "wakayama",
+      "km": 13.6,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-459",
+      "v": "kansaiairport-st",
+      "km": 21.4,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-460",
+      "v": "kansaiairport-st",
+      "km": 16.0,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-461",
+      "v": "wakayama",
+      "km": 7.9,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-462",
+      "v": "kansaiairport-st",
+      "km": 10.9,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-463",
+      "v": "wakayama",
+      "km": 4.4,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-464",
+      "v": "kansaiairport-st",
+      "km": 15.1,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-465",
+      "v": "kashihara",
+      "km": 15.1,
+      "minutes": 23,
+      "mode": "local",
+      "line": "JR西日本"
+    },
+    {
+      "u": "extra-st-466",
+      "v": "nara",
+      "km": 16.7,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-467",
+      "v": "tsu",
+      "km": 24.0,
+      "minutes": 34,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-468",
+      "v": "tsu",
+      "km": 20.2,
+      "minutes": 29,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-469",
+      "v": "nara",
+      "km": 25.4,
+      "minutes": 36,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-470",
+      "v": "kusatsu",
+      "km": 36.5,
+      "minutes": 51,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-471",
+      "v": "kusatsu",
+      "km": 37.2,
+      "minutes": 52,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-472",
+      "v": "tennoji",
+      "km": 8.5,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-473",
+      "v": "fukui",
+      "km": 28.1,
+      "minutes": 40,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-474",
+      "v": "fukui",
+      "km": 6.4,
+      "minutes": 11,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-475",
+      "v": "fukui",
+      "km": 15.2,
+      "minutes": 23,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-476",
+      "v": "fukui",
+      "km": 10.4,
+      "minutes": 17,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-477",
+      "v": "fukui",
+      "km": 22.1,
+      "minutes": 32,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-478",
+      "v": "toyama",
+      "km": 7.7,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-479",
+      "v": "toyama",
+      "km": 23.5,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-480",
+      "v": "toyama",
+      "km": 15.8,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-481",
+      "v": "toyama",
+      "km": 19.0,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-482",
+      "v": "toyama",
+      "km": 12.7,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-483",
+      "v": "hakuba",
+      "km": 15.5,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-484",
+      "v": "itoigawa",
+      "km": 21.2,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-485",
+      "v": "hakuba",
+      "km": 20.2,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-486",
+      "v": "kanazawa",
+      "km": 24.2,
+      "minutes": 35,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-487",
+      "v": "shintakaoka",
+      "km": 30.7,
+      "minutes": 43,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-488",
+      "v": "kanazawa",
+      "km": 17.5,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-489",
+      "v": "shintakaoka",
+      "km": 30.2,
+      "minutes": 42,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-490",
+      "v": "shintakaoka",
+      "km": 10.2,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-491",
+      "v": "shintakaoka",
+      "km": 16.8,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-492",
+      "v": "otsu",
+      "km": 5.0,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-493",
+      "v": "shinosaka",
+      "km": 20.7,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-494",
+      "v": "shinosaka",
+      "km": 11.3,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-495",
+      "v": "osaka",
+      "km": 9.0,
+      "minutes": 15,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-496",
+      "v": "osaka",
+      "km": 9.6,
+      "minutes": 16,
+      "mode": "local",
+      "line": "JR"
+    },
+    {
+      "u": "extra-st-497",
+      "v": "chikugofunagoya",
+      "km": 7.9,
+      "minutes": 13,
+      "mode": "local",
+      "line": "西日本鉄道"
+    },
+    {
+      "u": "extra-st-498",
+      "v": "hakata",
+      "km": 17.0,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-499",
+      "v": "mito",
+      "km": 42.2,
+      "minutes": 58,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-500",
+      "v": "kurobeunazukionsen",
+      "km": 24.3,
+      "minutes": 35,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-501",
+      "v": "hakuba",
+      "km": 23.4,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-502",
+      "v": "kurobeunazukionsen",
+      "km": 19.7,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-503",
+      "v": "kurobeunazukionsen",
+      "km": 15.4,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-504",
+      "v": "toyama",
+      "km": 15.7,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-505",
+      "v": "kurobeunazukionsen",
+      "km": 9.7,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-506",
+      "v": "toyama",
+      "km": 13.4,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-507",
+      "v": "kurobeunazukionsen",
+      "km": 4.4,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-508",
+      "v": "kurobeunazukionsen",
+      "km": 11.8,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-509",
+      "v": "kurobeunazukionsen",
+      "km": 18.4,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-510",
+      "v": "kurobeunazukionsen",
+      "km": 6.3,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-511",
+      "v": "toyama",
+      "km": 13.1,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-512",
+      "v": "toyama",
+      "km": 4.3,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-513",
+      "v": "toyama",
+      "km": 13.6,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-514",
+      "v": "toyama",
+      "km": 26.3,
+      "minutes": 37,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-515",
+      "v": "toyama",
+      "km": 21.0,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-516",
+      "v": "aso",
+      "km": 39.7,
+      "minutes": 55,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-517",
+      "v": "gifu",
+      "km": 10.7,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-518",
+      "v": "gifu",
+      "km": 14.3,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-519",
+      "v": "gifu",
+      "km": 18.8,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-520",
+      "v": "gifu",
+      "km": 10.0,
+      "minutes": 16,
+      "mode": "local",
+      "line": "樽見鉄道"
+    },
+    {
+      "u": "extra-st-521",
+      "v": "gifu",
+      "km": 25.0,
+      "minutes": 36,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-522",
+      "v": "gifu",
+      "km": 34.4,
+      "minutes": 48,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-523",
+      "v": "gifu",
+      "km": 29.7,
+      "minutes": 42,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-524",
+      "v": "shinkurashiki",
+      "km": 8.3,
+      "minutes": 14,
+      "mode": "local",
+      "line": "水島臨海鉄道"
+    },
+    {
+      "u": "extra-st-525",
+      "v": "kumamoto",
+      "km": 10.7,
+      "minutes": 17,
+      "mode": "local",
+      "line": "熊本電気鉄道"
+    },
+    {
+      "u": "extra-st-526",
+      "v": "kumamoto",
+      "km": 4.9,
+      "minutes": 9,
+      "mode": "local",
+      "line": "熊本電気鉄道"
+    },
+    {
+      "u": "extra-st-527",
+      "v": "shinyokohama",
+      "km": 5.6,
+      "minutes": 10,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-528",
+      "v": "hachioji",
+      "km": 6.7,
+      "minutes": 12,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-529",
+      "v": "kansaiairport-st",
+      "km": 11.4,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-530",
+      "v": "wakayama",
+      "km": 7.8,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-531",
+      "v": "kashihara",
+      "km": 25.9,
+      "minutes": 37,
+      "mode": "local",
+      "line": "Nankai;Kintetsu"
+    },
+    {
+      "u": "extra-st-532",
+      "v": "tennoji",
+      "km": 14.2,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-533",
+      "v": "tennoji",
+      "km": 4.8,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-534",
+      "v": "tachikawa",
+      "km": 9.9,
+      "minutes": 16,
+      "mode": "local",
+      "line": "京王電鉄"
+    },
+    {
+      "u": "extra-st-535",
+      "v": "tachikawa",
+      "km": 15.7,
+      "minutes": 23,
+      "mode": "local",
+      "line": "京王電鉄"
+    },
+    {
+      "u": "extra-st-536",
+      "v": "tachikawa",
+      "km": 4.7,
+      "minutes": 9,
+      "mode": "local",
+      "line": "多摩都市モノレール"
+    },
+    {
+      "u": "extra-st-537",
+      "v": "tachikawa",
+      "km": 5.0,
+      "minutes": 10,
+      "mode": "local",
+      "line": "多摩都市モノレール"
+    },
+    {
+      "u": "extra-st-538",
+      "v": "hachioji",
+      "km": 9.6,
+      "minutes": 16,
+      "mode": "local",
+      "line": "小田急電鉄"
+    },
+    {
+      "u": "extra-st-539",
+      "v": "kamakura",
+      "km": 10.0,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-540",
+      "v": "tachikawa",
+      "km": 17.3,
+      "minutes": 26,
+      "mode": "local",
+      "line": "小田急電鉄"
+    },
+    {
+      "u": "extra-st-541",
+      "v": "tachikawa",
+      "km": 16.5,
+      "minutes": 25,
+      "mode": "local",
+      "line": "小田急電鉄"
+    },
+    {
+      "u": "extra-st-542",
+      "v": "hadano",
+      "km": 17.9,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-543",
+      "v": "shibuya",
+      "km": 5.2,
+      "minutes": 10,
+      "mode": "local",
+      "line": "小田急電鉄"
+    },
+    {
+      "u": "extra-st-544",
+      "v": "shibuya",
+      "km": 10.3,
+      "minutes": 16,
+      "mode": "local",
+      "line": "小田急電鉄"
+    },
+    {
+      "u": "extra-st-545",
+      "v": "hadano",
+      "km": 10.3,
+      "minutes": 16,
+      "mode": "local",
+      "line": "小田急電鉄"
+    },
+    {
+      "u": "extra-st-546",
+      "v": "shinyokohama",
+      "km": 24.3,
+      "minutes": 35,
+      "mode": "local",
+      "line": "小田急電鉄"
+    },
+    {
+      "u": "extra-st-547",
+      "v": "hachioji",
+      "km": 5.4,
+      "minutes": 10,
+      "mode": "local",
+      "line": "京王電鉄"
+    },
+    {
+      "u": "extra-st-548",
+      "v": "hachioji",
+      "km": 13.5,
+      "minutes": 21,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-549",
+      "v": "kamakura",
+      "km": 17.4,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-550",
+      "v": "hadano",
+      "km": 17.8,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-551",
+      "v": "hachioji",
+      "km": 19.2,
+      "minutes": 28,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-552",
+      "v": "yokkaichi",
+      "km": 13.3,
+      "minutes": 20,
+      "mode": "local",
+      "line": "三岐鉄道"
+    },
+    {
+      "u": "extra-st-553",
+      "v": "yokkaichi",
+      "km": 21.5,
+      "minutes": 31,
+      "mode": "local",
+      "line": "三岐鉄道"
+    },
+    {
+      "u": "extra-st-554",
+      "v": "yokkaichi",
+      "km": 15.2,
+      "minutes": 23,
+      "mode": "local",
+      "line": "三岐鉄道"
+    },
+    {
+      "u": "extra-st-555",
+      "v": "toyohashi",
+      "km": 22.5,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-556",
+      "v": "kumagaya",
+      "km": 21.6,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-557",
+      "v": "ome",
+      "km": 10.1,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-558",
+      "v": "honjowaseda",
+      "km": 16.7,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-559",
+      "v": "honjowaseda",
+      "km": 9.1,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-560",
+      "v": "kumagaya",
+      "km": 19.6,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-561",
+      "v": "ome",
+      "km": 21.1,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-562",
+      "v": "honjowaseda",
+      "km": 6.1,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-563",
+      "v": "ome",
+      "km": 8.2,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-564",
+      "v": "tachikawa",
+      "km": 5.2,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-565",
+      "v": "omiya",
+      "km": 18.7,
+      "minutes": 27,
+      "mode": "local",
+      "line": "東武鉄道"
+    },
+    {
+      "u": "extra-st-566",
+      "v": "ueno",
+      "km": 13.8,
+      "minutes": 21,
+      "mode": "local",
+      "line": "東武鉄道"
+    },
+    {
+      "u": "extra-st-567",
+      "v": "omiya",
+      "km": 19.6,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-568",
+      "v": "ueno",
+      "km": 5.6,
+      "minutes": 10,
+      "mode": "local",
+      "line": "東武鉄道"
+    },
+    {
+      "u": "extra-st-569",
+      "v": "matsusaka",
+      "km": 6.5,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-570",
+      "v": "iseshi",
+      "km": 9.3,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-571",
+      "v": "izumoshi",
+      "km": 8.8,
+      "minutes": 14,
+      "mode": "local",
+      "line": "一畑電車"
+    },
+    {
+      "u": "extra-st-572",
+      "v": "shintakaoka",
+      "km": 12.7,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-573",
+      "v": "shinosaka",
+      "km": 15.8,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-574",
+      "v": "kyoto",
+      "km": 7.0,
+      "minutes": 12,
+      "mode": "local",
+      "line": "阪急電鉄"
+    },
+    {
+      "u": "extra-st-575",
+      "v": "otsu",
+      "km": 10.5,
+      "minutes": 17,
+      "mode": "local",
+      "line": "叡山電鉄"
+    },
+    {
+      "u": "extra-st-576",
+      "v": "kyoto",
+      "km": 6.3,
+      "minutes": 11,
+      "mode": "local",
+      "line": "叡山電鉄"
+    },
+    {
+      "u": "extra-st-577",
+      "v": "kyoto",
+      "km": 11.9,
+      "minutes": 19,
+      "mode": "local",
+      "line": "叡山電鉄"
+    },
+    {
+      "u": "extra-st-578",
+      "v": "kyoto",
+      "km": 15.2,
+      "minutes": 23,
+      "mode": "local",
+      "line": "京阪電気鉄道"
+    },
+    {
+      "u": "extra-st-579",
+      "v": "kyoto",
+      "km": 21.9,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-580",
+      "v": "kyoto",
+      "km": 7.1,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-581",
+      "v": "kyoto",
+      "km": 14.3,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-582",
+      "v": "kyoto",
+      "km": 19.8,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-583",
+      "v": "nara",
+      "km": 17.9,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-584",
+      "v": "tennoji",
+      "km": 14.2,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-585",
+      "v": "nara",
+      "km": 15.4,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-586",
+      "v": "nara",
+      "km": 19.5,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-587",
+      "v": "shinosaka",
+      "km": 20.5,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-588",
+      "v": "fukuyama",
+      "km": 14.9,
+      "minutes": 22,
+      "mode": "local",
+      "line": "井原鉄道"
+    },
+    {
+      "u": "extra-st-589",
+      "v": "shinkurashiki",
+      "km": 19.5,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-590",
+      "v": "shinkurashiki",
+      "km": 9.6,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-591",
+      "v": "shinkurashiki",
+      "km": 7.9,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-592",
+      "v": "kurashiki",
+      "km": 7.0,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-593",
+      "v": "otsu",
+      "km": 4.8,
+      "minutes": 9,
+      "mode": "local",
+      "line": "京阪電気鉄道"
+    },
+    {
+      "u": "extra-st-594",
+      "v": "shinosaka",
+      "km": 18.7,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-595",
+      "v": "shinosaka",
+      "km": 6.3,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-596",
+      "v": "osaka",
+      "km": 5.8,
+      "minutes": 11,
+      "mode": "local",
+      "line": "阪神電気鉄道"
+    },
+    {
+      "u": "extra-st-597",
+      "v": "tennoji",
+      "km": 9.5,
+      "minutes": 15,
+      "mode": "local",
+      "line": "大阪市高速電気軌道"
+    },
+    {
+      "u": "extra-st-598",
+      "v": "kansaiairport-st",
+      "km": 24.0,
+      "minutes": 34,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-599",
+      "v": "tennoji",
+      "km": 22.1,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-600",
+      "v": "shinosaka",
+      "km": 16.2,
+      "minutes": 24,
+      "mode": "local",
+      "line": "阪急電鉄"
+    },
+    {
+      "u": "extra-st-601",
+      "v": "shinosaka",
+      "km": 18.1,
+      "minutes": 27,
+      "mode": "local",
+      "line": "阪急電鉄"
+    },
+    {
+      "u": "extra-st-602",
+      "v": "tennoji",
+      "km": 5.1,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-603",
+      "v": "osaka",
+      "km": 4.3,
+      "minutes": 9,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-604",
+      "v": "kanazawa",
+      "km": 11.3,
+      "minutes": 18,
+      "mode": "local",
+      "line": "北陸鉄道"
+    },
+    {
+      "u": "extra-st-605",
+      "v": "kanazawa",
+      "km": 6.3,
+      "minutes": 11,
+      "mode": "local",
+      "line": "北陸鉄道"
+    },
+    {
+      "u": "extra-st-606",
+      "v": "aioi",
+      "km": 19.3,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-607",
+      "v": "jomokogen",
+      "km": 20.0,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-608",
+      "v": "jomokogen",
+      "km": 27.4,
+      "minutes": 39,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-609",
+      "v": "karuizawa",
+      "km": 28.7,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-610",
+      "v": "karuizawa",
+      "km": 25.9,
+      "minutes": 37,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-611",
+      "v": "karuizawa",
+      "km": 28.0,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-612",
+      "v": "jomokogen",
+      "km": 29.5,
+      "minutes": 41,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-613",
+      "v": "karuizawa",
+      "km": 30.7,
+      "minutes": 43,
+      "mode": "local",
+      "line": "東吾妻町役場 まちづくり推進課"
+    },
+    {
+      "u": "extra-st-614",
+      "v": "himeji",
+      "km": 21.0,
+      "minutes": 30,
+      "mode": "local",
+      "line": "北条鉄道"
+    },
+    {
+      "u": "extra-st-615",
+      "v": "himeji",
+      "km": 19.5,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-616",
+      "v": "himeji",
+      "km": 17.7,
+      "minutes": 26,
+      "mode": "local",
+      "line": "北条鉄道"
+    },
+    {
+      "u": "extra-st-617",
+      "v": "urasa",
+      "km": 17.1,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-618",
+      "v": "urasa",
+      "km": 10.8,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-619",
+      "v": "naoezsu",
+      "km": 13.4,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-620",
+      "v": "urasa",
+      "km": 33.7,
+      "minutes": 47,
+      "mode": "local",
+      "line": "北越急行"
+    },
+    {
+      "u": "extra-st-621",
+      "v": "naoezsu",
+      "km": 19.2,
+      "minutes": 28,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-622",
+      "v": "wakayama",
+      "km": 12.6,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-623",
+      "v": "aso",
+      "km": 14.6,
+      "minutes": 22,
+      "mode": "local",
+      "line": "南阿蘇鉄道"
+    },
+    {
+      "u": "extra-st-624",
+      "v": "aso",
+      "km": 14.2,
+      "minutes": 22,
+      "mode": "local",
+      "line": "南阿蘇鉄道"
+    },
+    {
+      "u": "extra-st-625",
+      "v": "aso",
+      "km": 15.5,
+      "minutes": 23,
+      "mode": "local",
+      "line": "南阿蘇鉄道"
+    },
+    {
+      "u": "extra-st-626",
+      "v": "aso",
+      "km": 16.6,
+      "minutes": 25,
+      "mode": "local",
+      "line": "南阿蘇鉄道"
+    },
+    {
+      "u": "extra-st-627",
+      "v": "omiya",
+      "km": 12.6,
+      "minutes": 19,
+      "mode": "local",
+      "line": "埼玉新都市交通"
+    },
+    {
+      "u": "extra-st-628",
+      "v": "anan",
+      "km": 27.6,
+      "minutes": 39,
+      "mode": "local",
+      "line": "四国旅客鉄道"
+    },
+    {
+      "u": "extra-st-629",
+      "v": "hamamatsu",
+      "km": 16.8,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-630",
+      "v": "toyohashi",
+      "km": 18.0,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-631",
+      "v": "hamamatsu",
+      "km": 20.3,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-632",
+      "v": "hamamatsu",
+      "km": 16.0,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-633",
+      "v": "kakegawa",
+      "km": 13.9,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-634",
+      "v": "hamamatsu",
+      "km": 17.7,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-635",
+      "v": "hamamatsu",
+      "km": 22.8,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-636",
+      "v": "kakegawa",
+      "km": 18.5,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-637",
+      "v": "kakegawa",
+      "km": 9.7,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-638",
+      "v": "kakegawa",
+      "km": 6.2,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-639",
+      "v": "tsuchiura",
+      "km": 23.1,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-640",
+      "v": "nara",
+      "km": 37.3,
+      "minutes": 52,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-641",
+      "v": "nara",
+      "km": 38.2,
+      "minutes": 53,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-642",
+      "v": "tennoji",
+      "km": 9.8,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-643",
+      "v": "kashihara",
+      "km": 12.3,
+      "minutes": 19,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-644",
+      "v": "kashihara",
+      "km": 17.4,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-645",
+      "v": "tennoji",
+      "km": 15.2,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-646",
+      "v": "kashihara",
+      "km": 8.6,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-647",
+      "v": "kashihara",
+      "km": 17.0,
+      "minutes": 25,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-648",
+      "v": "kashihara",
+      "km": 15.4,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-649",
+      "v": "gifuhashima",
+      "km": 10.5,
+      "minutes": 17,
+      "mode": "local",
+      "line": "養老鉄道"
+    },
+    {
+      "u": "extra-st-650",
+      "v": "gifuhashima",
+      "km": 19.4,
+      "minutes": 28,
+      "mode": "local",
+      "line": "養老鉄道"
+    },
+    {
+      "u": "extra-st-651",
+      "v": "gifu",
+      "km": 20.0,
+      "minutes": 29,
+      "mode": "local",
+      "line": "養老鉄道"
+    },
+    {
+      "u": "extra-st-652",
+      "v": "gifuhashima",
+      "km": 15.4,
+      "minutes": 23,
+      "mode": "local",
+      "line": "養老鉄道"
+    },
+    {
+      "u": "extra-st-653",
+      "v": "gifuhashima",
+      "km": 11.2,
+      "minutes": 18,
+      "mode": "local",
+      "line": "養老鉄道"
+    },
+    {
+      "u": "extra-st-654",
+      "v": "gifu",
+      "km": 22.0,
+      "minutes": 32,
+      "mode": "local",
+      "line": "養老鉄道"
+    },
+    {
+      "u": "extra-st-655",
+      "v": "yokkaichi",
+      "km": 23.2,
+      "minutes": 33,
+      "mode": "local",
+      "line": "養老鉄道"
+    },
+    {
+      "u": "extra-st-656",
+      "v": "gifuhashima",
+      "km": 14.8,
+      "minutes": 22,
+      "mode": "local",
+      "line": "養老鉄道"
+    },
+    {
+      "u": "extra-st-657",
+      "v": "yokkaichi",
+      "km": 18.5,
+      "minutes": 27,
+      "mode": "local",
+      "line": "養老鉄道"
+    },
+    {
+      "u": "extra-st-658",
+      "v": "gifuhashima",
+      "km": 15.8,
+      "minutes": 24,
+      "mode": "local",
+      "line": "養老鉄道"
+    },
+    {
+      "u": "extra-st-659",
+      "v": "shiniwakuni",
+      "km": 5.5,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-660",
+      "v": "gifu",
+      "km": 24.9,
+      "minutes": 35,
+      "mode": "local",
+      "line": "長良川鉄道"
+    },
+    {
+      "u": "extra-st-661",
+      "v": "tajimi",
+      "km": 22.8,
+      "minutes": 33,
+      "mode": "local",
+      "line": "長良川鉄道"
+    },
+    {
+      "u": "extra-st-662",
+      "v": "gifu",
+      "km": 38.6,
+      "minutes": 53,
+      "mode": "local",
+      "line": "長良川鉄道"
+    },
+    {
+      "u": "extra-st-663",
+      "v": "gifu",
+      "km": 21.4,
+      "minutes": 31,
+      "mode": "local",
+      "line": "長良川鉄道"
+    },
+    {
+      "u": "extra-st-664",
+      "v": "gifu",
+      "km": 33.4,
+      "minutes": 47,
+      "mode": "local",
+      "line": "長良川鉄道"
+    },
+    {
+      "u": "extra-st-665",
+      "v": "narita",
+      "km": 23.1,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-666",
+      "v": "morioka",
+      "km": 13.3,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-667",
+      "v": "ome",
+      "km": 8.6,
+      "minutes": 14,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-668",
+      "v": "hakata",
+      "km": 17.0,
+      "minutes": 25,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-669",
+      "v": "kumagaya",
+      "km": 5.7,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-670",
+      "v": "honjowaseda",
+      "km": 13.5,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-671",
+      "v": "honjowaseda",
+      "km": 14.2,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-672",
+      "v": "chichibu",
+      "km": 10.8,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-673",
+      "v": "kumagaya",
+      "km": 4.3,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-674",
+      "v": "kumagaya",
+      "km": 9.5,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-675",
+      "v": "chichibu",
+      "km": 10.7,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-676",
+      "v": "chichibu",
+      "km": 6.8,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-677",
+      "v": "himeji",
+      "km": 8.9,
+      "minutes": 15,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-678",
+      "v": "shinosaka",
+      "km": 10.8,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-679",
+      "v": "shinkobe",
+      "km": 8.0,
+      "minutes": 13,
+      "mode": "local",
+      "line": "神戸市交通局"
+    },
+    {
+      "u": "extra-st-680",
+      "v": "shinkobe",
+      "km": 10.8,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-681",
+      "v": "shinkobe",
+      "km": 26.5,
+      "minutes": 38,
+      "mode": "local",
+      "line": "神戸電鉄"
+    },
+    {
+      "u": "extra-st-682",
+      "v": "shinosaka",
+      "km": 10.0,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-683",
+      "v": "hadano",
+      "km": 8.4,
+      "minutes": 14,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-684",
+      "v": "omiya",
+      "km": 11.9,
+      "minutes": 19,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-685",
+      "v": "tachikawa",
+      "km": 14.2,
+      "minutes": 22,
+      "mode": "local",
+      "line": "西武鉄道"
+    },
+    {
+      "u": "extra-st-686",
+      "v": "ikebukuro",
+      "km": 11.7,
+      "minutes": 18,
+      "mode": "local",
+      "line": "西武鉄道"
+    },
+    {
+      "u": "extra-st-687",
+      "v": "hachioji",
+      "km": 9.7,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-688",
+      "v": "toyama",
+      "km": 30.0,
+      "minutes": 42,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-689",
+      "v": "hakuba",
+      "km": 29.0,
+      "minutes": 41,
+      "mode": "local",
+      "line": "立山黒部貫光"
+    },
+    {
+      "u": "extra-st-690",
+      "v": "nakatsugawa",
+      "km": 27.3,
+      "minutes": 39,
+      "mode": "local",
+      "line": "明知鉄道"
+    },
+    {
+      "u": "extra-st-691",
+      "v": "mikawaanjo",
+      "km": 15.4,
+      "minutes": 23,
+      "mode": "local",
+      "line": "愛知環状鉄道"
+    },
+    {
+      "u": "extra-st-692",
+      "v": "mikawaanjo",
+      "km": 10.4,
+      "minutes": 17,
+      "mode": "local",
+      "line": "愛知環状鉄道"
+    },
+    {
+      "u": "extra-st-693",
+      "v": "tajimi",
+      "km": 21.6,
+      "minutes": 31,
+      "mode": "local",
+      "line": "愛知環状鉄道"
+    },
+    {
+      "u": "extra-st-694",
+      "v": "ome",
+      "km": 10.7,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-695",
+      "v": "tajimi",
+      "km": 14.6,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-696",
+      "v": "hakata",
+      "km": 11.0,
+      "minutes": 17,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-697",
+      "v": "ueno",
+      "km": 12.6,
+      "minutes": 19,
+      "mode": "local",
+      "line": "京成電鉄"
+    },
+    {
+      "u": "extra-st-698",
+      "v": "mikawaanjo",
+      "km": 8.7,
+      "minutes": 14,
+      "mode": "local",
+      "line": "名古屋鉄道"
+    },
+    {
+      "u": "extra-st-699",
+      "v": "ororio",
+      "km": 5.2,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-700",
+      "v": "ororio",
+      "km": 4.8,
+      "minutes": 9,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-701",
+      "v": "ororio",
+      "km": 7.5,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-702",
+      "v": "echizentakefu",
+      "km": 5.1,
+      "minutes": 10,
+      "mode": "local",
+      "line": "福井鉄道"
+    },
+    {
+      "u": "extra-st-703",
+      "v": "nishiakashi",
+      "km": 18.3,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-704",
+      "v": "nishiakashi",
+      "km": 15.1,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-705",
+      "v": "shinkobe",
+      "km": 6.7,
+      "minutes": 12,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-706",
+      "v": "shinkobe",
+      "km": 13.0,
+      "minutes": 20,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-707",
+      "v": "kamakura",
+      "km": 14.0,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-708",
+      "v": "yokohama",
+      "km": 10.8,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-709",
+      "v": "yokohama",
+      "km": 20.0,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-710",
+      "v": "yokohama",
+      "km": 6.5,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-711",
+      "v": "yokohama",
+      "km": 15.4,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-712",
+      "v": "utsunomiya",
+      "km": 27.1,
+      "minutes": 38,
+      "mode": "local",
+      "line": "真岡鐵道"
+    },
+    {
+      "u": "extra-st-713",
+      "v": "utsunomiya",
+      "km": 24.5,
+      "minutes": 35,
+      "mode": "local",
+      "line": "真岡鐵道"
+    },
+    {
+      "u": "extra-st-714",
+      "v": "utsunomiya",
+      "km": 19.8,
+      "minutes": 29,
+      "mode": "local",
+      "line": "真岡鐵道"
+    },
+    {
+      "u": "extra-st-715",
+      "v": "utsunomiya",
+      "km": 22.0,
+      "minutes": 32,
+      "mode": "local",
+      "line": "真岡鐵道"
+    },
+    {
+      "u": "extra-st-716",
+      "v": "utsunomiya",
+      "km": 21.8,
+      "minutes": 31,
+      "mode": "local",
+      "line": "真岡鐵道"
+    },
+    {
+      "u": "extra-st-717",
+      "v": "oyama",
+      "km": 19.0,
+      "minutes": 28,
+      "mode": "local",
+      "line": "真岡鐵道"
+    },
+    {
+      "u": "extra-st-718",
+      "v": "utsunomiya",
+      "km": 21.7,
+      "minutes": 31,
+      "mode": "local",
+      "line": "真岡鐵道"
+    },
+    {
+      "u": "extra-st-719",
+      "v": "shizuoka",
+      "km": 33.9,
+      "minutes": 47,
+      "mode": "local",
+      "line": "大井川鐵道"
+    },
+    {
+      "u": "extra-st-720",
+      "v": "kakegawa",
+      "km": 26.2,
+      "minutes": 37,
+      "mode": "local",
+      "line": "大井川鐵道"
+    },
+    {
+      "u": "extra-st-721",
+      "v": "kakegawa",
+      "km": 15.7,
+      "minutes": 23,
+      "mode": "local",
+      "line": "大井川鐵道"
+    },
+    {
+      "u": "extra-st-722",
+      "v": "kakegawa",
+      "km": 32.1,
+      "minutes": 45,
+      "mode": "local",
+      "line": "大井川鐵道"
+    },
+    {
+      "u": "extra-st-723",
+      "v": "kakegawa",
+      "km": 18.2,
+      "minutes": 27,
+      "mode": "local",
+      "line": "大井川鐵道"
+    },
+    {
+      "u": "extra-st-724",
+      "v": "kakegawa",
+      "km": 21.9,
+      "minutes": 32,
+      "mode": "local",
+      "line": "大井川鐵道"
+    },
+    {
+      "u": "extra-st-725",
+      "v": "tokyo",
+      "km": 14.2,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-726",
+      "v": "nikko",
+      "km": 10.6,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-727",
+      "v": "nikko",
+      "km": 7.9,
+      "minutes": 13,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-728",
+      "v": "takamatsu",
+      "km": 5.2,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-729",
+      "v": "nagoya",
+      "km": 11.6,
+      "minutes": 18,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-730",
+      "v": "awakamojima",
+      "km": 20.6,
+      "minutes": 30,
+      "mode": "local",
+      "line": "四国旅客鉄道"
+    },
+    {
+      "u": "extra-st-731",
+      "v": "omiya",
+      "km": 5.3,
+      "minutes": 10,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-732",
+      "v": "iiyama",
+      "km": 16.4,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-733",
+      "v": "iiyama",
+      "km": 11.0,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-734",
+      "v": "iiyama",
+      "km": 5.0,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-735",
+      "v": "iiyama",
+      "km": 5.8,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-736",
+      "v": "iiyama",
+      "km": 14.2,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-737",
+      "v": "iiyama",
+      "km": 24.4,
+      "minutes": 35,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-738",
+      "v": "iiyama",
+      "km": 20.7,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-739",
+      "v": "ueno",
+      "km": 5.9,
+      "minutes": 11,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-740",
+      "v": "tennoji",
+      "km": 16.3,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-741",
+      "v": "yokkaichi",
+      "km": 25.0,
+      "minutes": 36,
+      "mode": "local",
+      "line": "Nagoya Railroad"
+    },
+    {
+      "u": "extra-st-742",
+      "v": "hakata",
+      "km": 5.4,
+      "minutes": 10,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-743",
+      "v": "hakata",
+      "km": 9.9,
+      "minutes": 16,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-744",
+      "v": "omiya",
+      "km": 6.0,
+      "minutes": 11,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-745",
+      "v": "kusatsu",
+      "km": 16.0,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-746",
+      "v": "kusatsu",
+      "km": 20.7,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-747",
+      "v": "hakuba",
+      "km": 19.7,
+      "minutes": 29,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-748",
+      "v": "tachikawa",
+      "km": 9.9,
+      "minutes": 16,
+      "mode": "local",
+      "line": "西武鉄道"
+    },
+    {
+      "u": "extra-st-749",
+      "v": "urasa",
+      "km": 16.8,
+      "minutes": 25,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-750",
+      "v": "urasa",
+      "km": 16.0,
+      "minutes": 24,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-751",
+      "v": "urasa",
+      "km": 13.5,
+      "minutes": 21,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-752",
+      "v": "ikebukuro",
+      "km": 8.6,
+      "minutes": 14,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-753",
+      "v": "hiroshima",
+      "km": 16.4,
+      "minutes": 24,
+      "mode": "local",
+      "line": "西日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-754",
+      "v": "yokohama",
+      "km": 8.7,
+      "minutes": 14,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-755",
+      "v": "tsuchiura",
+      "km": 28.4,
+      "minutes": 40,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-756",
+      "v": "omiya",
+      "km": 22.6,
+      "minutes": 32,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-757",
+      "v": "ueno",
+      "km": 23.6,
+      "minutes": 34,
+      "mode": "local",
+      "line": "流鉄"
+    },
+    {
+      "u": "extra-st-758",
+      "v": "kisarazu",
+      "km": 36.6,
+      "minutes": 51,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-759",
+      "v": "kisarazu",
+      "km": 30.2,
+      "minutes": 42,
+      "mode": "local",
+      "line": "小湊鉄道"
+    },
+    {
+      "u": "extra-st-760",
+      "v": "kisarazu",
+      "km": 26.4,
+      "minutes": 37,
+      "mode": "local",
+      "line": "小湊鉄道"
+    },
+    {
+      "u": "extra-st-761",
+      "v": "kisarazu",
+      "km": 25.3,
+      "minutes": 36,
+      "mode": "local",
+      "line": "小湊鉄道"
+    },
+    {
+      "u": "extra-st-762",
+      "v": "chiba",
+      "km": 21.6,
+      "minutes": 31,
+      "mode": "local",
+      "line": "小湊鉄道"
+    },
+    {
+      "u": "extra-st-763",
+      "v": "kisarazu",
+      "km": 22.7,
+      "minutes": 33,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-764",
+      "v": "kisarazu",
+      "km": 17.5,
+      "minutes": 26,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-765",
+      "v": "ororio",
+      "km": 4.8,
+      "minutes": 9,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-766",
+      "v": "kanayama",
+      "km": 18.2,
+      "minutes": 27,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-767",
+      "v": "ikebukuro",
+      "km": 4.5,
+      "minutes": 9,
+      "mode": "local",
+      "line": "東京都交通局"
+    },
+    {
+      "u": "extra-st-768",
+      "v": "ueno",
+      "km": 16.6,
+      "minutes": 25,
+      "mode": "local",
+      "line": "京成電鉄"
+    },
+    {
+      "u": "extra-st-769",
+      "v": "shinyokohama",
+      "km": 8.5,
+      "minutes": 14,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-770",
+      "v": "ueno",
+      "km": 10.8,
+      "minutes": 17,
+      "mode": "local",
+      "line": "首都圏新都市鉄道"
+    },
+    {
+      "u": "extra-st-771",
+      "v": "kagoshimachuo",
+      "km": 17.9,
+      "minutes": 26,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-772",
+      "v": "sendai-kagoshima",
+      "km": 21.8,
+      "minutes": 31,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-773",
+      "v": "kagoshimachuo",
+      "km": 4.4,
+      "minutes": 9,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-774",
+      "v": "omiya",
+      "km": 15.8,
+      "minutes": 24,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-775",
+      "v": "ororio",
+      "km": 22.6,
+      "minutes": 32,
+      "mode": "local",
+      "line": "九州旅客鉄道"
+    },
+    {
+      "u": "extra-st-776",
+      "v": "toyohashi",
+      "km": 9.6,
+      "minutes": 16,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-777",
+      "v": "iseshi",
+      "km": 27.3,
+      "minutes": 39,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-778",
+      "v": "ishinomaki",
+      "km": 10.9,
+      "minutes": 17,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-779",
+      "v": "shinagawa",
+      "km": 11.9,
+      "minutes": 19,
+      "mode": "local",
+      "line": "東京モノレール"
+    },
+    {
+      "u": "extra-st-780",
+      "v": "ueno",
+      "km": 11.8,
+      "minutes": 18,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-781",
+      "v": "tsu",
+      "km": 9.0,
+      "minutes": 15,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-782",
+      "v": "mito",
+      "km": 13.4,
+      "minutes": 20,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-783",
+      "v": "mito",
+      "km": 6.8,
+      "minutes": 12,
+      "mode": "local",
+      "line": "東日本旅客鉄道"
+    },
+    {
+      "u": "extra-st-784",
+      "v": "tsuchiura",
+      "km": 15.1,
+      "minutes": 23,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-785",
+      "v": "odawara",
+      "km": 6.5,
+      "minutes": 11,
+      "mode": "local",
+      "line": "小田急箱根"
+    },
+    {
+      "u": "extra-st-786",
+      "v": "mito",
+      "km": 34.6,
+      "minutes": 48,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-787",
+      "v": "gifu",
+      "km": 20.9,
+      "minutes": 30,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-788",
+      "v": "nagoya",
+      "km": 14.6,
+      "minutes": 22,
+      "mode": "local",
+      "line": "在来線・ローカル線"
+    },
+    {
+      "u": "extra-st-789",
+      "v": "takamatsu",
+      "km": 27.2,
+      "minutes": 38,
+      "mode": "local",
+      "line": "四国旅客鉄道"
+    },
+    {
+      "u": "extra-st-790",
+      "v": "chiba",
+      "km": 13.7,
+      "minutes": 21,
+      "mode": "local",
+      "line": "京成電鉄"
+    },
+    {
+      "u": "extra-st-791",
+      "v": "chiba",
+      "km": 12.5,
+      "minutes": 19,
+      "mode": "local",
+      "line": "京成電鉄"
+    },
+    {
+      "u": "extra-st-792",
+      "v": "chiba",
+      "km": 4.5,
+      "minutes": 9,
+      "mode": "local",
+      "line": "京成電鉄"
+    },
+    {
+      "u": "extra-st-793",
+      "v": "chiba",
+      "km": 9.1,
+      "minutes": 15,
+      "mode": "local",
+      "line": "京成電鉄"
+    },
+    {
+      "u": "extra-st-794",
+      "v": "chiba",
+      "km": 5.6,
+      "minutes": 10,
+      "mode": "local",
+      "line": "京成電鉄"
+    },
+    {
+      "u": "extra-st-795",
+      "v": "narita",
+      "km": 12.3,
+      "minutes": 19,
+      "mode": "local",
+      "line": "北総鉄道"
+    },
+    {
+      "u": "extra-st-796",
+      "v": "narita",
+      "km": 16.6,
+      "minutes": 25,
+      "mode": "local",
+      "line": "北総鉄道"
+    },
+    {
+      "u": "extra-st-797",
+      "v": "chiba",
+      "km": 23.9,
+      "minutes": 34,
+      "mode": "local",
+      "line": "北総鉄道"
+    },
+    {
+      "u": "extra-st-798",
+      "v": "shinagawa",
+      "km": 12.5,
+      "minutes": 19,
+      "mode": "local",
+      "line": "京浜急行電鉄 (Keikyu Corporation)"
+    },
+    {
+      "u": "extra-st-799",
+      "v": "kamakura",
+      "km": 16.9,
+      "minutes": 25,
+      "mode": "local",
+      "line": "京浜急行電鉄 (Keikyu Corporation)"
+    },
+    {
+      "u": "extra-st-800",
+      "v": "kamakura",
+      "km": 21.1,
+      "minutes": 31,
+      "mode": "local",
+      "line": "京浜急行電鉄 (Keikyu Corporation)"
     }
   ]
 }
