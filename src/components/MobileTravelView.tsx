@@ -1453,26 +1453,6 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                         <ExternalLink className="h-3 w-3 text-slate-400" />
                       </a>
                     </div>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      <a
-                        href="https://secure.j-bus.co.jp/hon"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-600"
-                      >
-                        <span>発車オ〜ライネット</span>
-                        <ExternalLink className="h-3 w-3 text-slate-400" />
-                      </a>
-                      <a
-                        href="https://www.kousokubus.net/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-600"
-                      >
-                        <span>高速バスネット</span>
-                        <ExternalLink className="h-3 w-3 text-slate-400" />
-                      </a>
-                    </div>
                     {(bushikakuBusLink.shiftedDateLabel || rakutenBusLink.shiftedDateLabel) && (
                       <p className="text-[11px] font-medium text-amber-700">
                         ※発売前のため直近の同曜日（{bushikakuBusLink.shiftedDateLabel || rakutenBusLink.shiftedDateLabel}）で便・料金を表示します

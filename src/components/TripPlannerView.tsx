@@ -2211,25 +2211,7 @@ const TransportCard: React.FC<TransportCardProps> = ({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-[#4338CA] hover:text-[#4338CA]"
                     >
-                      <span>Yahoo!路線（高速バス）</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                    </a>
-                    <a
-                      href="https://secure.j-bus.co.jp/hon"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-[#4338CA] hover:text-[#4338CA]"
-                    >
-                      <span>発車オ〜ライネット</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                    </a>
-                    <a
-                      href="https://www.kousokubus.net/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-[#4338CA] hover:text-[#4338CA]"
-                    >
-                      <span>高速バスネット(JR)</span>
+                      <span>Yahoo!路線（高速バス・条件入力済）</span>
                       <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
                     </a>
                   </div>
