@@ -159,7 +159,7 @@ export const SalesBoardView: React.FC<SalesBoardViewProps> = ({ sales, defaultHu
   );
 
   const filtered = useMemo(() => {
-    return enriched.filter(({ sale, status }) => {
+    const list = enriched.filter(({ sale, status }) => {
       if (categoryFilter !== 'all' && sale.category !== categoryFilter) return false;
       if (statusFilter === 'live' && status !== 'live' && status !== 'regular') return false;
       if (statusFilter === 'upcoming' && status !== 'upcoming') return false;
@@ -176,6 +176,20 @@ export const SalesBoardView: React.FC<SalesBoardViewProps> = ({ sales, defaultHu
       }
       return true;
     });
+
+    if (hubFilter !== 'すべて') {
+      list.sort((a, b) => {
+        const aDirect =
+          a.sale.departureHubs.some((h) => h.includes(hubFilter) || hubFilter.includes(h)) ||
+          a.sale.featuredRoutes.some((r) => r.from.includes(hubFilter) || r.to.includes(hubFilter));
+        const bDirect =
+          b.sale.departureHubs.some((h) => h.includes(hubFilter) || hubFilter.includes(h)) ||
+          b.sale.featuredRoutes.some((r) => r.from.includes(hubFilter) || r.to.includes(hubFilter));
+        if (aDirect !== bDirect) return aDirect ? -1 : 1;
+        return 0;
+      });
+    }
+    return list;
   }, [enriched, categoryFilter, statusFilter, carrierFilter, hubFilter, savedIdSet]);
 
   const availableCarriers = useMemo(() => {

@@ -28,6 +28,7 @@ const facilitiesData = facilitiesRaw as unknown as Record<string, VenueFacilitie
 // オンデマンド取得した都道府県別実道路チャンクのメモリキャッシュ
 const loadedPrefChunks = new Map<string, Record<string, Record<string, [number, number]>>>();
 const loadingPromises = new Map<string, Promise<boolean>>();
+const ENABLE_REMOTE_ROAD_CHUNKS = false; // public/data/road-chunks 未配置時の404防止
 
 function toChunkPrefSlug(place: PlacePoint): string | null {
   const code = toRakutenPrefCode(place.prefecture) ?? toRakutenPrefCode(place.name);
@@ -42,6 +43,7 @@ function toChunkPrefSlug(place: PlacePoint): string | null {
  * 初期ロードには含めないため、初期表示速度を一切落とさずに地方都市発の実道路ルートを補完できる。
  */
 export async function preloadRoadChunkForPlace(place: PlacePoint): Promise<boolean> {
+  if (!ENABLE_REMOTE_ROAD_CHUNKS) return false;
   if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
   const slug = toChunkPrefSlug(place);
   if (!slug) return false;

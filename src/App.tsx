@@ -62,7 +62,15 @@ export function App() {
   );
 
   useEffect(() => {
-    const onResize = () => setIsNarrowScreen(window.innerWidth < 768);
+    let prevNarrow = window.innerWidth < 768;
+    const onResize = () => {
+      const nextNarrow = window.innerWidth < 768;
+      setIsNarrowScreen(nextNarrow);
+      if (nextNarrow !== prevNarrow) {
+        prevNarrow = nextNarrow;
+        setDisplayMode('auto');
+      }
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
@@ -453,30 +461,29 @@ export function App() {
           onManualRefresh={handleManualRefresh}
         />
 
-        {/* 右上フローティング：常時表示の「β版・参考目安」ピル（タップで詳細表示） */}
-        <div
-          className={`pointer-events-none sticky z-30 h-0 overflow-visible ${
-            isPcView ? 'top-[96px]' : 'top-[86px]'
-          }`}
-        >
-          <div className="mx-auto flex max-w-6xl justify-end px-3 sm:px-6">
-            <div className="pointer-events-auto relative flex flex-col items-end">
+        {/* インライン参考情報バー（他要素に重ならないレイアウト配置・タップで詳細表示） */}
+        <div className="relative z-30 border-b border-amber-400/30 bg-amber-950/50 text-amber-100 backdrop-blur-sm">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-1 sm:px-6">
+            <span className="truncate text-[11px] font-medium text-amber-100/90">
+              ルート・料金は各社公開データに基づく参考目安です（最終金額は各予約サイトでご確認ください）
+            </span>
+            <div className="relative shrink-0">
               <button
                 type="button"
                 onClick={() => setBetaNoticeOpen((prev) => !prev)}
                 aria-expanded={betaNoticeOpen}
                 title="クリックして参考情報の詳細を確認"
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-amber-200 bg-amber-400 px-3.5 py-1.5 text-xs font-black tracking-wide text-slate-950 shadow-[0_6px_22px_rgba(251,191,36,0.45)] transition-all hover:bg-amber-300 active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-amber-300/70 bg-amber-400 px-2.5 py-0.5 text-[11px] font-black text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95 cursor-pointer"
               >
-                <Info className="h-4 w-4 shrink-0 stroke-[2.5] text-slate-950" />
-                <span>β版・データ拡充中</span>
+                <Info className="h-3.5 w-3.5 shrink-0 stroke-[2.5] text-slate-950" />
+                <span>β版・詳細</span>
               </button>
 
               {betaNoticeOpen && (
                 <div
                   role="dialog"
                   aria-label="参考情報に関するご注意"
-                  className="mt-2 w-[270px] rounded-xl border border-sky-300/40 bg-[#071B36]/95 p-3 text-left text-[11px] leading-relaxed text-slate-100 shadow-[0_12px_32px_rgba(2,10,24,0.7)] backdrop-blur-xl sm:w-[320px]"
+                  className="absolute right-0 mt-2 w-[270px] rounded-xl border border-sky-300/40 bg-[#071B36]/95 p-3 text-left text-[11px] leading-relaxed text-slate-100 shadow-[0_12px_32px_rgba(2,10,24,0.7)] backdrop-blur-xl sm:w-[320px] z-50"
                 >
                   <div className="mb-1 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1 font-extrabold text-sky-300">

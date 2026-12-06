@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
 interface ScrollToTopButtonProps {
@@ -6,12 +6,23 @@ interface ScrollToTopButtonProps {
 }
 
 /**
- * 画面右下に常駐し、クリックすると一番上へスムーズに戻るフローティングボタン
+ * 画面右下に常駐し、スクロール後にクリックすると一番上へスムーズに戻るフローティングボタン
  */
 export const ScrollToTopButton: React.FC<ScrollToTopButtonProps> = ({ isMobileMode = false }) => {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 300);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  if (!visible) return null;
 
   const buttonElement = (
     <button
@@ -19,10 +30,10 @@ export const ScrollToTopButton: React.FC<ScrollToTopButtonProps> = ({ isMobileMo
       onClick={handleScrollToTop}
       aria-label="一番上へ戻る"
       title="一番上へ戻る"
-      className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-teal-400/50 bg-teal-700/95 px-3.5 py-2.5 text-xs font-black text-white shadow-lg shadow-slate-900/30 backdrop-blur-xs transition-all select-none cursor-pointer hover:bg-teal-600 active:scale-95 sm:px-4 sm:py-3 sm:text-sm"
+      className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-teal-400/50 bg-teal-700/90 px-3 py-2 text-xs font-black text-white shadow-lg shadow-slate-900/30 backdrop-blur-xs transition-all select-none cursor-pointer hover:bg-teal-600 active:scale-95 sm:px-3.5 sm:py-2.5 sm:text-sm"
     >
       <ArrowUp className="h-4 w-4 stroke-[2.6]" />
-      <span>TOPへ</span>
+      <span className="hidden sm:inline">TOPへ</span>
     </button>
   );
 
