@@ -1,0 +1,6470 @@
+{
+  "places": [
+    {
+      "id": "city:sapporo",
+      "name": "札幌",
+      "prefecture": "北海道",
+      "lat": 43.0621,
+      "lng": 141.3544,
+      "kind": "city"
+    },
+    {
+      "id": "city:hakodate",
+      "name": "函館",
+      "prefecture": "北海道",
+      "lat": 41.7687,
+      "lng": 140.7288,
+      "kind": "city"
+    },
+    {
+      "id": "city:asahikawa",
+      "name": "旭川",
+      "prefecture": "北海道",
+      "lat": 43.7706,
+      "lng": 142.365,
+      "kind": "city"
+    },
+    {
+      "id": "city:aomori",
+      "name": "青森",
+      "prefecture": "青森県",
+      "lat": 40.8222,
+      "lng": 140.7474,
+      "kind": "city"
+    },
+    {
+      "id": "city:morioka",
+      "name": "盛岡",
+      "prefecture": "岩手県",
+      "lat": 39.702,
+      "lng": 141.1545,
+      "kind": "city"
+    },
+    {
+      "id": "city:sendai",
+      "name": "仙台",
+      "prefecture": "宮城県",
+      "lat": 38.2682,
+      "lng": 140.8694,
+      "kind": "city"
+    },
+    {
+      "id": "city:akita",
+      "name": "秋田",
+      "prefecture": "秋田県",
+      "lat": 39.72,
+      "lng": 140.1024,
+      "kind": "city"
+    },
+    {
+      "id": "city:yamagata",
+      "name": "山形",
+      "prefecture": "山形県",
+      "lat": 38.2554,
+      "lng": 140.3396,
+      "kind": "city"
+    },
+    {
+      "id": "city:fukushima",
+      "name": "福島",
+      "prefecture": "福島県",
+      "lat": 37.7608,
+      "lng": 140.4747,
+      "kind": "city"
+    },
+    {
+      "id": "city:mito",
+      "name": "水戸",
+      "prefecture": "茨城県",
+      "lat": 36.3659,
+      "lng": 140.4712,
+      "kind": "city"
+    },
+    {
+      "id": "city:utsunomiya",
+      "name": "宇都宮",
+      "prefecture": "栃木県",
+      "lat": 36.5551,
+      "lng": 139.8828,
+      "kind": "city"
+    },
+    {
+      "id": "city:maebashi",
+      "name": "前橋・高崎",
+      "prefecture": "群馬県",
+      "lat": 36.3895,
+      "lng": 139.0634,
+      "kind": "city"
+    },
+    {
+      "id": "city:saitama",
+      "name": "さいたま（大宮）",
+      "prefecture": "埼玉県",
+      "lat": 35.8617,
+      "lng": 139.6455,
+      "kind": "city"
+    },
+    {
+      "id": "city:chiba",
+      "name": "千葉（成田）",
+      "prefecture": "千葉県",
+      "lat": 35.6074,
+      "lng": 140.1065,
+      "kind": "city"
+    },
+    {
+      "id": "city:tokyo",
+      "name": "東京",
+      "prefecture": "東京都",
+      "lat": 35.6812,
+      "lng": 139.7671,
+      "kind": "city"
+    },
+    {
+      "id": "city:yokohama",
+      "name": "横浜",
+      "prefecture": "神奈川県",
+      "lat": 35.4658,
+      "lng": 139.6225,
+      "kind": "city"
+    },
+    {
+      "id": "city:niigata",
+      "name": "新潟",
+      "prefecture": "新潟県",
+      "lat": 37.9162,
+      "lng": 139.0364,
+      "kind": "city"
+    },
+    {
+      "id": "city:toyama",
+      "name": "富山",
+      "prefecture": "富山県",
+      "lat": 36.6953,
+      "lng": 137.2114,
+      "kind": "city"
+    },
+    {
+      "id": "city:kanazawa",
+      "name": "金沢",
+      "prefecture": "石川県",
+      "lat": 36.5613,
+      "lng": 136.6562,
+      "kind": "city"
+    },
+    {
+      "id": "city:fukui",
+      "name": "福井",
+      "prefecture": "福井県",
+      "lat": 36.0641,
+      "lng": 136.2195,
+      "kind": "city"
+    },
+    {
+      "id": "city:kofu",
+      "name": "甲府",
+      "prefecture": "山梨県",
+      "lat": 35.6623,
+      "lng": 138.5683,
+      "kind": "city"
+    },
+    {
+      "id": "city:nagano",
+      "name": "長野",
+      "prefecture": "長野県",
+      "lat": 36.6485,
+      "lng": 138.1942,
+      "kind": "city"
+    },
+    {
+      "id": "city:gifu",
+      "name": "岐阜",
+      "prefecture": "岐阜県",
+      "lat": 35.4233,
+      "lng": 136.7607,
+      "kind": "city"
+    },
+    {
+      "id": "city:shizuoka",
+      "name": "静岡",
+      "prefecture": "静岡県",
+      "lat": 34.9756,
+      "lng": 138.3828,
+      "kind": "city"
+    },
+    {
+      "id": "city:nagoya",
+      "name": "名古屋",
+      "prefecture": "愛知県",
+      "lat": 35.1709,
+      "lng": 136.8815,
+      "kind": "city"
+    },
+    {
+      "id": "city:tsu",
+      "name": "津・四日市",
+      "prefecture": "三重県",
+      "lat": 34.7186,
+      "lng": 136.5057,
+      "kind": "city"
+    },
+    {
+      "id": "city:otsu",
+      "name": "大津・草津",
+      "prefecture": "滋賀県",
+      "lat": 35.0179,
+      "lng": 135.8549,
+      "kind": "city"
+    },
+    {
+      "id": "city:kyoto",
+      "name": "京都",
+      "prefecture": "京都府",
+      "lat": 34.9858,
+      "lng": 135.7588,
+      "kind": "city"
+    },
+    {
+      "id": "city:osaka",
+      "name": "大阪",
+      "prefecture": "大阪府",
+      "lat": 34.7025,
+      "lng": 135.4959,
+      "kind": "city"
+    },
+    {
+      "id": "city:kobe",
+      "name": "神戸",
+      "prefecture": "兵庫県",
+      "lat": 34.6901,
+      "lng": 135.1955,
+      "kind": "city"
+    },
+    {
+      "id": "city:nara",
+      "name": "奈良",
+      "prefecture": "奈良県",
+      "lat": 34.6851,
+      "lng": 135.805,
+      "kind": "city"
+    },
+    {
+      "id": "city:wakayama",
+      "name": "和歌山",
+      "prefecture": "和歌山県",
+      "lat": 34.226,
+      "lng": 135.1675,
+      "kind": "city"
+    },
+    {
+      "id": "city:tottori",
+      "name": "鳥取",
+      "prefecture": "鳥取県",
+      "lat": 35.5011,
+      "lng": 134.2351,
+      "kind": "city"
+    },
+    {
+      "id": "city:matsue",
+      "name": "松江・出雲",
+      "prefecture": "島根県",
+      "lat": 35.4681,
+      "lng": 133.0484,
+      "kind": "city"
+    },
+    {
+      "id": "city:okayama",
+      "name": "岡山",
+      "prefecture": "岡山県",
+      "lat": 34.6665,
+      "lng": 133.918,
+      "kind": "city"
+    },
+    {
+      "id": "city:hiroshima",
+      "name": "広島",
+      "prefecture": "広島県",
+      "lat": 34.3977,
+      "lng": 132.4754,
+      "kind": "city"
+    },
+    {
+      "id": "city:yamaguchi",
+      "name": "山口・新山口",
+      "prefecture": "山口県",
+      "lat": 34.1785,
+      "lng": 131.4737,
+      "kind": "city"
+    },
+    {
+      "id": "city:tokushima",
+      "name": "徳島",
+      "prefecture": "徳島県",
+      "lat": 34.0703,
+      "lng": 134.5548,
+      "kind": "city"
+    },
+    {
+      "id": "city:takamatsu",
+      "name": "高松",
+      "prefecture": "香川県",
+      "lat": 34.3428,
+      "lng": 134.0466,
+      "kind": "city"
+    },
+    {
+      "id": "city:matsuyama",
+      "name": "松山",
+      "prefecture": "愛媛県",
+      "lat": 33.8392,
+      "lng": 132.7657,
+      "kind": "city"
+    },
+    {
+      "id": "city:kochi",
+      "name": "高知",
+      "prefecture": "高知県",
+      "lat": 33.5597,
+      "lng": 133.5311,
+      "kind": "city"
+    },
+    {
+      "id": "city:fukuoka",
+      "name": "福岡",
+      "prefecture": "福岡県",
+      "lat": 33.5904,
+      "lng": 130.4207,
+      "kind": "city"
+    },
+    {
+      "id": "city:saga",
+      "name": "佐賀",
+      "prefecture": "佐賀県",
+      "lat": 33.2635,
+      "lng": 130.3009,
+      "kind": "city"
+    },
+    {
+      "id": "city:nagasaki",
+      "name": "長崎",
+      "prefecture": "長崎県",
+      "lat": 32.7503,
+      "lng": 129.8777,
+      "kind": "city"
+    },
+    {
+      "id": "city:kumamoto",
+      "name": "熊本",
+      "prefecture": "熊本県",
+      "lat": 32.8031,
+      "lng": 130.7079,
+      "kind": "city"
+    },
+    {
+      "id": "city:oita",
+      "name": "大分",
+      "prefecture": "大分県",
+      "lat": 33.2382,
+      "lng": 131.6126,
+      "kind": "city"
+    },
+    {
+      "id": "city:miyazaki",
+      "name": "宮崎",
+      "prefecture": "宮崎県",
+      "lat": 31.9077,
+      "lng": 131.4202,
+      "kind": "city"
+    },
+    {
+      "id": "city:kagoshima",
+      "name": "鹿児島",
+      "prefecture": "鹿児島県",
+      "lat": 31.5966,
+      "lng": 130.5571,
+      "kind": "city"
+    },
+    {
+      "id": "city:naha",
+      "name": "那覇（沖縄）",
+      "prefecture": "沖縄県",
+      "lat": 26.2124,
+      "lng": 127.6809,
+      "kind": "city"
+    },
+    {
+      "id": "spot:spot-hakuba",
+      "name": "白馬村",
+      "prefecture": "長野県",
+      "lat": 36.6983,
+      "lng": 137.8622,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-karuizawa",
+      "name": "軽井沢",
+      "prefecture": "長野県",
+      "lat": 36.3426,
+      "lng": 138.6349,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-kamikochi",
+      "name": "上高地",
+      "prefecture": "長野県",
+      "lat": 36.2489,
+      "lng": 137.638,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-kawaguchiko",
+      "name": "富士河口湖",
+      "prefecture": "山梨県",
+      "lat": 35.4972,
+      "lng": 138.755,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-hakone",
+      "name": "箱根湯本・強羅",
+      "prefecture": "神奈川県",
+      "lat": 35.2328,
+      "lng": 139.1042,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-nikko",
+      "name": "日光・鬼怒川",
+      "prefecture": "栃木県",
+      "lat": 36.7581,
+      "lng": 139.5987,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-kusatsu",
+      "name": "草津温泉",
+      "prefecture": "群馬県",
+      "lat": 36.6207,
+      "lng": 138.5961,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-atami",
+      "name": "熱海・伊豆",
+      "prefecture": "静岡県",
+      "lat": 35.0964,
+      "lng": 139.0717,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-iseshima",
+      "name": "伊勢神宮・伊勢志摩",
+      "prefecture": "三重県",
+      "lat": 34.455,
+      "lng": 136.7259,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-arashiyama",
+      "name": "京都 嵐山",
+      "prefecture": "京都府",
+      "lat": 35.0156,
+      "lng": 135.6776,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-usj",
+      "name": "ユニバーサルシティ（大阪）",
+      "prefecture": "大阪府",
+      "lat": 34.6654,
+      "lng": 135.4323,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-kinosaki",
+      "name": "城崎温泉",
+      "prefecture": "兵庫県",
+      "lat": 35.6247,
+      "lng": 134.8117,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-miyajima",
+      "name": "宮島（廿日市市）",
+      "prefecture": "広島県",
+      "lat": 34.296,
+      "lng": 132.3198,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-onomichi",
+      "name": "尾道・しまなみ海道",
+      "prefecture": "広島県",
+      "lat": 34.4088,
+      "lng": 133.205,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-higashihiroshima",
+      "name": "東広島市（西条）",
+      "prefecture": "広島県",
+      "lat": 34.4264,
+      "lng": 132.7433,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-dogo",
+      "name": "道後温泉（松山市）",
+      "prefecture": "愛媛県",
+      "lat": 33.8521,
+      "lng": 132.7864,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-yufuin",
+      "name": "由布院温泉",
+      "prefecture": "大分県",
+      "lat": 33.2654,
+      "lng": 131.3551,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-beppu",
+      "name": "別府温泉",
+      "prefecture": "大分県",
+      "lat": 33.2846,
+      "lng": 131.491,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-aso",
+      "name": "阿蘇（阿蘇市）",
+      "prefecture": "熊本県",
+      "lat": 32.9481,
+      "lng": 131.104,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-takachiho",
+      "name": "高千穂",
+      "prefecture": "宮崎県",
+      "lat": 32.7116,
+      "lng": 131.3079,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-niseko",
+      "name": "ニセコ",
+      "prefecture": "北海道",
+      "lat": 42.8048,
+      "lng": 140.6874,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-furano",
+      "name": "富良野・美瑛",
+      "prefecture": "北海道",
+      "lat": 43.3421,
+      "lng": 142.3832,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-shiretoko",
+      "name": "知床（斜里町）",
+      "prefecture": "北海道",
+      "lat": 44.0725,
+      "lng": 144.9969,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-zao",
+      "name": "蔵王温泉",
+      "prefecture": "山形県",
+      "lat": 38.1674,
+      "lng": 140.3977,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-oirase",
+      "name": "奥入瀬渓流・十和田湖",
+      "prefecture": "青森県",
+      "lat": 40.5469,
+      "lng": 140.9617,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-tateyama",
+      "name": "立山黒部アルペンルート",
+      "prefecture": "富山県",
+      "lat": 36.5781,
+      "lng": 137.5529,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-shirakawago",
+      "name": "白川郷",
+      "prefecture": "岐阜県",
+      "lat": 36.2564,
+      "lng": 136.9061,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-takayama",
+      "name": "飛騨高山",
+      "prefecture": "岐阜県",
+      "lat": 36.1461,
+      "lng": 137.2522,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-izumo",
+      "name": "出雲大社",
+      "prefecture": "島根県",
+      "lat": 35.402,
+      "lng": 132.6854,
+      "kind": "spot"
+    },
+    {
+      "id": "spot:spot-churaumi",
+      "name": "美ら海水族館・恩納村",
+      "prefecture": "沖縄県",
+      "lat": 26.6943,
+      "lng": 127.8779,
+      "kind": "spot"
+    },
+    {
+      "id": "event:spoen-cycle-107315",
+      "name": "2027BRM（AJ神奈川）",
+      "prefecture": "神奈川県",
+      "lat": 35.47725,
+      "lng": 139.62908,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-105660",
+      "name": "サイクルボール Season7 -グランボール制覇の旅-",
+      "prefecture": "東京都",
+      "lat": 35.6895,
+      "lng": 139.6917,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-105549",
+      "name": "WAKAYAMA800モバイルスタンプラリー 9th season",
+      "prefecture": "京都府",
+      "lat": 35.02124,
+      "lng": 135.75562,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107132",
+      "name": "2027BRM（オダックスランドヌール日本橋）",
+      "prefecture": "東京都",
+      "lat": 35.6895,
+      "lng": 139.69173,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107432",
+      "name": "2027AJパーマネント（AJ広島）",
+      "prefecture": "島根県",
+      "lat": 34.31765,
+      "lng": 133.06279,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107228",
+      "name": "RさくらBRM2027",
+      "prefecture": "千葉県",
+      "lat": 35.6051,
+      "lng": 140.1233,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107430",
+      "name": "BRM2027（AJ広島）",
+      "prefecture": "岡山県",
+      "lat": 34.66174,
+      "lng": 133.93503,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107270",
+      "name": "2027BRM（オダックス埼玉）",
+      "prefecture": "埼玉県",
+      "lat": 35.857,
+      "lng": 139.6489,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107230",
+      "name": "2027BRM（AJ福岡 R熊本 AJ長崎 AR鹿児島）",
+      "prefecture": "福岡県",
+      "lat": 33.60639,
+      "lng": 130.41797,
+      "kind": "event"
+    },
+    {
+      "id": "event:kumano-kodo-trail-2026",
+      "name": "熊野古道トレイルランニングレース 2026",
+      "prefecture": "三重県",
+      "lat": 33.89156,
+      "lng": 136.1133,
+      "kind": "event"
+    },
+    {
+      "id": "event:matsue-kokuhou-marathon-2026",
+      "name": "国宝松江城マラソン 2026（島根・松江市 フルマラソン）",
+      "prefecture": "島根県",
+      "lat": 35.4743,
+      "lng": 133.05206,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-shugyoso-monks-run-2026",
+      "name": "身延山･七面山 修行走 Monk's Run 2026（山梨県）",
+      "prefecture": "山梨県",
+      "lat": 35.4675,
+      "lng": 138.44251,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-hitachi-alps-ocean-trail-2026",
+      "name": "日立アルプスOCEANトレイル 2026（茨城県）",
+      "prefecture": "茨城県",
+      "lat": 36.64516,
+      "lng": 140.59172,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-watari-trail-run-2026",
+      "name": "亘理町長杯 わたりトレイルラン 2026（宮城県）",
+      "prefecture": "宮城県",
+      "lat": 38.04426,
+      "lng": 140.86792,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-sanage-trail-2026",
+      "name": "TOYOTA CITY 猿投山トレイルランニングレース 2026（愛知県）",
+      "prefecture": "愛知県",
+      "lat": 35.17668,
+      "lng": 137.18183,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107527",
+      "name": "富士グラベルエクストラ",
+      "prefecture": "静岡県",
+      "lat": 35.17821,
+      "lng": 138.73702,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107263",
+      "name": "第3回 大台町サイクルフェスタ スタンプラリー『ユネスコエコパークのまちを走ってみよう』",
+      "prefecture": "三重県",
+      "lat": 34.39341,
+      "lng": 136.40796,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-103703",
+      "name": "BOSOツーリング 12月 紅葉ライド",
+      "prefecture": "千葉県",
+      "lat": 35.60456,
+      "lng": 140.12315,
+      "kind": "event"
+    },
+    {
+      "id": "event:shonan-kokusai-marathon-2026",
+      "name": "第21回 湘南国際マラソン 2026（神奈川・大磯町 フルマラソン）",
+      "prefecture": "神奈川県",
+      "lat": 35.30196,
+      "lng": 139.27904,
+      "kind": "event"
+    },
+    {
+      "id": "event:hofu-yomiuri-marathon-2026",
+      "name": "第57回 防府読売マラソン大会 2026（山口・防府市 公認フル）",
+      "prefecture": "山口県",
+      "lat": 34.02391,
+      "lng": 131.56802,
+      "kind": "event"
+    },
+    {
+      "id": "event:naha-marathon-2026",
+      "name": "第40回記念 NAHAマラソン 2026（沖縄・那覇市 フルマラソン）",
+      "prefecture": "沖縄県",
+      "lat": 26.20448,
+      "lng": 127.67615,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107415",
+      "name": "湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+      "prefecture": "神奈川県",
+      "lat": 35.31503,
+      "lng": 139.47481,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-murakuni-100-2026",
+      "name": "ムラクニ100 2026（福井県）",
+      "prefecture": "福井県",
+      "lat": 36.06521,
+      "lng": 136.22172,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-106237",
+      "name": "雲仙天草国立公園天草指定70周年記念イベント「天草一周！あまいちグランフォンド2026」",
+      "prefecture": "熊本県",
+      "lat": 32.7898,
+      "lng": 130.74158,
+      "kind": "event"
+    },
+    {
+      "id": "event:izu-trail-journey-2026",
+      "name": "IZU TRAIL Journey 2026 (ITJ 70km 松崎〜修善寺)",
+      "prefecture": "静岡県",
+      "lat": 34.75071,
+      "lng": 138.77776,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-takeda-no-mori-trail-running-2026",
+      "name": "武田の杜トレイルランニングレース 2026（山梨県）",
+      "prefecture": "山梨県",
+      "lat": 35.48638,
+      "lng": 138.72176,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-mitake-mountain-race-2026",
+      "name": "みたけ山登山競走 2026（東京都）",
+      "prefecture": "東京都",
+      "lat": 35.783,
+      "lng": 139.1496,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-ushimatsuyama-skyrace-winter-2026",
+      "name": "牛松山スカイレース冬 2026（京都府）",
+      "prefecture": "京都府",
+      "lat": 35.04557,
+      "lng": 135.58655,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107268",
+      "name": "第1回 波崎タイムトライアルバイク",
+      "prefecture": "茨城県",
+      "lat": 36.3418,
+      "lng": 140.4468,
+      "kind": "event"
+    },
+    {
+      "id": "event:nara-marathon-2026",
+      "name": "奈良マラソン 2026（奈良・奈良市〜天理市 フルマラソン）",
+      "prefecture": "奈良県",
+      "lat": 34.69757,
+      "lng": 135.82916,
+      "kind": "event"
+    },
+    {
+      "id": "event:mt-fuji-marathon-2026",
+      "name": "第15回 富士山マラソン 2026（山梨・富士河口湖町 フルマラソン）",
+      "prefecture": "山梨県",
+      "lat": 35.47574,
+      "lng": 138.75851,
+      "kind": "event"
+    },
+    {
+      "id": "event:aoshima-taiheiyo-marathon-2026",
+      "name": "第40回 青島太平洋マラソン 2026（宮崎・宮崎市 フルマラソン）",
+      "prefecture": "宮崎県",
+      "lat": 31.82831,
+      "lng": 131.44522,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107420",
+      "name": "湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+      "prefecture": "神奈川県",
+      "lat": 35.31503,
+      "lng": 139.47481,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107421",
+      "name": "おだわら戦国自転車旅60km 小田原城と石垣山一夜城めぐり",
+      "prefecture": "神奈川県",
+      "lat": 35.33387,
+      "lng": 139.40369,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-christmas-trail-run-2026",
+      "name": "クリスマストレイルラン 2026（千葉県）",
+      "prefecture": "千葉県",
+      "lat": 35.60456,
+      "lng": 140.12315,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-minamiaso-caldera-trail-2026",
+      "name": "南阿蘇カルデラトレイル 2026（熊本県）",
+      "prefecture": "熊本県",
+      "lat": 32.7898,
+      "lng": 130.74158,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-imuta-trail-2026",
+      "name": "藺牟田池外輪山トレイル 2026（鹿児島県）",
+      "prefecture": "鹿児島県",
+      "lat": 31.56017,
+      "lng": 130.55803,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107446",
+      "name": "【先着50名限定】サイクルボール おおいちスペシャルDAY",
+      "prefecture": "東京都",
+      "lat": 35.6895,
+      "lng": 139.69173,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-hitachinokuni-yakiimo-trail-2026",
+      "name": "常陸國やきいもトレイルラン大会 2026（茨城県）",
+      "prefecture": "茨城県",
+      "lat": 36.3418,
+      "lng": 140.4468,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-nokogiriyama-trail-run-dec-2026",
+      "name": "鋸山トレイルランDec.2026 2026（千葉県）",
+      "prefecture": "千葉県",
+      "lat": 35.60456,
+      "lng": 140.12315,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-hachioji-jinba-trail-2026",
+      "name": "八王子陣馬トレイルラン 2026（東京都）",
+      "prefecture": "東京都",
+      "lat": 35.6642,
+      "lng": 139.1932,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-funtrails-idaten-hanno-2026",
+      "name": "FunTrails Round 韋駄天 in 飯能 2026（埼玉県）",
+      "prefecture": "埼玉県",
+      "lat": 35.88824,
+      "lng": 139.2749,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-nagatoro-alps-trail-race-2026",
+      "name": "長瀞アルプストレイルレース 2026（埼玉県）",
+      "prefecture": "埼玉県",
+      "lat": 35.857,
+      "lng": 139.6489,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-boso-nokogiriyama-trail-run-2027",
+      "name": "房総鋸山トレイルラン 2027（千葉県）",
+      "prefecture": "千葉県",
+      "lat": 35.60456,
+      "lng": 140.12315,
+      "kind": "event"
+    },
+    {
+      "id": "event:mie-matsusaka-marathon-2026",
+      "name": "みえ松阪マラソン 2026（三重・松阪市 フルマラソン）",
+      "prefecture": "三重県",
+      "lat": 34.54283,
+      "lng": 136.57388,
+      "kind": "event"
+    },
+    {
+      "id": "event:9-100k-ub77hc-2026",
+      "name": "第9回沖縄100Kウルトラマラソン",
+      "prefecture": "沖縄県",
+      "lat": 26.19958,
+      "lng": 127.75446,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-tengu100-2026",
+      "name": "TENGU100 2026（東京都）",
+      "prefecture": "東京都",
+      "lat": 35.6327,
+      "lng": 139.2698,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kyoto-great-round-2026",
+      "name": "京都グレートラウンド 2026（滋賀県）",
+      "prefecture": "滋賀県",
+      "lat": 35.01778,
+      "lng": 135.85472,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-rising-of-the-dead-2026",
+      "name": "ライジング オブ ザ デッド 2026（神奈川県）",
+      "prefecture": "神奈川県",
+      "lat": 35.4478,
+      "lng": 139.6425,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107718",
+      "name": "2027BRM（オダックス近畿）",
+      "prefecture": "兵庫県",
+      "lat": 34.6913,
+      "lng": 135.183,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107952",
+      "name": "2027BRM（AJ静岡）",
+      "prefecture": "静岡県",
+      "lat": 34.97694,
+      "lng": 138.38306,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-108045",
+      "name": "湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+      "prefecture": "神奈川県",
+      "lat": 35.31503,
+      "lng": 139.47481,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-boroishiyama-100-2027",
+      "name": "Miyazaki Pre-100mile BOROISHIYAMA 100 2027（宮崎県）",
+      "prefecture": "宮崎県",
+      "lat": 31.91103,
+      "lng": 131.42389,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-super-ashidajo-2027",
+      "name": "超芦田城 2027（兵庫県）",
+      "prefecture": "兵庫県",
+      "lat": 34.6913,
+      "lng": 135.183,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-108048",
+      "name": "湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+      "prefecture": "神奈川県",
+      "lat": 35.31503,
+      "lng": 139.47481,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-106518",
+      "name": "第7回ちゅらうみ海道サイクリング2027（沖縄県サイクリング大会）",
+      "prefecture": "沖縄県",
+      "lat": 26.65751,
+      "lng": 127.89782,
+      "kind": "event"
+    },
+    {
+      "id": "event:ibusuki-nanohana-marathon-2027",
+      "name": "第44回 いぶすき菜の花マラソン 2027（鹿児島・指宿市 フルマラソン）",
+      "prefecture": "鹿児島県",
+      "lat": 31.25333,
+      "lng": 130.64861,
+      "kind": "event"
+    },
+    {
+      "id": "event:yakushima-ultra-2027",
+      "name": "第10回 屋久島一周ウルトラECOマラニック 2027（鹿児島・屋久島 100km）",
+      "prefecture": "鹿児島県",
+      "lat": 30.38488,
+      "lng": 130.64546,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-mitake-kodo-hatsumode-race-2027",
+      "name": "御嶽古道初詣レース 2027（山梨県）",
+      "prefecture": "山梨県",
+      "lat": 35.6642,
+      "lng": 138.5684,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-108052",
+      "name": "おだわら戦国自転車旅60km 小田原城と石垣山一夜城めぐり",
+      "prefecture": "神奈川県",
+      "lat": 35.33387,
+      "lng": 139.40369,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-hanayome-kaido-karasubayama-trail-2027",
+      "name": "花嫁街道・烏場山トレイル 2027（千葉県）",
+      "prefecture": "千葉県",
+      "lat": 35.60456,
+      "lng": 140.12315,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-tochigi-training-trail-mikamoyama-2027",
+      "name": "栃木トレーニングトレイルレース2027冬 in みかも山 2027（栃木県）",
+      "prefecture": "栃木県",
+      "lat": 36.5657,
+      "lng": 139.8836,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-jungle-guruguru-zero-2027",
+      "name": "ジャングルぐるぐるZERO 2027（埼玉県）",
+      "prefecture": "埼玉県",
+      "lat": 35.857,
+      "lng": 139.6489,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-shioya-sanzan-100mile-2027",
+      "name": "塩屋三山100mile by NOT12 2027（兵庫県）",
+      "prefecture": "兵庫県",
+      "lat": 34.64624,
+      "lng": 135.07207,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-sakahogi-trail-run-2027",
+      "name": "サカホギトレラン 2027（岐阜県）",
+      "prefecture": "岐阜県",
+      "lat": 35.42667,
+      "lng": 136.98528,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-shodai-adventure-mountain-2027",
+      "name": "Shodai Adventure Mountain 2027（熊本県）",
+      "prefecture": "熊本県",
+      "lat": 32.7898,
+      "lng": 130.74158,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107712",
+      "name": "GIFU Gravel Party（ギフグラベルパーティー）",
+      "prefecture": "岐阜県",
+      "lat": 35.39117,
+      "lng": 136.72366,
+      "kind": "event"
+    },
+    {
+      "id": "event:ishigakijima-marathon-2027",
+      "name": "第24回 石垣島マラソン 2027（沖縄・石垣市 フルマラソン）",
+      "prefecture": "沖縄県",
+      "lat": 24.34501,
+      "lng": 124.17295,
+      "kind": "event"
+    },
+    {
+      "id": "event:nishio-marathon-2027",
+      "name": "第5回 にしおマラソン 2027（愛知・西尾市 フルマラソン）",
+      "prefecture": "愛知県",
+      "lat": 34.86209,
+      "lng": 137.06198,
+      "kind": "event"
+    },
+    {
+      "id": "event:nxpd-mini-plus-onomichi-2027",
+      "name": "NXPD MiNi + Onomichi 2027（広島・尾道 アドベンチャーレース）",
+      "prefecture": "広島県",
+      "lat": 34.40916,
+      "lng": 133.20563,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-gamagori-bayside-trail-2027",
+      "name": "がまごおりベイサイドトレイル 2027（愛知県）",
+      "prefecture": "愛知県",
+      "lat": 35.3325,
+      "lng": 136.90778,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-udoyama-trail-2027",
+      "name": "有度山トレイルランニングミニレース 2027（静岡県）",
+      "prefecture": "静岡県",
+      "lat": 34.97694,
+      "lng": 138.38306,
+      "kind": "event"
+    },
+    {
+      "id": "event:bitchu-totomichi-trail-2027",
+      "name": "第1回 備中とと道トレイルラン 2027（岡山・笠岡〜高梁吹屋 57km）",
+      "prefecture": "岡山県",
+      "lat": 34.8617,
+      "lng": 133.4706,
+      "kind": "event"
+    },
+    {
+      "id": "event:senba-sea-cliff-trail-2027",
+      "name": "千羽海崖（せんばかいがい）トレイルランニングレース 2027（徳島・美波町）",
+      "prefecture": "徳島県",
+      "lat": 33.77152,
+      "lng": 134.59007,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-hakuba-snow-harp-snowshoeing-race-2027",
+      "name": "白馬スノーハープ・スノーシューイング・レース 2027（長野県）",
+      "prefecture": "長野県",
+      "lat": 36.69833,
+      "lng": 137.86223,
+      "kind": "event"
+    },
+    {
+      "id": "event:2027-vqw1cw-2027",
+      "name": "有度山（日本平）ロゲイニング2027（県民オリエンテーリング大会）",
+      "prefecture": "静岡県",
+      "lat": 34.97519,
+      "lng": 138.38329,
+      "kind": "event"
+    },
+    {
+      "id": "event:race-nw5ag3-2027",
+      "name": "大崎町まるごとロゲイニング",
+      "prefecture": "鹿児島県",
+      "lat": 31.56017,
+      "lng": 130.55803,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-108060",
+      "name": "湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+      "prefecture": "神奈川県",
+      "lat": 35.31503,
+      "lng": 139.47481,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-108062",
+      "name": "湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+      "prefecture": "神奈川県",
+      "lat": 35.31503,
+      "lng": 139.47481,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-nara-ishibutai-100-trail-2027",
+      "name": "奈良 石舞台100トレイルランニングレース 2027（奈良県）",
+      "prefecture": "奈良県",
+      "lat": 34.68527,
+      "lng": 135.83285,
+      "kind": "event"
+    },
+    {
+      "id": "event:11-t3528r-2027",
+      "name": "第11回 伊平屋ヴィレッジトレイル ラン＆ウォーク",
+      "prefecture": "沖縄県",
+      "lat": 26.2124,
+      "lng": 127.6809,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kamigoto-trail-2027",
+      "name": "川崎雄哉カップ 上五島トレイル 2027（長崎県）",
+      "prefecture": "長崎県",
+      "lat": 32.75004,
+      "lng": 129.86725,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107645",
+      "name": "第5回 グランフォンド熊野",
+      "prefecture": "三重県",
+      "lat": 33.93241,
+      "lng": 136.13994,
+      "kind": "event"
+    },
+    {
+      "id": "event:katsuta-zenkoku-marathon-2027",
+      "name": "第74回 勝田全国マラソン 2027（茨城・ひたちなか市 フルマラソン）",
+      "prefecture": "茨城県",
+      "lat": 36.39093,
+      "lng": 140.52951,
+      "kind": "event"
+    },
+    {
+      "id": "event:tateyama-wakashio-marathon-2027",
+      "name": "第47回 館山若潮マラソン 2027（千葉・館山市 フルマラソン）",
+      "prefecture": "千葉県",
+      "lat": 34.98821,
+      "lng": 139.85326,
+      "kind": "event"
+    },
+    {
+      "id": "event:2027-vwy23q-2027",
+      "name": "長崎ミュージックフェスマラソン2027",
+      "prefecture": "長崎県",
+      "lat": 32.75004,
+      "lng": 129.86725,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107678",
+      "name": "2027BRM（AR中部）",
+      "prefecture": "愛知県",
+      "lat": 35.08323,
+      "lng": 136.77204,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107674",
+      "name": "2027BRM（AJ西東京）",
+      "prefecture": "茨城県",
+      "lat": 35.88996,
+      "lng": 140.66457,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107954",
+      "name": "2027BRM（VCR横浜あおば）",
+      "prefecture": "神奈川県",
+      "lat": 35.44774,
+      "lng": 139.64253,
+      "kind": "event"
+    },
+    {
+      "id": "event:sky1-vertical-race-2027",
+      "name": "スカイ1号バーティカルレース2027（山口・笠戸島 2.3km）",
+      "prefecture": "山口県",
+      "lat": 33.97678,
+      "lng": 131.86673,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-ikoma-winter-trail-2027",
+      "name": "生駒トレイルラン&lt;冬山&gt; 2027（大阪府）",
+      "prefecture": "大阪府",
+      "lat": 34.68634,
+      "lng": 135.52004,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-ogawa-trail-festival-2027",
+      "name": "OGAWA TRAIL FESTIVAL 2027（埼玉県）",
+      "prefecture": "埼玉県",
+      "lat": 36.05667,
+      "lng": 139.26195,
+      "kind": "event"
+    },
+    {
+      "id": "event:ise-toba-shima-cycle-2027",
+      "name": "第2回 伊勢鳥羽志摩リアス式チャリフェス 2027（三重・92km/62km）",
+      "prefecture": "三重県",
+      "lat": 34.47596,
+      "lng": 136.77972,
+      "kind": "event"
+    },
+    {
+      "id": "event:kasadojima-island-trail-2027",
+      "name": "第12回 くだまつ笠戸島アイランドトレイル 2027（山口・笠戸島 30km）",
+      "prefecture": "山口県",
+      "lat": 33.96002,
+      "lng": 131.85472,
+      "kind": "event"
+    },
+    {
+      "id": "event:kagawa-marugame-half-2027",
+      "name": "香川丸亀国際ハーフマラソン 2027（日本屈指の高速コース）",
+      "prefecture": "香川県",
+      "lat": 34.26231,
+      "lng": 133.78615,
+      "kind": "event"
+    },
+    {
+      "id": "event:ehime-marathon-2027",
+      "name": "第64回 愛媛マラソン 2027（愛媛・松山市 坊っちゃんスタジアム）",
+      "prefecture": "愛媛県",
+      "lat": 33.80878,
+      "lng": 132.74524,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-iouzan-snowshoe-race-2027",
+      "name": "医王山スノーシューレース 2027（石川県）",
+      "prefecture": "石川県",
+      "lat": 36.5945,
+      "lng": 136.6256,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kanmuridake-trail-2027",
+      "name": "冠岳トレイル in いちき串木野 2027（鹿児島県）",
+      "prefecture": "鹿児島県",
+      "lat": 31.56017,
+      "lng": 130.55803,
+      "kind": "event"
+    },
+    {
+      "id": "event:3-in-clhx6p-2027",
+      "name": "第3回 フォトロゲイニング in わこう ～光英科学研究所 杯～",
+      "prefecture": "埼玉県",
+      "lat": 35.78139,
+      "lng": 139.60584,
+      "kind": "event"
+    },
+    {
+      "id": "event:beppu-oita-mainichi-marathon-2027",
+      "name": "第75回 別府大分毎日マラソン大会 2027（大分・大分市〜別府市）",
+      "prefecture": "大分県",
+      "lat": 33.23945,
+      "lng": 131.60973,
+      "kind": "event"
+    },
+    {
+      "id": "event:amami-yoriyori-run-2027",
+      "name": "第6回 奄美ヨーリヨーリラン 2027（鹿児島・奄美大島 100kmウルトラ）",
+      "prefecture": "鹿児島県",
+      "lat": 28.40582,
+      "lng": 129.64911,
+      "kind": "event"
+    },
+    {
+      "id": "event:utmt-urban-trail-tatsunokuchi-2027",
+      "name": "UTMT／アーバントレイル龍ノ口2027（岡山・龍ノ口山域 16km/12km/8km）",
+      "prefecture": "岡山県",
+      "lat": 34.6873,
+      "lng": 133.9612,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-onjuku-ocean-trail-2027",
+      "name": "おんじゅくオーシャントレイル 2027（千葉県）",
+      "prefecture": "千葉県",
+      "lat": 35.19167,
+      "lng": 140.34862,
+      "kind": "event"
+    },
+    {
+      "id": "event:mariko-alps-trail-2027",
+      "name": "丸子アルプストレイルラン 2027（静岡・宿場町トレイル 22km）",
+      "prefecture": "静岡県",
+      "lat": 34.95529,
+      "lng": 138.33345,
+      "kind": "event"
+    },
+    {
+      "id": "event:jinriki-tsunomine-vertical-2027",
+      "name": "津峯神社参道競走 2027（第4回・四国スカイランニングシリーズ）",
+      "prefecture": "徳島県",
+      "lat": 33.92181,
+      "lng": 134.65951,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-nagasaki-round-trail-2027",
+      "name": "NagasakiRoundTrail 2027（長崎県）",
+      "prefecture": "長崎県",
+      "lat": 32.75004,
+      "lng": 129.86725,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-betsukai-ice-marathon-2027",
+      "name": "別海アイスマラソン 2027（北海道）",
+      "prefecture": "北海道",
+      "lat": 43.0642,
+      "lng": 141.3469,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-gokayama-taira-snowshoeing-race-2027",
+      "name": "南砺市・五箇山たいらスノーシューイング・レース 2027（富山県）",
+      "prefecture": "富山県",
+      "lat": 36.69527,
+      "lng": 137.2113,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-aya-kunitomi-twin-peaks-2027",
+      "name": "綾・国富ツインピークス 2027（宮崎県）",
+      "prefecture": "宮崎県",
+      "lat": 31.91103,
+      "lng": 131.42389,
+      "kind": "event"
+    },
+    {
+      "id": "event:saitama-marathon-2027",
+      "name": "さいたまマラソン 2027（埼玉・さいたま市 フルマラソン）",
+      "prefecture": "埼玉県",
+      "lat": 35.89619,
+      "lng": 139.63068,
+      "kind": "event"
+    },
+    {
+      "id": "event:taiki-seaside-trail-2027",
+      "name": "大紀町シーサイドトレイル 2027（三重・熊野灘オーシャントレイル 23km/14km）",
+      "prefecture": "三重県",
+      "lat": 34.23682,
+      "lng": 136.39543,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-daimonji-100-2027",
+      "name": "大文字100 2027（京都府）",
+      "prefecture": "京都府",
+      "lat": 35.02124,
+      "lng": 135.75562,
+      "kind": "event"
+    },
+    {
+      "id": "event:kochi-ryoma-marathon-2027",
+      "name": "高知龍馬マラソン 2027（高知・桂浜〜仁淀川河口大橋）",
+      "prefecture": "高知県",
+      "lat": 33.56137,
+      "lng": 133.52954,
+      "kind": "event"
+    },
+    {
+      "id": "event:ggr-ishikiriba-100-2027",
+      "name": "2027 GGR石切場100 (周回トレイル100kmレース)",
+      "prefecture": "広島県",
+      "lat": 34.0956,
+      "lng": 132.5175,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-umenosato-trail-run-2027",
+      "name": "梅の里トレイルラン 2027（和歌山県）",
+      "prefecture": "和歌山県",
+      "lat": 34.22611,
+      "lng": 135.1675,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-inuyama-momotaro-trail-2027",
+      "name": "犬山MOMOTAROトレイルランニングレース 2027（愛知県）",
+      "prefecture": "愛知県",
+      "lat": 35.1802,
+      "lng": 136.9066,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-awagatake-trail-race-2027",
+      "name": "粟ヶ岳トレイルレース 2027（静岡県）",
+      "prefecture": "静岡県",
+      "lat": 34.83188,
+      "lng": 138.08136,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107264",
+      "name": "第14回 サイクリング屋久島2027",
+      "prefecture": "鹿児島県",
+      "lat": 31.56017,
+      "lng": 130.55803,
+      "kind": "event"
+    },
+    {
+      "id": "event:kyoto-marathon-2027",
+      "name": "京都マラソン 2027（京都・京都市 公認フルマラソン）",
+      "prefecture": "京都府",
+      "lat": 35.01167,
+      "lng": 135.76811,
+      "kind": "event"
+    },
+    {
+      "id": "event:kumamotojyo-marathon-2027",
+      "name": "熊本城マラソン 2027（熊本・熊本市 公認フルマラソン）",
+      "prefecture": "熊本県",
+      "lat": 32.80333,
+      "lng": 130.70805,
+      "kind": "event"
+    },
+    {
+      "id": "event:kitakyushu-marathon-2027",
+      "name": "北九州マラソン 2027（福岡・北九州市 公認フルマラソン）",
+      "prefecture": "福岡県",
+      "lat": 33.88077,
+      "lng": 130.87354,
+      "kind": "event"
+    },
+    {
+      "id": "event:okinawa-marathon-2027",
+      "name": "第31回 おきなわマラソン 2027（沖縄・沖縄市 フルマラソン）",
+      "prefecture": "沖縄県",
+      "lat": 26.30946,
+      "lng": 127.82087,
+      "kind": "event"
+    },
+    {
+      "id": "event:zentsuji-gogaku-2027",
+      "name": "第8回 善通寺五岳山空海トレイル 2027",
+      "prefecture": "香川県",
+      "lat": 34.22477,
+      "lng": 133.7484,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-damonde-way-to-go-2027",
+      "name": "DA MONDE TRAIL Presents「Way to Go!」 2027（愛知県）",
+      "prefecture": "愛知県",
+      "lat": 35.1802,
+      "lng": 136.9066,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-gokayama-sefuri-cross-trail-2027",
+      "name": "五ケ山・脊振クロストレイル 2027（福岡県）",
+      "prefecture": "福岡県",
+      "lat": 33.6064,
+      "lng": 130.4183,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-106944",
+      "name": "DISCOVERY GOURMET RIDE IN KOYU・SAITO 2027",
+      "prefecture": "宮崎県",
+      "lat": 31.91103,
+      "lng": 131.42389,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-arataki-samurai-trail-2027",
+      "name": "荒滝SAMURAIトレイル 2027（山口県）",
+      "prefecture": "山口県",
+      "lat": 34.18604,
+      "lng": 131.47066,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-winter-tamba-no-marking-race-2027",
+      "name": "WINTER TAMBA NO MARKING RACE 2027（兵庫県）",
+      "prefecture": "兵庫県",
+      "lat": 34.6913,
+      "lng": 135.183,
+      "kind": "event"
+    },
+    {
+      "id": "event:matsusaka-kahadakyo-trail-2027",
+      "name": "第4回 まつさか香肌峡トレイルラン大会 2027（三重・14km）",
+      "prefecture": "三重県",
+      "lat": 34.48854,
+      "lng": 136.38646,
+      "kind": "event"
+    },
+    {
+      "id": "event:soja-kibiji-marathon-2027",
+      "name": "そうじゃ吉備路マラソン 2027（岡山・総社市 フル＆ハーフ）",
+      "prefecture": "岡山県",
+      "lat": 34.677,
+      "lng": 133.758,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-yukiguni-uonuma-kakenoue-snowshoeing-race-2027",
+      "name": "雪国魚沼・欠ノ上スノーシューイング・レース 2027（新潟県）",
+      "prefecture": "新潟県",
+      "lat": 37.06556,
+      "lng": 138.87611,
+      "kind": "event"
+    },
+    {
+      "id": "event:osaka-marathon-2027",
+      "name": "大阪マラソン 2027（大阪・大阪市 MGCシリーズ公認フル）",
+      "prefecture": "大阪府",
+      "lat": 34.68111,
+      "lng": 135.50972,
+      "kind": "event"
+    },
+    {
+      "id": "event:iwaki-sunshine-marathon-2027",
+      "name": "第18回 いわきサンシャインマラソン 2027（福島・いわき市 フル）",
+      "prefecture": "福島県",
+      "lat": 37.05045,
+      "lng": 140.88773,
+      "kind": "event"
+    },
+    {
+      "id": "event:goto-tsubaki-marathon-2027",
+      "name": "第27回 五島つばきマラソン 2027（長崎・五島市 福江島フルマラソン）",
+      "prefecture": "長崎県",
+      "lat": 32.74075,
+      "lng": 128.67712,
+      "kind": "event"
+    },
+    {
+      "id": "event:tamana-idaten-marathon-2027",
+      "name": "玉名いだてんマラソン 2027（熊本・玉名市 横島いちごマラソン併催フル）",
+      "prefecture": "熊本県",
+      "lat": 32.87376,
+      "lng": 130.55629,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-minonokuni-yamajiro-firstheld-2027",
+      "name": "美濃國山城トレイル FIRSTHELD 2027（岐阜県）",
+      "prefecture": "岐阜県",
+      "lat": 35.48729,
+      "lng": 136.56867,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-onagawa-100-trails-2027",
+      "name": "女川100TRAILS 2027（宮城県）",
+      "prefecture": "宮城県",
+      "lat": 38.2688,
+      "lng": 140.8721,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-rokko-traverse-trail-run-2027",
+      "name": "六甲縦走トレイルラン 2027（兵庫県）",
+      "prefecture": "兵庫県",
+      "lat": 34.6913,
+      "lng": 135.183,
+      "kind": "event"
+    },
+    {
+      "id": "event:nxpd-white-2027",
+      "name": "NXPD WHITE 2027（北海道・ニセコ 雪上アドベンチャーレース）",
+      "prefecture": "北海道",
+      "lat": 42.80503,
+      "lng": 140.68799,
+      "kind": "event"
+    },
+    {
+      "id": "event:2027-rjd1an-2027",
+      "name": "やんばる東村アドベンチャーラリー2027",
+      "prefecture": "沖縄県",
+      "lat": 26.63338,
+      "lng": 128.15683,
+      "kind": "event"
+    },
+    {
+      "id": "event:jinriki-takabagamori-skyrace-2027",
+      "name": "鷹羽ヶ森スカイレース 2027（第5回・高知 いの町）",
+      "prefecture": "高知県",
+      "lat": 33.57153,
+      "lng": 133.3732,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-soja-takatakiyama-trail-2027",
+      "name": "総社高滝山トレイルラン大会 2027（岡山県）",
+      "prefecture": "岡山県",
+      "lat": 34.79098,
+      "lng": 133.61682,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kohechi-trail-journey-totsukawa-2027",
+      "name": "世界遺産熊野古道 小辺路TRAIL JOURNEY in 十津川 2027（奈良県）",
+      "prefecture": "奈良県",
+      "lat": 33.98861,
+      "lng": 135.7925,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107863",
+      "name": "第3回 ものべすと周遊ライド",
+      "prefecture": "高知県",
+      "lat": 33.56436,
+      "lng": 133.70079,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107977",
+      "name": "自転車散歩inいぬやま2027withレレレ",
+      "prefecture": "愛知県",
+      "lat": 35.38991,
+      "lng": 136.94875,
+      "kind": "event"
+    },
+    {
+      "id": "event:47-abc-cr74gq-2027",
+      "name": "第47回丹波篠山ABCマラソン",
+      "prefecture": "兵庫県",
+      "lat": 35.07562,
+      "lng": 135.21944,
+      "kind": "event"
+    },
+    {
+      "id": "event:tokyo-marathon-2027",
+      "name": "東京マラソン 2027（東京・東京都庁〜東京駅前 20回記念）",
+      "prefecture": "東京都",
+      "lat": 35.69389,
+      "lng": 139.70361,
+      "kind": "event"
+    },
+    {
+      "id": "event:kagoshima-marathon-2027",
+      "name": "鹿児島マラソン 2027（鹿児島・鹿児島市 公認フルマラソン）",
+      "prefecture": "鹿児島県",
+      "lat": 31.59686,
+      "lng": 130.55702,
+      "kind": "event"
+    },
+    {
+      "id": "event:hiei-international-trail-2027",
+      "name": "第13回 比叡山インターナショナルトレイルラン 2027（50mile / 50km / 23km）",
+      "prefecture": "滋賀県",
+      "lat": 35.06713,
+      "lng": 135.85204,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-takachiho-peaks-2027",
+      "name": "Takachiho Peaks ～つながるトレイル～ 2027（宮崎県）",
+      "prefecture": "宮崎県",
+      "lat": 32.71167,
+      "lng": 131.30778,
+      "kind": "event"
+    },
+    {
+      "id": "event:ibaraki-100k-ultra-2027",
+      "name": "第9回 茨城100Kウルトラマラソン in 鹿行 2027（茨城・100km）",
+      "prefecture": "茨城県",
+      "lat": 36.08374,
+      "lng": 140.53302,
+      "kind": "event"
+    },
+    {
+      "id": "event:tottori-marathon-2027",
+      "name": "鳥取マラソン 2027（鳥取砂丘〜鳥取城跡 ワンウェイ公認フル）",
+      "prefecture": "鳥取県",
+      "lat": 35.54204,
+      "lng": 134.23438,
+      "kind": "event"
+    },
+    {
+      "id": "event:jinriki-symboltower-stairclimbing-2027",
+      "name": "高松シンボルタワー ステアクライミング 2027（第5回・香川）",
+      "prefecture": "香川県",
+      "lat": 34.3524,
+      "lng": 134.04779,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-coast-to-coast-boso-2027",
+      "name": "Coast to Coast 房総半島横断レース 2027（千葉県）",
+      "prefecture": "千葉県",
+      "lat": 35.11407,
+      "lng": 140.09895,
+      "kind": "event"
+    },
+    {
+      "id": "event:tokushima-marathon-2027",
+      "name": "とくしまマラソン 2027（徳島・吉野川ブルーライン公認コース）",
+      "prefecture": "徳島県",
+      "lat": 34.06578,
+      "lng": 134.5596,
+      "kind": "event"
+    },
+    {
+      "id": "event:nagoya-womens-marathon-2027",
+      "name": "名古屋ウィメンズマラソン 2027（愛知・名古屋市 女子フル）",
+      "prefecture": "愛知県",
+      "lat": 35.18501,
+      "lng": 136.94537,
+      "kind": "event"
+    },
+    {
+      "id": "event:biwako-marathon-2027",
+      "name": "びわ湖マラソン 2027（滋賀・大津市〜草津市 フルマラソン）",
+      "prefecture": "滋賀県",
+      "lat": 35.01778,
+      "lng": 135.85472,
+      "kind": "event"
+    },
+    {
+      "id": "event:shizuoka-marathon-2027",
+      "name": "静岡マラソン 2027（静岡・静岡市 公認フルマラソン）",
+      "prefecture": "静岡県",
+      "lat": 34.97519,
+      "lng": 138.38329,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-akita-skysnow-2027",
+      "name": "秋田スカイスノー in たざわ湖スキー場 2027（秋田県）",
+      "prefecture": "秋田県",
+      "lat": 39.71862,
+      "lng": 140.10239,
+      "kind": "event"
+    },
+    {
+      "id": "event:yamanami-kaido-challenge-ride-2027",
+      "name": "やまなみ街道チャレンジライド 2027（尾道〜松江 縦断ロングライド）",
+      "prefecture": "広島県",
+      "lat": 34.40242,
+      "lng": 133.19045,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-aganoyuku-trail-2027",
+      "name": "吾野宿トレイルレース 2027（埼玉県）",
+      "prefecture": "埼玉県",
+      "lat": 35.857,
+      "lng": 139.6489,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kouzanji-round-traverse-2027",
+      "name": "高山寺ラウンドトラバース 2027（兵庫県）",
+      "prefecture": "兵庫県",
+      "lat": 34.76636,
+      "lng": 134.79057,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-trail-running-fes-okazaki-2027",
+      "name": "トレランフェスin岡崎 2027（愛知県）",
+      "prefecture": "愛知県",
+      "lat": 34.9548,
+      "lng": 137.17307,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-atgtrail-2027",
+      "name": "ATGTRAIL 2027（神奈川県）",
+      "prefecture": "神奈川県",
+      "lat": 35.44305,
+      "lng": 139.3625,
+      "kind": "event"
+    },
+    {
+      "id": "event:itabashi-city-marathon-2027",
+      "name": "2027 板橋Cityマラソン（東京・板橋区 荒川河川敷 フル）",
+      "prefecture": "東京都",
+      "lat": 35.7968,
+      "lng": 139.65254,
+      "kind": "event"
+    },
+    {
+      "id": "event:saga-sakura-marathon-2027",
+      "name": "さが桜マラソン 2027（佐賀・佐賀市〜神埼市 フルマラソン）",
+      "prefecture": "佐賀県",
+      "lat": 33.27567,
+      "lng": 130.29106,
+      "kind": "event"
+    },
+    {
+      "id": "event:kagawa-marathon-2027",
+      "name": "かがわマラソン 2027（香川・高松市〜綾川町 日本陸連公認フルマラソン）",
+      "prefecture": "香川県",
+      "lat": 34.35364,
+      "lng": 134.04614,
+      "kind": "event"
+    },
+    {
+      "id": "event:wake-alps-trail-2027",
+      "name": "WAKE ALPS TRAIL 2027 第2回和気町一周トレイルランニングレース（岡山・50km/21km/14km）",
+      "prefecture": "岡山県",
+      "lat": 34.82634,
+      "lng": 134.1432,
+      "kind": "event"
+    },
+    {
+      "id": "event:osj-shinshiro-trail-2027",
+      "name": "OSJ新城トレイル 32K＆ダブル64K 2027（愛知・新城市 愛知県民の森）",
+      "prefecture": "愛知県",
+      "lat": 34.98764,
+      "lng": 137.5925,
+      "kind": "event"
+    },
+    {
+      "id": "event:shiraishi-mountain-marathon-2027",
+      "name": "白石マウンテンマラソン2027（SMM2027）~epsode1~",
+      "prefecture": "岡山県",
+      "lat": 34.40312,
+      "lng": 133.51512,
+      "kind": "event"
+    },
+    {
+      "id": "event:fukui-sakura-marathon-2027",
+      "name": "ふくい桜マラソン 2027（福井・福井市 公認フルマラソン）",
+      "prefecture": "福井県",
+      "lat": 36.06126,
+      "lng": 136.2204,
+      "kind": "event"
+    },
+    {
+      "id": "event:naniwa-yodogawa-marathon-2027",
+      "name": "なにわ淀川マラソン 2027（大阪・淀川河川敷 フラットフルマラソン）",
+      "prefecture": "大阪府",
+      "lat": 34.72224,
+      "lng": 135.49695,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-hasetsune-30k-2027",
+      "name": "ハセツネ30K 2027（東京都）",
+      "prefecture": "東京都",
+      "lat": 35.72896,
+      "lng": 139.22788,
+      "kind": "event"
+    },
+    {
+      "id": "event:kakamigahara-alps-panorama-trail-2027",
+      "name": "第10回 各務原アルプスパノラマトレイルラン 2027（岐阜・36km/15km）",
+      "prefecture": "岐阜県",
+      "lat": 35.42219,
+      "lng": 136.94308,
+      "kind": "event"
+    },
+    {
+      "id": "event:10-nkjhof-2027",
+      "name": "第10回 うつくしま、ふくしま。ジャーニーラン",
+      "prefecture": "福島県",
+      "lat": 37.75003,
+      "lng": 140.46777,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-ayabe-suigen-no-sato-trail-run-2027",
+      "name": "あやべ水源の里トレイルラン 2027（京都府）",
+      "prefecture": "京都府",
+      "lat": 35.02124,
+      "lng": 135.75562,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-haru-ninja-trail-run-2027",
+      "name": "春忍者トレイルラン 2027（三重県）",
+      "prefecture": "三重県",
+      "lat": 34.61248,
+      "lng": 136.0844,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-nakayama-hokusetsu-trainic-stage-2027",
+      "name": "中山連山･北摂大峰山 TRAINIC STAGE 2027（兵庫県）",
+      "prefecture": "兵庫県",
+      "lat": 34.6913,
+      "lng": 135.183,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-ome-takamizu-trail-2027",
+      "name": "青梅高水パラチノース国際トレイルラン 2027（東京都）",
+      "prefecture": "東京都",
+      "lat": 35.6895,
+      "lng": 139.69173,
+      "kind": "event"
+    },
+    {
+      "id": "event:hiroshima-utmb-2027",
+      "name": "Hiroshima Ultra-Trail by UTMB® 2027（広島湾岸TRAILRUN / 広島湾岸トレイル 100K・50K・25K）",
+      "prefecture": "広島県",
+      "lat": 34.39602,
+      "lng": 132.45557,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-amagase-100-trail-2027",
+      "name": "天ヶ瀬100トレイルランニングレース 2027（京都府）",
+      "prefecture": "京都府",
+      "lat": 34.88444,
+      "lng": 135.79973,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kaga-seaside-trail-run-2027",
+      "name": "加賀海岸シーサイドトレイルラン 2027（石川県）",
+      "prefecture": "石川県",
+      "lat": 36.5945,
+      "lng": 136.6256,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-osaka-challenge-daitore-2027",
+      "name": "大阪府チャレンジ登山大会（チャレンジダイトレ） 2027（奈良県）",
+      "prefecture": "奈良県",
+      "lat": 34.48917,
+      "lng": 135.72667,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-otaki-sengoku-extremes-2027",
+      "name": "OTAKI “SENGOKU” EXTREMES 2027（千葉県）",
+      "prefecture": "千葉県",
+      "lat": 35.28518,
+      "lng": 140.24541,
+      "kind": "event"
+    },
+    {
+      "id": "event:spoen-cycle-107732",
+      "name": "第37回 ツール・ド・八ヶ岳",
+      "prefecture": "長野県",
+      "lat": 36.65131,
+      "lng": 138.18091,
+      "kind": "event"
+    },
+    {
+      "id": "event:presents-2027-ia1hwu-2027",
+      "name": "味の素株式会社presents グラン・ツール・せとうち2027",
+      "prefecture": "広島県",
+      "lat": 34.39656,
+      "lng": 132.45964,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kyoto-trail-run-higashiyama-2027",
+      "name": "京都一周トレイルラン&lt;東山&gt; 2027（京都府）",
+      "prefecture": "京都府",
+      "lat": 35.0214,
+      "lng": 135.7556,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-aso-trail-jogakuin-2027",
+      "name": "阿蘇トレイル女学院 2027（熊本県）",
+      "prefecture": "熊本県",
+      "lat": 32.80333,
+      "lng": 130.70805,
+      "kind": "event"
+    },
+    {
+      "id": "event:challenger-fuji-5lakes-ultra-2027",
+      "name": "チャレンジ富士五湖ウルトラマラソン 2027（FUJI 5LAKES 118km/100km）",
+      "prefecture": "山梨県",
+      "lat": 35.42639,
+      "lng": 138.75316,
+      "kind": "event"
+    },
+    {
+      "id": "event:2027-b8mw9c-2027",
+      "name": "周防大島ウルトラマラニック2027",
+      "prefecture": "山口県",
+      "lat": 33.90014,
+      "lng": 132.3555,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-trailrunners-cup-echigo-2027",
+      "name": "トレイルランナーズカップ越後丘陵公園 2027（新潟県）",
+      "prefecture": "新潟県",
+      "lat": 37.90245,
+      "lng": 139.02324,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-yogoko-isshu-trail-2027",
+      "name": "余呉湖一周トレイル 2027（滋賀県）",
+      "prefecture": "滋賀県",
+      "lat": 35.53277,
+      "lng": 136.19115,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-okumusashi-moroyama-trail-run-2027",
+      "name": "奥武蔵もろやまトレイルラン 2027（埼玉県）",
+      "prefecture": "埼玉県",
+      "lat": 35.9415,
+      "lng": 139.31602,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-sakura-orochi-trail-running-race-2027",
+      "name": "さくらおろち湖トレイルランニングレース 2027（島根県）",
+      "prefecture": "島根県",
+      "lat": 35.21505,
+      "lng": 132.93633,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-setouchi-island-trail-2027",
+      "name": "瀬戸内アイランドトレイル in 呉・とびしま 2027（広島県）",
+      "prefecture": "広島県",
+      "lat": 34.39656,
+      "lng": 132.45964,
+      "kind": "event"
+    },
+    {
+      "id": "event:2027-f1v4-2027",
+      "name": "かすみがうらマラソン兼国際ブラインドマラソン2027",
+      "prefecture": "茨城県",
+      "lat": 36.08152,
+      "lng": 140.21165,
+      "kind": "event"
+    },
+    {
+      "id": "event:nagano-marathon-2027",
+      "name": "第29回 長野マラソン 2027（長野・長野市 公認フルマラソン）",
+      "prefecture": "長野県",
+      "lat": 36.64854,
+      "lng": 138.19482,
+      "kind": "event"
+    },
+    {
+      "id": "event:aomori-sakura-marathon-2027",
+      "name": "あおもり桜マラソン 2027（青森・青森市 フルマラソン）",
+      "prefecture": "青森県",
+      "lat": 40.82264,
+      "lng": 140.74696,
+      "kind": "event"
+    },
+    {
+      "id": "event:tohoku-food-marathon-2027",
+      "name": "東北風土マラソン＆フェスティバル 2027（宮城・登米市 フル）",
+      "prefecture": "宮城県",
+      "lat": 38.70351,
+      "lng": 141.16643,
+      "kind": "event"
+    },
+    {
+      "id": "event:tsuyama-kamogo-marathon-2027",
+      "name": "第34回 津山加茂郷フルマラソン全国大会 2027（岡山・津山市 新緑フル）",
+      "prefecture": "岡山県",
+      "lat": 35.1784,
+      "lng": 134.05041,
+      "kind": "event"
+    },
+    {
+      "id": "event:yamadera-zao-ultra-2027",
+      "name": "第8回 山寺・蔵王ウルトラジャーニー 2027（山形・山寺〜蔵王 110km/101km）",
+      "prefecture": "山形県",
+      "lat": 38.31412,
+      "lng": 140.43532,
+      "kind": "event"
+    },
+    {
+      "id": "event:mt-fuji-100-2027",
+      "name": "Mt.FUJI100 2027（富士山麓一周166km・国内最高峰マイル）",
+      "prefecture": "山梨県",
+      "lat": 35.42639,
+      "lng": 138.75316,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-stage-race-sanriku-srs200-100-2027",
+      "name": "ステージレース三陸 SRS200／100 2027（岩手県）",
+      "prefecture": "岩手県",
+      "lat": 39.65245,
+      "lng": 141.97874,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-sankei-michi-triangle-225-2027",
+      "name": "世界遺産 参詣道トライアングル225km 2027（奈良県）",
+      "prefecture": "奈良県",
+      "lat": 34.68527,
+      "lng": 135.83285,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-yarikan-2027",
+      "name": "ヤリカン12時間耐久＆100mile 2027（石川県）",
+      "prefecture": "石川県",
+      "lat": 36.5945,
+      "lng": 136.6256,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-ueda-vertical-race-2027",
+      "name": "UEDA VERTICAL RACE 2027（長野県）",
+      "prefecture": "長野県",
+      "lat": 36.65131,
+      "lng": 138.18091,
+      "kind": "event"
+    },
+    {
+      "id": "event:tachibana-wangan-2027",
+      "name": "橘湾岸スーパーマラニック 2027 春のステージ（長崎・173km/80km/55km）",
+      "prefecture": "長崎県",
+      "lat": 32.73969,
+      "lng": 129.87054,
+      "kind": "event"
+    },
+    {
+      "id": "event:jinriki-kinosaki-rogaining-2027",
+      "name": "城崎温泉ロゲイニング 2027（第1回・兵庫 豊岡市）",
+      "prefecture": "兵庫県",
+      "lat": 35.62777,
+      "lng": 134.79306,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-aso-volcano-trail-2027",
+      "name": "ASO VOLCANO TRAIL 2027（熊本県）",
+      "prefecture": "熊本県",
+      "lat": 32.7898,
+      "lng": 130.7417,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-iwate-coastal-trail-100km-2027",
+      "name": "ICT100 / Iwate Coastal Trail 100km 2027（岩手県）",
+      "prefecture": "岩手県",
+      "lat": 40.00527,
+      "lng": 141.88612,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-takaoka-futagamiyama-trail-2027",
+      "name": "万葉の里高岡 二上山トレイルラン 2027（富山県）",
+      "prefecture": "富山県",
+      "lat": 36.75407,
+      "lng": 137.02571,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-nose-myokenzan-power-trail-run-2027",
+      "name": "能勢妙見山パワートレイルラン 2027（大阪府）",
+      "prefecture": "大阪府",
+      "lat": 34.6863,
+      "lng": 135.52,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-fudo-no-mori-trail-run-2027",
+      "name": "ふどうの森トレイルラン 2027（岐阜県）",
+      "prefecture": "岐阜県",
+      "lat": 35.39117,
+      "lng": 136.72366,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-sainokuni-100mile-2027",
+      "name": "トレニックワールド 100mile & 100km in 彩の国 2027（埼玉県）",
+      "prefecture": "埼玉県",
+      "lat": 35.857,
+      "lng": 139.6489,
+      "kind": "event"
+    },
+    {
+      "id": "event:yatsugatake-nobeyama-ultra-2027",
+      "name": "第33回 星の郷八ヶ岳野辺山高原100kmウルトラマラソン 2027",
+      "prefecture": "長野県",
+      "lat": 35.94851,
+      "lng": 138.46658,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-saba-kaido-ultra-marathon-2027",
+      "name": "鯖街道ウルトラマラソン 2027（福井県）",
+      "prefecture": "福井県",
+      "lat": 36.06521,
+      "lng": 136.22172,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-trailrunners-cup-ishikawa-okuradake-2027",
+      "name": "トレイルランナーズカップ石川大倉岳 2027（石川県）",
+      "prefecture": "石川県",
+      "lat": 36.5945,
+      "lng": 136.6256,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-da-monde-trail-challenge-spring-2027",
+      "name": "DA MONDE TRAIL Challenge Spring 2027（愛知県）",
+      "prefecture": "愛知県",
+      "lat": 35.1802,
+      "lng": 136.9066,
+      "kind": "event"
+    },
+    {
+      "id": "event:iwate-oshu-kirameki-2027",
+      "name": "第11回 いわて奥州きらめきマラソン 2027（岩手・奥州市 公認高速フル）",
+      "prefecture": "岩手県",
+      "lat": 39.19188,
+      "lng": 141.17433,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-tokyo-grand-trail-2027",
+      "name": "TokyoGrandTrail 2027（東京都）",
+      "prefecture": "東京都",
+      "lat": 35.82361,
+      "lng": 139.09345,
+      "kind": "event"
+    },
+    {
+      "id": "event:nxpd-mini-niseko-2027",
+      "name": "NXPD MiNi Niseko 2027（北海道・ニセコ アドベンチャーレース）",
+      "prefecture": "北海道",
+      "lat": 42.80503,
+      "lng": 140.68799,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-world-geopark-trail-run-2027",
+      "name": "世界ジオパークトレイルラン 2027（兵庫県）",
+      "prefecture": "兵庫県",
+      "lat": 34.6913,
+      "lng": 135.183,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-komono-four-peaks-trail-2027",
+      "name": "Komono Four Peaks Trail 2027（三重県）",
+      "prefecture": "三重県",
+      "lat": 35.04475,
+      "lng": 136.48123,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-amagi-attack-35-2027",
+      "name": "天城アタック35 2027（静岡県）",
+      "prefecture": "静岡県",
+      "lat": 34.75722,
+      "lng": 138.9875,
+      "kind": "event"
+    },
+    {
+      "id": "event:kurobe-meisui-marathon-2027",
+      "name": "第44回 カーター記念 黒部名水マラソン 2027（富山・黒部市 フル）",
+      "prefecture": "富山県",
+      "lat": 36.88184,
+      "lng": 137.42523,
+      "kind": "event"
+    },
+    {
+      "id": "event:chase-the-sun-japan-2027",
+      "name": "CHASE THE SUN JAPAN 2027（東京湾〜静岡沼津 250km/225km）",
+      "prefecture": "東京都",
+      "lat": 35.57833,
+      "lng": 139.78328,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-okumusashi-long-trail-race-2027",
+      "name": "奥武蔵ロングトレイルレース 2027（埼玉県）",
+      "prefecture": "埼玉県",
+      "lat": 35.857,
+      "lng": 139.6489,
+      "kind": "event"
+    },
+    {
+      "id": "event:the-peaks-r20-myoko2-2027",
+      "name": "The PEAKS ラウンド20 妙高2 2027（新潟・長野 228km/209km）",
+      "prefecture": "新潟県",
+      "lat": 36.86586,
+      "lng": 138.19002,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-tochigi-training-trail-nikko-2027",
+      "name": "栃木トレーニングトレイルレースin日光 2027（栃木県）",
+      "prefecture": "栃木県",
+      "lat": 36.5657,
+      "lng": 139.8836,
+      "kind": "event"
+    },
+    {
+      "id": "event:nara-ultra-marathon-2027",
+      "name": "第2回 奈良ウルトラマラソン 2027（奈良・橿原市 100km）",
+      "prefecture": "奈良県",
+      "lat": 34.5024,
+      "lng": 135.81082,
+      "kind": "event"
+    },
+    {
+      "id": "event:shimanami-surround-2027",
+      "name": "しまなみサラウンド 2027（広島・尾道市 生口島〜向島 100km/60km）",
+      "prefecture": "広島県",
+      "lat": 34.30595,
+      "lng": 133.08933,
+      "kind": "event"
+    },
+    {
+      "id": "event:yamaguchi-hagioukan-2027",
+      "name": "第6回 やまぐち萩往還マラニック＆ウォーク 2027（山口・歴史街道100km）",
+      "prefecture": "山口県",
+      "lat": 34.15754,
+      "lng": 131.43742,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-tamba100-adventure-trail-2027",
+      "name": "TAMBA100アドベンチャートレイル 2027（兵庫県）",
+      "prefecture": "兵庫県",
+      "lat": 35.1771,
+      "lng": 135.03584,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-okushinano100-2027",
+      "name": "奥信濃100 2027（長野県）",
+      "prefecture": "長野県",
+      "lat": 36.65131,
+      "lng": 138.18091,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-fuji-oshino-trail-2027",
+      "name": "Nordisk Mountain Trail 富士忍野高原トレイルレース 2027（山梨県）",
+      "prefecture": "山梨県",
+      "lat": 35.46005,
+      "lng": 138.84788,
+      "kind": "event"
+    },
+    {
+      "id": "event:23-mt-42shda-2027",
+      "name": "「富士の国やまなし」第23回 Mt.富士ヒルクライム",
+      "prefecture": "山梨県",
+      "lat": 35.49722,
+      "lng": 138.75501,
+      "kind": "event"
+    },
+    {
+      "id": "event:kuman100-2027",
+      "name": "クマン100 2027（広島県江田島市 100マイル トレイルランニング）",
+      "prefecture": "広島県",
+      "lat": 34.28444,
+      "lng": 132.47878,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-echigo-country-trail-2027",
+      "name": "越後カントリートレイル 2027（新潟県）",
+      "prefecture": "新潟県",
+      "lat": 37.90245,
+      "lng": 139.02324,
+      "kind": "event"
+    },
+    {
+      "id": "event:hidatakayama-ultra-2027",
+      "name": "第15回 飛騨高山ウルトラマラソン 2027（岐阜・高山市 100km/71km）",
+      "prefecture": "岐阜県",
+      "lat": 36.15018,
+      "lng": 137.233,
+      "kind": "event"
+    },
+    {
+      "id": "event:iwate-ginga-ultra-2027",
+      "name": "第21回 いわて銀河ウルトラマラソン 2027（岩手・北上市 100km/50km）",
+      "prefecture": "岩手県",
+      "lat": 39.25991,
+      "lng": 141.09036,
+      "kind": "event"
+    },
+    {
+      "id": "event:mukatsuku-double-marathon-2027",
+      "name": "第11回 JAL向津具（むかつく）ダブルマラソン 2027（山口・長門市 84.39km）",
+      "prefecture": "山口県",
+      "lat": 34.3676,
+      "lng": 131.04733,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-grand-diamond-trail-2027",
+      "name": "グランドダイヤモンドトレイル 2027（奈良県）",
+      "prefecture": "奈良県",
+      "lat": 34.6853,
+      "lng": 135.8327,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kaga-spa-trail-endurance-100-by-utmb-2027",
+      "name": "Kaga Spa Trail Endurance 100 by UTMB® 2027（石川県）",
+      "prefecture": "石川県",
+      "lat": 36.5945,
+      "lng": 136.6256,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-sapporo-teine-trail-2027",
+      "name": "マムートCUP サッポロ・テイネトレイル 2027（北海道）",
+      "prefecture": "北海道",
+      "lat": 43.0772,
+      "lng": 141.1981,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-deep-japan-ultra-100-niigata-2027",
+      "name": "DEEP JAPAN ULTRA 100 2027（新潟県）",
+      "prefecture": "新潟県",
+      "lat": 37.90245,
+      "lng": 139.02324,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-hachimoriyama-otakane-trail-festa-2027",
+      "name": "八森山・大高根山トレイルフェスタ 2027（山形県）",
+      "prefecture": "山形県",
+      "lat": 38.2404,
+      "lng": 140.3633,
+      "kind": "event"
+    },
+    {
+      "id": "event:hakodate-marathon-2027",
+      "name": "2027 函館マラソン（北海道・函館市 絶景＆グルメ公認フルマラソン）",
+      "prefecture": "北海道",
+      "lat": 41.78544,
+      "lng": 140.74788,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kaizukiyama-hakuryu-trail-run-2027",
+      "name": "貝月山白龍トレイルラン 2027（岐阜県）",
+      "prefecture": "岐阜県",
+      "lat": 35.3912,
+      "lng": 136.7223,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-tsurugi-sanroku-trail-du-kamiichi-2027",
+      "name": "つるぎ山麓トレイルdu上市 2027（富山県）",
+      "prefecture": "富山県",
+      "lat": 36.69527,
+      "lng": 137.2113,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-round-girls-100-2027",
+      "name": "ROUND GIRLS 100 2027（静岡県）",
+      "prefecture": "静岡県",
+      "lat": 34.9769,
+      "lng": 138.3831,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-okuhiei-ogitanada-trail-run-2027",
+      "name": "奥比叡・仰木棚田トレイルラン 2027（滋賀県）",
+      "prefecture": "滋賀県",
+      "lat": 35.0045,
+      "lng": 135.8686,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-osj-ontake100-2027",
+      "name": "OSJ ONTAKE100 2027（長野県）",
+      "prefecture": "長野県",
+      "lat": 36.42417,
+      "lng": 137.85445,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-ikoma-summer-trail-2027",
+      "name": "生駒トレイルラン＜夏山＞ 2027（大阪府）",
+      "prefecture": "大阪府",
+      "lat": 34.76861,
+      "lng": 135.66965,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-okuhida-trail-run-2027",
+      "name": "奥飛騨トレイルラン 2027（岐阜県）",
+      "prefecture": "岐阜県",
+      "lat": 35.3912,
+      "lng": 136.7223,
+      "kind": "event"
+    },
+    {
+      "id": "event:nxpd-niseko-expedition-2027",
+      "name": "NXPD 2027（NISEKO EXPEDITION・北海道ニセコ 4日間本戦）",
+      "prefecture": "北海道",
+      "lat": 42.80503,
+      "lng": 140.68799,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-mt-rokko-trail-run-summer-picnic-2027",
+      "name": "Mt.六甲トレイルラン サマーピクニック 2027（兵庫県）",
+      "prefecture": "兵庫県",
+      "lat": 34.6913,
+      "lng": 135.183,
+      "kind": "event"
+    },
+    {
+      "id": "event:tsurui-2027-hxc1wt-2027",
+      "name": "TSURUIサイクルスポーツフェスティバル 2027（ツルサイ2027）",
+      "prefecture": "北海道",
+      "lat": 43.0642,
+      "lng": 141.3469,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kyoto-grand-traverse-2027",
+      "name": "京都一周グランドトラバース 2027（京都府）",
+      "prefecture": "京都府",
+      "lat": 35.02124,
+      "lng": 135.75562,
+      "kind": "event"
+    },
+    {
+      "id": "event:nxpd-jeanne-niseko-2027",
+      "name": "NXPD JEANNE Niseko 2027（北海道・ニセコ 女性限定アドベンチャーレース）",
+      "prefecture": "北海道",
+      "lat": 42.80503,
+      "lng": 140.68799,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-shiwa-azumane-trail-2027",
+      "name": "紫波あづまねトレイル 2027（岩手県）",
+      "prefecture": "岩手県",
+      "lat": 39.70391,
+      "lng": 141.13736,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-furano-trail-run-2027",
+      "name": "富良野トレイルラン 2027（北海道）",
+      "prefecture": "北海道",
+      "lat": 43.3421,
+      "lng": 142.3832,
+      "kind": "event"
+    },
+    {
+      "id": "event:nxpd-mini-taiki-2027",
+      "name": "NXPD MiNi Taiki 2027（北海道・大樹町 アドベンチャーレース）",
+      "prefecture": "北海道",
+      "lat": 42.4977,
+      "lng": 143.27899,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-trainic-world-ogose-tokigawa-2027",
+      "name": "トレニックワールド in おごせ･ときがわ 50km & 30km 2027（埼玉県）",
+      "prefecture": "埼玉県",
+      "lat": 35.97962,
+      "lng": 139.27545,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-lake-biwa-100-2027",
+      "name": "LAKE BIWA 100 2027（三重県）",
+      "prefecture": "三重県",
+      "lat": 34.7303,
+      "lng": 136.5086,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-kyoto-isshu-trail-run-2027",
+      "name": "京都一周トレイルラン 2027（京都府）",
+      "prefecture": "京都府",
+      "lat": 35.02124,
+      "lng": 135.75562,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-matsudaira-tenka-trailrun-2027",
+      "name": "松平天下トレイルラン 2027（愛知県）",
+      "prefecture": "愛知県",
+      "lat": 35.1802,
+      "lng": 136.9066,
+      "kind": "event"
+    },
+    {
+      "id": "event:arjs-2027-r4-myoko",
+      "name": "ARJS 2027 第4戦 妙高大会",
+      "prefecture": "新潟県",
+      "lat": 37.02527,
+      "lng": 138.25334,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-diamond-trail-run-2027",
+      "name": "ダイヤモンドトレイルラン チャンピオンシップ 2027（奈良県）",
+      "prefecture": "奈良県",
+      "lat": 34.48917,
+      "lng": 135.72667,
+      "kind": "event"
+    },
+    {
+      "id": "event:nxpd-jeanne-ichikawamisato-2027",
+      "name": "NXPD JEANNE Ichikawamisato 2027（山梨・市川三郷町 女性限定アドベンチャーレース）",
+      "prefecture": "山梨県",
+      "lat": 35.56519,
+      "lng": 138.5024,
+      "kind": "event"
+    },
+    {
+      "id": "event:trjp-sotochichi-45k-2027",
+      "name": "SoToCCHi 45k 2027（埼玉県）",
+      "prefecture": "埼玉県",
+      "lat": 36.11833,
+      "lng": 139.19305,
+      "kind": "event"
+    }
+  ],
+  "hubs": {
+    "stations": [
+      {
+        "id": "tokyo",
+        "name": "東京駅",
+        "lat": 35.6812,
+        "lng": 139.7671,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinagawa",
+        "name": "品川駅",
+        "lat": 35.6285,
+        "lng": 139.7388,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "ueno",
+        "name": "上野駅",
+        "lat": 35.7141,
+        "lng": 139.7774,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinyokohama",
+        "name": "新横浜駅",
+        "lat": 35.5075,
+        "lng": 139.6176,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "odawara",
+        "name": "小田原駅",
+        "lat": 35.2562,
+        "lng": 139.1556,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "omiya",
+        "name": "大宮駅",
+        "lat": 35.9064,
+        "lng": 139.624,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kumagaya",
+        "name": "熊谷駅",
+        "lat": 36.1397,
+        "lng": 139.3899,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "oyama",
+        "name": "小山駅",
+        "lat": 36.3129,
+        "lng": 139.8065,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "utsunomiya",
+        "name": "宇都宮駅",
+        "lat": 36.5591,
+        "lng": 139.8984,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "nasushiobara",
+        "name": "那須塩原駅",
+        "lat": 36.9316,
+        "lng": 140.0209,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "takasaki",
+        "name": "高崎駅",
+        "lat": 36.3224,
+        "lng": 139.0129,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "jomokogen",
+        "name": "上毛高原駅",
+        "lat": 36.6933,
+        "lng": 138.9774,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "mito",
+        "name": "水戸駅",
+        "lat": 36.3707,
+        "lng": 140.476,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "chiba",
+        "name": "千葉駅",
+        "lat": 35.6132,
+        "lng": 140.1135,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinshirakawa",
+        "name": "新白河駅",
+        "lat": 37.1228,
+        "lng": 140.1892,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "koriyama",
+        "name": "郡山駅",
+        "lat": 37.3985,
+        "lng": 140.3885,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "fukushima",
+        "name": "福島駅",
+        "lat": 37.7544,
+        "lng": 140.4596,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "yonezawa",
+        "name": "米沢駅",
+        "lat": 37.9096,
+        "lng": 140.1282,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "yamagata",
+        "name": "山形駅",
+        "lat": 38.2487,
+        "lng": 140.3276,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinjo",
+        "name": "新庄駅",
+        "lat": 38.7621,
+        "lng": 140.3081,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "sendai",
+        "name": "仙台駅",
+        "lat": 38.2601,
+        "lng": 140.8824,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "furukawa",
+        "name": "古川駅",
+        "lat": 38.5707,
+        "lng": 140.9675,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "ichinoseki",
+        "name": "一ノ関駅",
+        "lat": 38.9265,
+        "lng": 141.1387,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kitakami",
+        "name": "北上駅",
+        "lat": 39.2818,
+        "lng": 141.1221,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "morioka",
+        "name": "盛岡駅",
+        "lat": 39.7015,
+        "lng": 141.1362,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tazawako",
+        "name": "田沢湖駅",
+        "lat": 39.7001,
+        "lng": 140.7224,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kakunodate",
+        "name": "角館駅",
+        "lat": 39.5917,
+        "lng": 140.5715,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "omagari",
+        "name": "大曲駅",
+        "lat": 39.4658,
+        "lng": 140.4795,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "akita",
+        "name": "秋田駅",
+        "lat": 39.7169,
+        "lng": 140.1296,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hachinohe",
+        "name": "八戸駅",
+        "lat": 40.5092,
+        "lng": 141.4314,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shichinohetowada",
+        "name": "七戸十和田駅",
+        "lat": 40.7215,
+        "lng": 141.1524,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinaomori",
+        "name": "新青森駅",
+        "lat": 40.8276,
+        "lng": 140.6934,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinhakodatehokuto",
+        "name": "新函館北斗駅",
+        "lat": 41.9046,
+        "lng": 140.6484,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "hakodate",
+        "name": "函館駅",
+        "lat": 41.7737,
+        "lng": 140.7264,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "sapporo",
+        "name": "札幌駅",
+        "lat": 43.0686,
+        "lng": 141.3508,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "asahikawa",
+        "name": "旭川駅",
+        "lat": 43.7627,
+        "lng": 142.3587,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "obihiro",
+        "name": "帯広駅",
+        "lat": 42.918,
+        "lng": 143.202,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "kushiro",
+        "name": "釧路駅",
+        "lat": 42.9906,
+        "lng": 144.3822,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "echigoyuzawa",
+        "name": "越後湯沢駅",
+        "lat": 36.9358,
+        "lng": 138.8096,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "nagaoka",
+        "name": "長岡駅",
+        "lat": 37.4478,
+        "lng": 138.854,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "niigata",
+        "name": "新潟駅",
+        "lat": 37.912,
+        "lng": 139.0616,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "joetsumyoko",
+        "name": "上越妙高駅",
+        "lat": 37.0815,
+        "lng": 138.2456,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "itoigawa",
+        "name": "糸魚川駅",
+        "lat": 37.0434,
+        "lng": 137.8617,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "karuizawa",
+        "name": "軽井沢駅",
+        "lat": 36.3426,
+        "lng": 138.6349,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "ueda",
+        "name": "上田駅",
+        "lat": 36.3963,
+        "lng": 138.2504,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "nagano",
+        "name": "長野駅",
+        "lat": 36.6431,
+        "lng": 138.1887,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "matsumoto",
+        "name": "松本駅",
+        "lat": 36.2308,
+        "lng": 137.9643,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kofu",
+        "name": "甲府駅",
+        "lat": 35.6672,
+        "lng": 138.569,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "toyama",
+        "name": "富山駅",
+        "lat": 36.7018,
+        "lng": 137.2131,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kanazawa",
+        "name": "金沢駅",
+        "lat": 36.578,
+        "lng": 136.6478,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kagaonsen",
+        "name": "加賀温泉駅",
+        "lat": 36.3204,
+        "lng": 136.3514,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "fukui",
+        "name": "福井駅",
+        "lat": 36.0613,
+        "lng": 136.2233,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tsuruga",
+        "name": "敦賀駅",
+        "lat": 35.6448,
+        "lng": 136.0762,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "atami",
+        "name": "熱海駅",
+        "lat": 35.1037,
+        "lng": 139.0777,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "mishima",
+        "name": "三島駅",
+        "lat": 35.1264,
+        "lng": 138.9107,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shizuoka",
+        "name": "静岡駅",
+        "lat": 34.9717,
+        "lng": 138.3888,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hamamatsu",
+        "name": "浜松駅",
+        "lat": 34.7037,
+        "lng": 137.7347,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "toyohashi",
+        "name": "豊橋駅",
+        "lat": 34.7629,
+        "lng": 137.3819,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "nagoya",
+        "name": "名古屋駅",
+        "lat": 35.1709,
+        "lng": 136.8815,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "gifuhashima",
+        "name": "岐阜羽島駅",
+        "lat": 35.3156,
+        "lng": 136.6856,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "gifu",
+        "name": "岐阜駅",
+        "lat": 35.4095,
+        "lng": 136.7565,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tsu",
+        "name": "津駅",
+        "lat": 34.7341,
+        "lng": 136.5105,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "maibara",
+        "name": "米原駅",
+        "lat": 35.3147,
+        "lng": 136.2896,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kyoto",
+        "name": "京都駅",
+        "lat": 34.9858,
+        "lng": 135.7588,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinosaka",
+        "name": "新大阪駅",
+        "lat": 34.7335,
+        "lng": 135.5003,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "osaka",
+        "name": "大阪駅",
+        "lat": 34.7025,
+        "lng": 135.4959,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "nara",
+        "name": "奈良駅",
+        "lat": 34.6806,
+        "lng": 135.8188,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "wakayama",
+        "name": "和歌山駅",
+        "lat": 34.2323,
+        "lng": 135.1917,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinkobe",
+        "name": "新神戸駅",
+        "lat": 34.7066,
+        "lng": 135.1955,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "himeji",
+        "name": "姫路駅",
+        "lat": 34.8273,
+        "lng": 134.6908,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "okayama",
+        "name": "岡山駅",
+        "lat": 34.6665,
+        "lng": 133.918,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "fukuyama",
+        "name": "福山駅",
+        "lat": 34.4893,
+        "lng": 133.3612,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "mihara",
+        "name": "三原駅",
+        "lat": 34.4005,
+        "lng": 133.0825,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "higashihiroshima",
+        "name": "東広島駅",
+        "lat": 34.3917,
+        "lng": 132.7393,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hiroshima",
+        "name": "広島駅",
+        "lat": 34.3977,
+        "lng": 132.4754,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shiniwakuni",
+        "name": "新岩国駅",
+        "lat": 34.1481,
+        "lng": 132.1472,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tokuyama",
+        "name": "徳山駅",
+        "lat": 34.0513,
+        "lng": 131.8027,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinyamaguchi",
+        "name": "新山口駅",
+        "lat": 34.0933,
+        "lng": 131.397,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinshimonoseki",
+        "name": "新下関駅",
+        "lat": 34.0061,
+        "lng": 130.9489,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tottori",
+        "name": "鳥取駅",
+        "lat": 35.4937,
+        "lng": 134.2259,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "yonago",
+        "name": "米子駅",
+        "lat": 35.4232,
+        "lng": 133.3372,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "matsue",
+        "name": "松江駅",
+        "lat": 35.4638,
+        "lng": 133.0637,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "izumoshi",
+        "name": "出雲市駅",
+        "lat": 35.3609,
+        "lng": 132.7556,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "takamatsu",
+        "name": "高松駅",
+        "lat": 34.3511,
+        "lng": 134.0466,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "tokushima",
+        "name": "徳島駅",
+        "lat": 34.0746,
+        "lng": 134.5514,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "matsuyama",
+        "name": "松山駅",
+        "lat": 33.8403,
+        "lng": 132.7517,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "kochi",
+        "name": "高知駅",
+        "lat": 33.5673,
+        "lng": 133.5435,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "kokura",
+        "name": "小倉駅",
+        "lat": 33.8867,
+        "lng": 130.8825,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "hakata",
+        "name": "博多駅",
+        "lat": 33.5897,
+        "lng": 130.4207,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "kurume",
+        "name": "久留米駅",
+        "lat": 33.3198,
+        "lng": 130.5015,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "shintosu",
+        "name": "新鳥栖駅",
+        "lat": 33.3703,
+        "lng": 130.491,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "saga",
+        "name": "佐賀駅",
+        "lat": 33.2644,
+        "lng": 130.2974,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "takeoonsen",
+        "name": "武雄温泉駅",
+        "lat": 33.1965,
+        "lng": 130.0226,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "nagasaki",
+        "name": "長崎駅",
+        "lat": 32.7524,
+        "lng": 129.8706,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "kumamoto",
+        "name": "熊本駅",
+        "lat": 32.7897,
+        "lng": 130.6889,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "shinyatsushiro",
+        "name": "新八代駅",
+        "lat": 32.5179,
+        "lng": 130.6348,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "oita",
+        "name": "大分駅",
+        "lat": 33.2328,
+        "lng": 131.6064,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "beppu",
+        "name": "別府駅",
+        "lat": 33.2793,
+        "lng": 131.5003,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "miyazaki",
+        "name": "宮崎駅",
+        "lat": 31.9158,
+        "lng": 131.4322,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "sendai-kagoshima",
+        "name": "川内駅",
+        "lat": 31.8136,
+        "lng": 130.3125,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "kagoshimachuo",
+        "name": "鹿児島中央駅",
+        "lat": 31.5839,
+        "lng": 130.5416,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "shinchitosekuko",
+        "name": "新千歳空港駅",
+        "lat": 42.7875,
+        "lng": 141.6813,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "otaru",
+        "name": "小樽駅",
+        "lat": 43.1976,
+        "lng": 140.9938,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "tomakomai",
+        "name": "苫小牧駅",
+        "lat": 42.6396,
+        "lng": 141.5966,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "muroran",
+        "name": "東室蘭駅",
+        "lat": 42.3469,
+        "lng": 141.0235,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "kutchan",
+        "name": "倶知安駅",
+        "lat": 42.9019,
+        "lng": 140.7453,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "furano",
+        "name": "富良野駅",
+        "lat": 43.3467,
+        "lng": 142.3917,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "kitami",
+        "name": "北見駅",
+        "lat": 43.8054,
+        "lng": 143.8965,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "abashiri",
+        "name": "網走駅",
+        "lat": 44.0199,
+        "lng": 144.2542,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "wakkanai",
+        "name": "稚内駅",
+        "lat": 45.4167,
+        "lng": 141.6772,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "nemuro",
+        "name": "根室駅",
+        "lat": 43.3266,
+        "lng": 145.5829,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "aomori",
+        "name": "青森駅",
+        "lat": 40.8292,
+        "lng": 140.7347,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hirosaki",
+        "name": "弘前駅",
+        "lat": 40.5992,
+        "lng": 140.4851,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "misawa",
+        "name": "三沢駅",
+        "lat": 40.6694,
+        "lng": 141.3529,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "odate",
+        "name": "大館駅",
+        "lat": 40.2869,
+        "lng": 140.5582,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "yokote",
+        "name": "横手駅",
+        "lat": 39.3105,
+        "lng": 140.5605,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "noshiro",
+        "name": "東能代駅",
+        "lat": 40.1912,
+        "lng": 140.0604,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "miyako",
+        "name": "宮古駅",
+        "lat": 39.6401,
+        "lng": 141.9471,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hanamaki",
+        "name": "新花巻駅",
+        "lat": 39.4063,
+        "lng": 141.1731,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "ishinomaki",
+        "name": "石巻駅",
+        "lat": 38.4352,
+        "lng": 141.3032,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shiroishizao",
+        "name": "白石蔵王駅",
+        "lat": 37.9949,
+        "lng": 140.6327,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "sakata",
+        "name": "酒田駅",
+        "lat": 38.9221,
+        "lng": 139.8465,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tsuruoka",
+        "name": "鶴岡駅",
+        "lat": 38.7393,
+        "lng": 139.8351,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tendo",
+        "name": "天童駅",
+        "lat": 38.3601,
+        "lng": 140.3702,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "aizuwakamatsu",
+        "name": "会津若松駅",
+        "lat": 37.5082,
+        "lng": 139.9301,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "iwaki",
+        "name": "いわき駅",
+        "lat": 37.0581,
+        "lng": 140.8924,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tsuchiura",
+        "name": "土浦駅",
+        "lat": 36.0785,
+        "lng": 140.2064,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hitachi",
+        "name": "日立駅",
+        "lat": 36.591,
+        "lng": 140.6621,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "nikko",
+        "name": "日光駅",
+        "lat": 36.7475,
+        "lng": 139.622,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "maebashi",
+        "name": "前橋駅",
+        "lat": 36.3834,
+        "lng": 139.0731,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "minakami",
+        "name": "水上駅",
+        "lat": 36.7785,
+        "lng": 138.9693,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "honjowaseda",
+        "name": "本庄早稲田駅",
+        "lat": 36.2188,
+        "lng": 139.1806,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "chichibu",
+        "name": "西武秩父駅",
+        "lat": 35.9896,
+        "lng": 139.0836,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "narita",
+        "name": "成田駅",
+        "lat": 35.7775,
+        "lng": 140.3142,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tateyama",
+        "name": "館山駅",
+        "lat": 34.9963,
+        "lng": 139.8615,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "chosi",
+        "name": "銚子駅",
+        "lat": 35.7294,
+        "lng": 140.8276,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kisarazu",
+        "name": "木更津駅",
+        "lat": 35.3814,
+        "lng": 139.9261,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinjuku",
+        "name": "新宿駅",
+        "lat": 35.6896,
+        "lng": 139.7006,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shibuya",
+        "name": "渋谷駅",
+        "lat": 35.658,
+        "lng": 139.7016,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "ikebukuro",
+        "name": "池袋駅",
+        "lat": 35.7295,
+        "lng": 139.7109,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hachioji",
+        "name": "八王子駅",
+        "lat": 35.6556,
+        "lng": 139.3389,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tachikawa",
+        "name": "立川駅",
+        "lat": 35.698,
+        "lng": 139.4138,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "ome",
+        "name": "青梅駅",
+        "lat": 35.7905,
+        "lng": 139.2582,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "yokohama",
+        "name": "横浜駅",
+        "lat": 35.4658,
+        "lng": 139.6223,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kamakura",
+        "name": "鎌倉駅",
+        "lat": 35.319,
+        "lng": 139.5504,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hadano",
+        "name": "秦野駅",
+        "lat": 35.3703,
+        "lng": 139.2259,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "otsuki",
+        "name": "大月駅",
+        "lat": 35.6132,
+        "lng": 138.9428,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kawaguchiko",
+        "name": "河口湖駅",
+        "lat": 35.4982,
+        "lng": 138.7688,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kobuchizawa",
+        "name": "小淵沢駅",
+        "lat": 35.864,
+        "lng": 138.3168,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "chino",
+        "name": "茅野駅",
+        "lat": 35.9942,
+        "lng": 138.1522,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shiojiri",
+        "name": "塩尻駅",
+        "lat": 36.1146,
+        "lng": 137.948,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hakuba",
+        "name": "白馬駅",
+        "lat": 36.6975,
+        "lng": 137.8617,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "iiyama",
+        "name": "飯山駅",
+        "lat": 36.845,
+        "lng": 138.3596,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "sakudaira",
+        "name": "佐久平駅",
+        "lat": 36.2775,
+        "lng": 138.4631,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "iida",
+        "name": "飯田駅",
+        "lat": 35.5194,
+        "lng": 137.8213,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tsubamesanjo",
+        "name": "燕三条駅",
+        "lat": 37.6481,
+        "lng": 138.939,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "urasa",
+        "name": "浦佐駅",
+        "lat": 37.1678,
+        "lng": 138.9225,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "naoezsu",
+        "name": "直江津駅",
+        "lat": 37.1704,
+        "lng": 138.2423,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "murakami",
+        "name": "村上駅",
+        "lat": 38.2216,
+        "lng": 139.4651,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kurobeunazukionsen",
+        "name": "黒部宇奈月温泉駅",
+        "lat": 36.8741,
+        "lng": 137.4809,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shintakaoka",
+        "name": "新高岡駅",
+        "lat": 36.7267,
+        "lng": 137.0117,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "nanao",
+        "name": "七尾駅",
+        "lat": 37.0434,
+        "lng": 136.9636,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "komatsu",
+        "name": "小松駅",
+        "lat": 36.4017,
+        "lng": 136.4533,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "echizentakefu",
+        "name": "越前たけふ駅",
+        "lat": 35.9016,
+        "lng": 136.1972,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "obama",
+        "name": "小浜駅",
+        "lat": 35.4926,
+        "lng": 135.7478,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shin-fuji",
+        "name": "新富士駅",
+        "lat": 35.1421,
+        "lng": 138.6634,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kakegawa",
+        "name": "掛川駅",
+        "lat": 34.7692,
+        "lng": 138.0148,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "ito",
+        "name": "伊東駅",
+        "lat": 34.9746,
+        "lng": 139.0921,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shimoda",
+        "name": "伊豆急下田駅",
+        "lat": 34.6788,
+        "lng": 138.9442,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "gotemba",
+        "name": "御殿場駅",
+        "lat": 35.3005,
+        "lng": 138.9345,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "mikawaanjo",
+        "name": "三河安城駅",
+        "lat": 34.969,
+        "lng": 137.0609,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kanayama",
+        "name": "金山駅",
+        "lat": 35.1431,
+        "lng": 136.9009,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "takayama",
+        "name": "高山駅",
+        "lat": 36.1408,
+        "lng": 137.2512,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tajimi",
+        "name": "多治見駅",
+        "lat": 35.335,
+        "lng": 137.1211,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "nakatsugawa",
+        "name": "中津川駅",
+        "lat": 35.5008,
+        "lng": 137.5036,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "yokkaichi",
+        "name": "四日市駅",
+        "lat": 34.9628,
+        "lng": 136.6298,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "matsusaka",
+        "name": "松阪駅",
+        "lat": 34.5772,
+        "lng": 136.5356,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "iseshi",
+        "name": "伊勢市駅",
+        "lat": 34.4914,
+        "lng": 136.7097,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "owase",
+        "name": "尾鷲駅",
+        "lat": 34.0744,
+        "lng": 136.1903,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kumanoshi",
+        "name": "熊野市駅",
+        "lat": 33.8891,
+        "lng": 136.0981,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "otsu",
+        "name": "大津駅",
+        "lat": 35.0029,
+        "lng": 135.8648,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kusatsu",
+        "name": "草津駅",
+        "lat": 35.0226,
+        "lng": 135.9616,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "nagahama",
+        "name": "長浜駅",
+        "lat": 35.3782,
+        "lng": 136.2654,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "fukuchiyama",
+        "name": "福知山駅",
+        "lat": 35.2966,
+        "lng": 135.1193,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "maizuru",
+        "name": "西舞鶴駅",
+        "lat": 35.4426,
+        "lng": 135.3312,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "amanohashidate",
+        "name": "天橋立駅",
+        "lat": 35.557,
+        "lng": 135.1843,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tennoji",
+        "name": "天王寺駅",
+        "lat": 34.6466,
+        "lng": 135.5136,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kansaiairport-st",
+        "name": "関西空港駅",
+        "lat": 34.4348,
+        "lng": 135.2442,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "sannomiya",
+        "name": "三ノ宮駅",
+        "lat": 34.6946,
+        "lng": 135.1951,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "nishiakashi",
+        "name": "西明石駅",
+        "lat": 34.6665,
+        "lng": 134.9606,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "aioi",
+        "name": "相生駅",
+        "lat": 34.8178,
+        "lng": 134.4744,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "toyooka",
+        "name": "豊岡駅",
+        "lat": 35.5441,
+        "lng": 134.8141,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kinosakionsen",
+        "name": "城崎温泉駅",
+        "lat": 35.6244,
+        "lng": 134.8136,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kashihara",
+        "name": "大和八木駅",
+        "lat": 34.5131,
+        "lng": 135.792,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tanabe",
+        "name": "紀伊田辺駅",
+        "lat": 33.7335,
+        "lng": 135.3834,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shirahama",
+        "name": "白浜駅",
+        "lat": 33.6889,
+        "lng": 135.3879,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shingu",
+        "name": "新宮駅",
+        "lat": 33.7263,
+        "lng": 135.9939,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kurayoshi",
+        "name": "倉吉駅",
+        "lat": 35.4557,
+        "lng": 133.8482,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "oda",
+        "name": "大田市駅",
+        "lat": 35.1932,
+        "lng": 132.4979,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hamada",
+        "name": "浜田駅",
+        "lat": 34.8944,
+        "lng": 132.0882,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "masuda",
+        "name": "益田駅",
+        "lat": 34.6776,
+        "lng": 131.8369,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tsuwano",
+        "name": "津和野駅",
+        "lat": 34.4706,
+        "lng": 131.7717,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinkurashiki",
+        "name": "新倉敷駅",
+        "lat": 34.565,
+        "lng": 133.6787,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kurashiki",
+        "name": "倉敷駅",
+        "lat": 34.602,
+        "lng": 133.7654,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "tsuyama",
+        "name": "津山駅",
+        "lat": 35.0564,
+        "lng": 134.0005,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "niimi",
+        "name": "新見駅",
+        "lat": 34.9854,
+        "lng": 133.4573,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shinonomichi",
+        "name": "新尾道駅",
+        "lat": 34.4326,
+        "lng": 133.1924,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "onomichi",
+        "name": "尾道駅",
+        "lat": 34.4049,
+        "lng": 133.1932,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "miyoshi",
+        "name": "三次駅",
+        "lat": 34.8012,
+        "lng": 132.8529,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "kure",
+        "name": "呉駅",
+        "lat": 34.2442,
+        "lng": 132.5567,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "iwakuni",
+        "name": "岩国駅",
+        "lat": 34.1722,
+        "lng": 132.2266,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "yamaguchi",
+        "name": "山口駅",
+        "lat": 34.1731,
+        "lng": 131.481,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "hagi",
+        "name": "東萩駅",
+        "lat": 34.4096,
+        "lng": 131.4119,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "asa",
+        "name": "厚狭駅",
+        "lat": 34.0537,
+        "lng": 131.1585,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "shimonoseki",
+        "name": "下関駅",
+        "lat": 33.9499,
+        "lng": 130.9222,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "sakaide",
+        "name": "坂出駅",
+        "lat": 34.3125,
+        "lng": 133.8569,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "utazu",
+        "name": "宇多津駅",
+        "lat": 34.3075,
+        "lng": 133.8128,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "marugame",
+        "name": "丸亀駅",
+        "lat": 34.2923,
+        "lng": 133.7927,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "kotohira",
+        "name": "琴平駅",
+        "lat": 34.1904,
+        "lng": 133.8211,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "kanonji",
+        "name": "観音寺駅",
+        "lat": 34.1223,
+        "lng": 133.6531,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "iyomishima",
+        "name": "伊予三島駅",
+        "lat": 33.9781,
+        "lng": 133.5484,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "niihama",
+        "name": "新居浜駅",
+        "lat": 33.9519,
+        "lng": 133.2974,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "iyo-saijo",
+        "name": "伊予西条駅",
+        "lat": 33.9122,
+        "lng": 133.1782,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "imabari",
+        "name": "今治駅",
+        "lat": 34.0643,
+        "lng": 132.9935,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "iyo-ozu",
+        "name": "伊予大洲駅",
+        "lat": 33.5162,
+        "lng": 132.5446,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "yawatahama",
+        "name": "八幡浜駅",
+        "lat": 33.4573,
+        "lng": 132.4293,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "uwajima",
+        "name": "宇和島駅",
+        "lat": 33.2279,
+        "lng": 132.5621,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "naruto",
+        "name": "鳴門駅",
+        "lat": 34.1752,
+        "lng": 134.6095,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "awakamojima",
+        "name": "鴨島駅",
+        "lat": 34.0715,
+        "lng": 134.3547,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "awaikeda",
+        "name": "阿波池田駅",
+        "lat": 34.0279,
+        "lng": 133.8056,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "anan",
+        "name": "阿南駅",
+        "lat": 33.9182,
+        "lng": 134.6611,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "kaifu",
+        "name": "阿波海南駅",
+        "lat": 33.6063,
+        "lng": 134.3519,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "oboke",
+        "name": "大歩危駅",
+        "lat": 33.8842,
+        "lng": 133.7606,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "gomen",
+        "name": "後免駅",
+        "lat": 33.5786,
+        "lng": 133.6438,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "susaki",
+        "name": "須崎駅",
+        "lat": 33.3905,
+        "lng": 133.2858,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "kubokawa",
+        "name": "窪川駅",
+        "lat": 33.2121,
+        "lng": 133.1369,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "nakamura",
+        "name": "中村駅",
+        "lat": 32.9873,
+        "lng": 132.9442,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "sukumo",
+        "name": "宿毛駅",
+        "lat": 32.9317,
+        "lng": 132.7204,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "ororio",
+        "name": "折尾駅",
+        "lat": 33.8639,
+        "lng": 130.7115,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "chikugofunagoya",
+        "name": "筑後船小屋駅",
+        "lat": 33.1782,
+        "lng": 130.4912,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "shinoomuta",
+        "name": "新大牟田駅",
+        "lat": 33.0637,
+        "lng": 130.491,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "yukuhashi",
+        "name": "行橋駅",
+        "lat": 33.7294,
+        "lng": 130.9718,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "karatsu",
+        "name": "唐津駅",
+        "lat": 33.4465,
+        "lng": 129.9685,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "ureshinoonsen",
+        "name": "嬉野温泉駅",
+        "lat": 33.1032,
+        "lng": 130.0056,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "sasebo",
+        "name": "佐世保駅",
+        "lat": 33.1642,
+        "lng": 129.7254,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "isahaya",
+        "name": "諫早駅",
+        "lat": 32.8519,
+        "lng": 130.0419,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "shinomura",
+        "name": "新大村駅",
+        "lat": 32.9277,
+        "lng": 129.9585,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "shintamana",
+        "name": "新玉名駅",
+        "lat": 32.9426,
+        "lng": 130.5736,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "aso",
+        "name": "阿蘇駅",
+        "lat": 32.9367,
+        "lng": 131.0801,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "hitoyoshi",
+        "name": "人吉駅",
+        "lat": 32.2158,
+        "lng": 130.7541,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "shinminamata",
+        "name": "新水俣駅",
+        "lat": 32.2122,
+        "lng": 130.4282,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "nakatsu",
+        "name": "中津駅",
+        "lat": 33.5992,
+        "lng": 131.1885,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "yufuin",
+        "name": "由布院駅",
+        "lat": 33.2622,
+        "lng": 131.3551,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "hita",
+        "name": "日田駅",
+        "lat": 33.3175,
+        "lng": 130.9389,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "saiki",
+        "name": "佐伯駅",
+        "lat": 32.9681,
+        "lng": 131.9022,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "nobeoka",
+        "name": "延岡駅",
+        "lat": 32.5897,
+        "lng": 131.6736,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "miyakonojo",
+        "name": "都城駅",
+        "lat": 31.7351,
+        "lng": 131.0746,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "izumi-kagoshima",
+        "name": "出水駅",
+        "lat": 32.0897,
+        "lng": 130.3587,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "kirishimajingu",
+        "name": "霧島神宮駅",
+        "lat": 31.8256,
+        "lng": 130.8617,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "ibusuki",
+        "name": "指宿駅",
+        "lat": 31.2369,
+        "lng": 130.6431,
+        "islandGroup": "kyushu"
+      }
+    ],
+    "airports": [
+      {
+        "id": "HND",
+        "name": "羽田",
+        "lat": 35.5494,
+        "lng": 139.7798,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "NRT",
+        "name": "成田",
+        "lat": 35.772,
+        "lng": 140.3929,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "IBR",
+        "name": "茨城",
+        "lat": 36.1811,
+        "lng": 140.4156,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "ITM",
+        "name": "伊丹",
+        "lat": 34.7855,
+        "lng": 135.4382,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "KIX",
+        "name": "関西",
+        "lat": 34.4347,
+        "lng": 135.2442,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "UKB",
+        "name": "神戸",
+        "lat": 34.6328,
+        "lng": 135.2239,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "NGO",
+        "name": "中部",
+        "lat": 34.8584,
+        "lng": 136.8054,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "NKM",
+        "name": "小牧",
+        "lat": 35.255,
+        "lng": 136.9244,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "CTS",
+        "name": "新千歳",
+        "lat": 42.7752,
+        "lng": 141.6923,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "HKD",
+        "name": "函館",
+        "lat": 41.77,
+        "lng": 140.8222,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "AKJ",
+        "name": "旭川",
+        "lat": 43.6708,
+        "lng": 142.4475,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "OBO",
+        "name": "帯広",
+        "lat": 42.7333,
+        "lng": 143.2172,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "KUH",
+        "name": "釧路",
+        "lat": 43.041,
+        "lng": 144.1931,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "MMB",
+        "name": "女満別",
+        "lat": 43.8806,
+        "lng": 144.1641,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "WKJ",
+        "name": "稚内",
+        "lat": 45.4042,
+        "lng": 141.8008,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "AOJ",
+        "name": "青森",
+        "lat": 40.7347,
+        "lng": 140.6908,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "MSJ",
+        "name": "三沢",
+        "lat": 40.7032,
+        "lng": 141.3684,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "HNA",
+        "name": "花巻",
+        "lat": 39.4286,
+        "lng": 141.1353,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "SDJ",
+        "name": "仙台",
+        "lat": 38.1397,
+        "lng": 140.9169,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "AXT",
+        "name": "秋田",
+        "lat": 39.6156,
+        "lng": 140.2186,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "GAJ",
+        "name": "山形",
+        "lat": 38.4119,
+        "lng": 140.3714,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "FKS",
+        "name": "福島",
+        "lat": 37.2275,
+        "lng": 140.4281,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "KIJ",
+        "name": "新潟",
+        "lat": 37.9558,
+        "lng": 139.1117,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "TOY",
+        "name": "富山",
+        "lat": 36.6483,
+        "lng": 137.1875,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "KMQ",
+        "name": "小松",
+        "lat": 36.3946,
+        "lng": 136.4065,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "MMJ",
+        "name": "松本",
+        "lat": 36.1668,
+        "lng": 137.9227,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "FSZ",
+        "name": "静岡",
+        "lat": 34.7961,
+        "lng": 138.1894,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "SHM",
+        "name": "白浜",
+        "lat": 33.6622,
+        "lng": 135.3644,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "OKJ",
+        "name": "岡山",
+        "lat": 34.7569,
+        "lng": 133.8553,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "HIJ",
+        "name": "広島",
+        "lat": 34.4361,
+        "lng": 132.9194,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "IWK",
+        "name": "岩国",
+        "lat": 34.1439,
+        "lng": 132.2356,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "UBJ",
+        "name": "山口宇部",
+        "lat": 33.93,
+        "lng": 131.2786,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "TTJ",
+        "name": "鳥取",
+        "lat": 35.5301,
+        "lng": 134.1666,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "YGJ",
+        "name": "米子",
+        "lat": 35.4922,
+        "lng": 133.2364,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "IZO",
+        "name": "出雲",
+        "lat": 35.4136,
+        "lng": 132.89,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "TAK",
+        "name": "高松",
+        "lat": 34.2142,
+        "lng": 134.0156,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "TKS",
+        "name": "徳島",
+        "lat": 34.1328,
+        "lng": 134.6067,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "MYJ",
+        "name": "松山",
+        "lat": 33.8272,
+        "lng": 132.6997,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "KCZ",
+        "name": "高知",
+        "lat": 33.5461,
+        "lng": 133.6694,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "FUK",
+        "name": "福岡",
+        "lat": 33.5859,
+        "lng": 130.4511,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "KKJ",
+        "name": "北九州",
+        "lat": 33.8459,
+        "lng": 131.0347,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "HSG",
+        "name": "佐賀",
+        "lat": 33.1497,
+        "lng": 130.3022,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "NGS",
+        "name": "長崎",
+        "lat": 32.9169,
+        "lng": 129.9136,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "KMJ",
+        "name": "熊本",
+        "lat": 32.8373,
+        "lng": 130.8551,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "OIT",
+        "name": "大分",
+        "lat": 33.4794,
+        "lng": 131.7372,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "KMI",
+        "name": "宮崎",
+        "lat": 31.8772,
+        "lng": 131.4486,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "KOJ",
+        "name": "鹿児島",
+        "lat": 31.8034,
+        "lng": 130.7194,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "OKA",
+        "name": "那覇",
+        "lat": 26.1958,
+        "lng": 127.6459,
+        "islandGroup": "okinawa"
+      },
+      {
+        "id": "MMY",
+        "name": "宮古",
+        "lat": 24.7828,
+        "lng": 125.295,
+        "islandGroup": "okinawa"
+      },
+      {
+        "id": "ISG",
+        "name": "石垣",
+        "lat": 24.3964,
+        "lng": 124.245,
+        "islandGroup": "okinawa"
+      }
+    ],
+    "busHubs": [
+      {
+        "id": "bus-sapporo",
+        "name": "札幌駅バスターミナル",
+        "lat": 43.068,
+        "lng": 141.351,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "bus-hakodate",
+        "name": "函館駅前バスターミナル",
+        "lat": 41.7735,
+        "lng": 140.7267,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "bus-asahikawa",
+        "name": "旭川駅前バスターミナル",
+        "lat": 43.763,
+        "lng": 142.3585,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "bus-aomori",
+        "name": "青森駅前",
+        "lat": 40.8286,
+        "lng": 140.7346,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-morioka",
+        "name": "盛岡駅西口バスターミナル",
+        "lat": 39.7016,
+        "lng": 141.1342,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-sendai",
+        "name": "仙台駅東口・西口バスプール",
+        "lat": 38.2602,
+        "lng": 140.8835,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-akita",
+        "name": "秋田駅東口バスターミナル",
+        "lat": 39.7171,
+        "lng": 140.1306,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-yamagata",
+        "name": "山形駅前バスターミナル",
+        "lat": 38.2489,
+        "lng": 140.3282,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-fukushima",
+        "name": "福島駅東口バスターミナル",
+        "lat": 37.7545,
+        "lng": 140.4603,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-koriyama",
+        "name": "郡山駅前バスターミナル",
+        "lat": 37.3982,
+        "lng": 140.388,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-mito",
+        "name": "水戸駅南口",
+        "lat": 36.3701,
+        "lng": 140.4762,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-utsunomiya",
+        "name": "宇都宮駅西口",
+        "lat": 36.5591,
+        "lng": 139.8976,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-takasaki",
+        "name": "高崎駅東口",
+        "lat": 36.3222,
+        "lng": 139.0138,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-omiya",
+        "name": "大宮駅西口バスターミナル",
+        "lat": 35.9062,
+        "lng": 139.6227,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-chiba",
+        "name": "千葉駅・TDL周辺",
+        "lat": 35.6132,
+        "lng": 140.1135,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-shinjuku",
+        "name": "バスタ新宿（新宿南口）",
+        "lat": 35.6887,
+        "lng": 139.7007,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-tokyo",
+        "name": "バスターミナル東京八重洲・東京駅",
+        "lat": 35.6803,
+        "lng": 139.7705,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-yokohama",
+        "name": "横浜駅東口（YCAT）",
+        "lat": 35.4658,
+        "lng": 139.6251,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-niigata",
+        "name": "新潟駅万代口バスターミナル",
+        "lat": 37.9126,
+        "lng": 139.0611,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-toyama",
+        "name": "富山駅前バスターミナル",
+        "lat": 36.7014,
+        "lng": 137.213,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-kanazawa",
+        "name": "金沢駅東口・西口バスターミナル",
+        "lat": 36.5782,
+        "lng": 136.6479,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-fukui",
+        "name": "福井駅東口バスターミナル",
+        "lat": 36.0615,
+        "lng": 136.224,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-kofu",
+        "name": "甲府駅南口バスターミナル",
+        "lat": 35.6669,
+        "lng": 138.5688,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-nagano",
+        "name": "長野駅東口・善光寺口",
+        "lat": 36.6431,
+        "lng": 138.189,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-matsumoto",
+        "name": "松本バスターミナル（松本駅前）",
+        "lat": 36.2301,
+        "lng": 137.9657,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-gifu",
+        "name": "名鉄岐阜・JR岐阜バスターミナル",
+        "lat": 35.4112,
+        "lng": 136.7595,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-shizuoka",
+        "name": "静岡駅北口バスターミナル",
+        "lat": 34.9722,
+        "lng": 138.3885,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-hamamatsu",
+        "name": "浜松駅バスターミナル",
+        "lat": 34.7039,
+        "lng": 137.7346,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-nagoya",
+        "name": "名古屋駅太閤通口・名鉄バスセンター",
+        "lat": 35.1695,
+        "lng": 136.8842,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-tsu",
+        "name": "津駅・近鉄四日市バス乗り場",
+        "lat": 34.7341,
+        "lng": 136.5105,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-otsu",
+        "name": "草津駅・大津駅高速バス乗り場",
+        "lat": 35.0226,
+        "lng": 135.9612,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-kyoto",
+        "name": "京都駅八条口高速バスターミナル",
+        "lat": 34.9838,
+        "lng": 135.7588,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-osaka",
+        "name": "大阪梅田・なんば（OCAT）",
+        "lat": 34.7042,
+        "lng": 135.4947,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-kobe",
+        "name": "神戸三宮バスターミナル",
+        "lat": 34.6939,
+        "lng": 135.1955,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-himeji",
+        "name": "姫路駅北口・南口バス乗り場",
+        "lat": 34.8273,
+        "lng": 134.6908,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-nara",
+        "name": "JR奈良駅・近鉄奈良駅",
+        "lat": 34.6806,
+        "lng": 135.8188,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-wakayama",
+        "name": "和歌山駅東口バスターミナル",
+        "lat": 34.2323,
+        "lng": 135.1922,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-tottori",
+        "name": "鳥取駅バスターミナル",
+        "lat": 35.4937,
+        "lng": 134.2263,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-yonago",
+        "name": "米子駅前バスターミナル",
+        "lat": 35.4232,
+        "lng": 133.3372,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-matsue",
+        "name": "松江駅北口バスターミナル",
+        "lat": 35.464,
+        "lng": 133.0637,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-okayama",
+        "name": "岡山駅西口高速バスターミナル",
+        "lat": 34.6669,
+        "lng": 133.9167,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-fukuyama",
+        "name": "福山駅前バスターミナル",
+        "lat": 34.489,
+        "lng": 133.3612,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-saijo",
+        "name": "西条駅（東広島市）",
+        "lat": 34.4264,
+        "lng": 132.7433,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-hiroshima",
+        "name": "広島駅新幹線口・広島バスセンター",
+        "lat": 34.3973,
+        "lng": 132.4567,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-iwakuni",
+        "name": "岩国駅前・錦帯橋バスターミナル",
+        "lat": 34.1714,
+        "lng": 132.2255,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-yamaguchi",
+        "name": "新山口駅・山口駅バスターミナル",
+        "lat": 34.0933,
+        "lng": 131.397,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-tokushima",
+        "name": "徳島駅前バスターミナル",
+        "lat": 34.0746,
+        "lng": 134.5514,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "bus-takamatsu",
+        "name": "高松駅高速バスターミナル",
+        "lat": 34.3511,
+        "lng": 134.0466,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "bus-matsuyama",
+        "name": "松山市駅・JR松山駅前",
+        "lat": 33.8356,
+        "lng": 132.7623,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "bus-kochi",
+        "name": "高知駅バスターミナル",
+        "lat": 33.5673,
+        "lng": 133.5435,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "bus-kokura",
+        "name": "小倉駅前高速バス乗り場",
+        "lat": 33.8867,
+        "lng": 130.8825,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-fukuoka",
+        "name": "博多バスターミナル・西鉄天神高速BT",
+        "lat": 33.5904,
+        "lng": 130.4017,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-saga",
+        "name": "佐賀駅バスセンター",
+        "lat": 33.2644,
+        "lng": 130.2974,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-nagasaki",
+        "name": "長崎駅前県営バスターミナル",
+        "lat": 32.7524,
+        "lng": 129.8712,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-kumamoto",
+        "name": "熊本桜町バスターミナル",
+        "lat": 32.8005,
+        "lng": 130.7042,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-oita",
+        "name": "大分駅北口（トキハ前・要町）",
+        "lat": 33.235,
+        "lng": 131.6064,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-miyazaki",
+        "name": "宮交シティ・宮崎駅西口",
+        "lat": 31.9016,
+        "lng": 131.4222,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-kagoshima",
+        "name": "鹿児島中央駅前バスターミナル",
+        "lat": 31.5839,
+        "lng": 130.5416,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-naha",
+        "name": "那覇バスターミナル（旭橋）",
+        "lat": 26.2106,
+        "lng": 127.6762,
+        "islandGroup": "okinawa"
+      }
+    ],
+    "roadNodes": [
+      {
+        "id": "bus-sapporo",
+        "name": "札幌駅バスターミナル",
+        "lat": 43.068,
+        "lng": 141.351,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "bus-hakodate",
+        "name": "函館駅前バスターミナル",
+        "lat": 41.7735,
+        "lng": 140.7267,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "bus-asahikawa",
+        "name": "旭川駅前バスターミナル",
+        "lat": 43.763,
+        "lng": 142.3585,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "bus-aomori",
+        "name": "青森駅前",
+        "lat": 40.8286,
+        "lng": 140.7346,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-morioka",
+        "name": "盛岡駅西口バスターミナル",
+        "lat": 39.7016,
+        "lng": 141.1342,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-sendai",
+        "name": "仙台駅東口・西口バスプール",
+        "lat": 38.2602,
+        "lng": 140.8835,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-akita",
+        "name": "秋田駅東口バスターミナル",
+        "lat": 39.7171,
+        "lng": 140.1306,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-yamagata",
+        "name": "山形駅前バスターミナル",
+        "lat": 38.2489,
+        "lng": 140.3282,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-fukushima",
+        "name": "福島駅東口バスターミナル",
+        "lat": 37.7545,
+        "lng": 140.4603,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-koriyama",
+        "name": "郡山駅前バスターミナル",
+        "lat": 37.3982,
+        "lng": 140.388,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-mito",
+        "name": "水戸駅南口",
+        "lat": 36.3701,
+        "lng": 140.4762,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-utsunomiya",
+        "name": "宇都宮駅西口",
+        "lat": 36.5591,
+        "lng": 139.8976,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-takasaki",
+        "name": "高崎駅東口",
+        "lat": 36.3222,
+        "lng": 139.0138,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-omiya",
+        "name": "大宮駅西口バスターミナル",
+        "lat": 35.9062,
+        "lng": 139.6227,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-chiba",
+        "name": "千葉駅・TDL周辺",
+        "lat": 35.6132,
+        "lng": 140.1135,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-shinjuku",
+        "name": "バスタ新宿（新宿南口）",
+        "lat": 35.6887,
+        "lng": 139.7007,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-tokyo",
+        "name": "バスターミナル東京八重洲・東京駅",
+        "lat": 35.6803,
+        "lng": 139.7705,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-yokohama",
+        "name": "横浜駅東口（YCAT）",
+        "lat": 35.4658,
+        "lng": 139.6251,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-niigata",
+        "name": "新潟駅万代口バスターミナル",
+        "lat": 37.9126,
+        "lng": 139.0611,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-toyama",
+        "name": "富山駅前バスターミナル",
+        "lat": 36.7014,
+        "lng": 137.213,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-kanazawa",
+        "name": "金沢駅東口・西口バスターミナル",
+        "lat": 36.5782,
+        "lng": 136.6479,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-fukui",
+        "name": "福井駅東口バスターミナル",
+        "lat": 36.0615,
+        "lng": 136.224,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-kofu",
+        "name": "甲府駅南口バスターミナル",
+        "lat": 35.6669,
+        "lng": 138.5688,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-nagano",
+        "name": "長野駅東口・善光寺口",
+        "lat": 36.6431,
+        "lng": 138.189,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-matsumoto",
+        "name": "松本バスターミナル（松本駅前）",
+        "lat": 36.2301,
+        "lng": 137.9657,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-gifu",
+        "name": "名鉄岐阜・JR岐阜バスターミナル",
+        "lat": 35.4112,
+        "lng": 136.7595,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-shizuoka",
+        "name": "静岡駅北口バスターミナル",
+        "lat": 34.9722,
+        "lng": 138.3885,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-hamamatsu",
+        "name": "浜松駅バスターミナル",
+        "lat": 34.7039,
+        "lng": 137.7346,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-nagoya",
+        "name": "名古屋駅太閤通口・名鉄バスセンター",
+        "lat": 35.1695,
+        "lng": 136.8842,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-tsu",
+        "name": "津駅・近鉄四日市バス乗り場",
+        "lat": 34.7341,
+        "lng": 136.5105,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-otsu",
+        "name": "草津駅・大津駅高速バス乗り場",
+        "lat": 35.0226,
+        "lng": 135.9612,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-kyoto",
+        "name": "京都駅八条口高速バスターミナル",
+        "lat": 34.9838,
+        "lng": 135.7588,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-osaka",
+        "name": "大阪梅田・なんば（OCAT）",
+        "lat": 34.7042,
+        "lng": 135.4947,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-kobe",
+        "name": "神戸三宮バスターミナル",
+        "lat": 34.6939,
+        "lng": 135.1955,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-himeji",
+        "name": "姫路駅北口・南口バス乗り場",
+        "lat": 34.8273,
+        "lng": 134.6908,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-nara",
+        "name": "JR奈良駅・近鉄奈良駅",
+        "lat": 34.6806,
+        "lng": 135.8188,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-wakayama",
+        "name": "和歌山駅東口バスターミナル",
+        "lat": 34.2323,
+        "lng": 135.1922,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-tottori",
+        "name": "鳥取駅バスターミナル",
+        "lat": 35.4937,
+        "lng": 134.2263,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-yonago",
+        "name": "米子駅前バスターミナル",
+        "lat": 35.4232,
+        "lng": 133.3372,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-matsue",
+        "name": "松江駅北口バスターミナル",
+        "lat": 35.464,
+        "lng": 133.0637,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-okayama",
+        "name": "岡山駅西口高速バスターミナル",
+        "lat": 34.6669,
+        "lng": 133.9167,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-fukuyama",
+        "name": "福山駅前バスターミナル",
+        "lat": 34.489,
+        "lng": 133.3612,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-saijo",
+        "name": "西条駅（東広島市）",
+        "lat": 34.4264,
+        "lng": 132.7433,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-hiroshima",
+        "name": "広島駅新幹線口・広島バスセンター",
+        "lat": 34.3973,
+        "lng": 132.4567,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-iwakuni",
+        "name": "岩国駅前・錦帯橋バスターミナル",
+        "lat": 34.1714,
+        "lng": 132.2255,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-yamaguchi",
+        "name": "新山口駅・山口駅バスターミナル",
+        "lat": 34.0933,
+        "lng": 131.397,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "bus-tokushima",
+        "name": "徳島駅前バスターミナル",
+        "lat": 34.0746,
+        "lng": 134.5514,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "bus-takamatsu",
+        "name": "高松駅高速バスターミナル",
+        "lat": 34.3511,
+        "lng": 134.0466,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "bus-matsuyama",
+        "name": "松山市駅・JR松山駅前",
+        "lat": 33.8356,
+        "lng": 132.7623,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "bus-kochi",
+        "name": "高知駅バスターミナル",
+        "lat": 33.5673,
+        "lng": 133.5435,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "bus-kokura",
+        "name": "小倉駅前高速バス乗り場",
+        "lat": 33.8867,
+        "lng": 130.8825,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-fukuoka",
+        "name": "博多バスターミナル・西鉄天神高速BT",
+        "lat": 33.5904,
+        "lng": 130.4017,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-saga",
+        "name": "佐賀駅バスセンター",
+        "lat": 33.2644,
+        "lng": 130.2974,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-nagasaki",
+        "name": "長崎駅前県営バスターミナル",
+        "lat": 32.7524,
+        "lng": 129.8712,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-kumamoto",
+        "name": "熊本桜町バスターミナル",
+        "lat": 32.8005,
+        "lng": 130.7042,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-oita",
+        "name": "大分駅北口（トキハ前・要町）",
+        "lat": 33.235,
+        "lng": 131.6064,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-miyazaki",
+        "name": "宮交シティ・宮崎駅西口",
+        "lat": 31.9016,
+        "lng": 131.4222,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "bus-kagoshima",
+        "name": "鹿児島中央駅前バスターミナル",
+        "lat": 31.5839,
+        "lng": 130.5416,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "road-wakkanai",
+        "name": "稚内市街（国道40号終点）",
+        "lat": 45.4157,
+        "lng": 141.6731,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "road-kushiro",
+        "name": "釧路市街（道東道終点）",
+        "lat": 42.9849,
+        "lng": 144.3814,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "road-obihiro",
+        "name": "帯広市街（音更帯広IC）",
+        "lat": 42.9239,
+        "lng": 143.1961,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "road-abashiri",
+        "name": "網走・北見エリア",
+        "lat": 44.0206,
+        "lng": 144.2735,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "road-muroran",
+        "name": "室蘭・苫小牧エリア",
+        "lat": 42.6369,
+        "lng": 141.6054,
+        "islandGroup": "hokkaido"
+      },
+      {
+        "id": "road-sakaide-jct",
+        "name": "坂出JCT（瀬戸中央道）",
+        "lat": 34.3036,
+        "lng": 133.8548,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "road-kawanoe-jct",
+        "name": "川之江JCT（四国高速交点）",
+        "lat": 33.9975,
+        "lng": 133.5881,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "road-uwajima",
+        "name": "宇和島市街（松山道終点）",
+        "lat": 33.2233,
+        "lng": 132.5605,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "road-shimanto",
+        "name": "四万十・中村エリア",
+        "lat": 32.9914,
+        "lng": 132.9336,
+        "islandGroup": "shikoku"
+      },
+      {
+        "id": "road-maibara-jct",
+        "name": "米原JCT（名神・北陸道交点）",
+        "lat": 35.3142,
+        "lng": 136.2903,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "road-tosu-jct",
+        "name": "鳥栖JCT（九州高速交点）",
+        "lat": 33.3708,
+        "lng": 130.5206,
+        "islandGroup": "kyushu"
+      },
+      {
+        "id": "road-shingu",
+        "name": "新宮・熊野エリア",
+        "lat": 33.7336,
+        "lng": 135.9933,
+        "islandGroup": "honshu"
+      },
+      {
+        "id": "road-shirahama",
+        "name": "白浜・田辺エリア",
+        "lat": 33.6819,
+        "lng": 135.3497,
+        "islandGroup": "honshu"
+      }
+    ],
+    "roadEdges": [
+      {
+        "u": "bus-hakodate",
+        "v": "road-muroran",
+        "road": "道央自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-muroran",
+        "v": "bus-sapporo",
+        "road": "道央自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-sapporo",
+        "v": "bus-asahikawa",
+        "road": "道央自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-asahikawa",
+        "v": "road-wakkanai",
+        "road": "道央道・国道40号(道北ルート)",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-muroran",
+        "v": "road-obihiro",
+        "road": "道東自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-obihiro",
+        "v": "road-kushiro",
+        "road": "道東自動車道・国道38号",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-kushiro",
+        "v": "road-abashiri",
+        "road": "国道243号・391号",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-abashiri",
+        "v": "bus-asahikawa",
+        "road": "旭川紋別道・国道39号",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-aomori",
+        "v": "bus-hakodate",
+        "road": "青函フェリー(車航送)",
+        "bridgeTollYen": 18500
+      },
+      {
+        "u": "bus-aomori",
+        "v": "bus-morioka",
+        "road": "東北道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-morioka",
+        "v": "bus-sendai",
+        "road": "東北道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-sendai",
+        "v": "bus-fukushima",
+        "road": "東北道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-fukushima",
+        "v": "bus-koriyama",
+        "road": "東北道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-koriyama",
+        "v": "bus-utsunomiya",
+        "road": "東北道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-utsunomiya",
+        "v": "bus-omiya",
+        "road": "東北道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-omiya",
+        "v": "bus-tokyo",
+        "road": "首都高・東北道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-akita",
+        "v": "bus-morioka",
+        "road": "秋田・東北横断",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-yamagata",
+        "v": "bus-sendai",
+        "road": "山形道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-akita",
+        "v": "bus-yamagata",
+        "road": "東北中央・磐越",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-yamagata",
+        "v": "bus-fukushima",
+        "road": "東北中央・磐越",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-koriyama",
+        "v": "bus-niigata",
+        "road": "磐越道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-sendai",
+        "v": "bus-mito",
+        "road": "常磐道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-mito",
+        "v": "bus-tokyo",
+        "road": "常磐道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-niigata",
+        "v": "bus-takasaki",
+        "road": "関越道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-takasaki",
+        "v": "bus-omiya",
+        "road": "関越道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-omiya",
+        "v": "bus-shinjuku",
+        "road": "関越道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-niigata",
+        "v": "bus-toyama",
+        "road": "北陸道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-toyama",
+        "v": "bus-kanazawa",
+        "road": "北陸道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-kanazawa",
+        "v": "bus-fukui",
+        "road": "北陸道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-fukui",
+        "v": "road-maibara-jct",
+        "road": "北陸自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-takasaki",
+        "v": "bus-nagano",
+        "road": "上信越道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-nagano",
+        "v": "bus-toyama",
+        "road": "上信越道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-nagano",
+        "v": "bus-matsumoto",
+        "road": "長野・中央道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-matsumoto",
+        "v": "bus-kofu",
+        "road": "長野・中央道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-kofu",
+        "v": "bus-shinjuku",
+        "road": "長野・中央道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-matsumoto",
+        "v": "bus-nagoya",
+        "road": "中央道(西)",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-toyama",
+        "v": "bus-gifu",
+        "road": "東海北陸道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-gifu",
+        "v": "bus-nagoya",
+        "road": "東海北陸道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-shinjuku",
+        "v": "bus-yokohama",
+        "road": "首都高・保土ヶ谷BP",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-yokohama",
+        "v": "bus-shizuoka",
+        "road": "東名・新東名",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-shizuoka",
+        "v": "bus-hamamatsu",
+        "road": "東名・新東名",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-hamamatsu",
+        "v": "bus-nagoya",
+        "road": "東名・新東名",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-yokohama",
+        "v": "bus-tokyo",
+        "road": "首都高・第三京浜",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-tokyo",
+        "v": "bus-chiba",
+        "road": "京葉道路・東関東道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-chiba",
+        "v": "bus-mito",
+        "road": "首都圏環状",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-mito",
+        "v": "bus-utsunomiya",
+        "road": "首都圏環状",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-utsunomiya",
+        "v": "bus-takasaki",
+        "road": "首都圏環状",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-gifu",
+        "v": "road-maibara-jct",
+        "road": "名神・新名神",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-maibara-jct",
+        "v": "bus-otsu",
+        "road": "名神高速",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-otsu",
+        "v": "bus-kyoto",
+        "road": "名神・新名神",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-kyoto",
+        "v": "bus-osaka",
+        "road": "名神高速",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-osaka",
+        "v": "bus-kobe",
+        "road": "阪神高速",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-nagoya",
+        "v": "bus-tsu",
+        "road": "伊勢道・名阪",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-tsu",
+        "v": "bus-nara",
+        "road": "伊勢道・名阪",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-nara",
+        "v": "bus-osaka",
+        "road": "伊勢道・名阪",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-kyoto",
+        "v": "bus-nara",
+        "road": "京奈和・阪和・紀勢",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-nara",
+        "v": "bus-wakayama",
+        "road": "京奈和・阪和・紀勢",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-wakayama",
+        "v": "road-shirahama",
+        "road": "京奈和・阪和・紀勢",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-shirahama",
+        "v": "road-shingu",
+        "road": "京奈和・阪和・紀勢",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-shingu",
+        "v": "bus-tsu",
+        "road": "京奈和・阪和・紀勢",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-osaka",
+        "v": "bus-wakayama",
+        "road": "阪和連絡",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-kobe",
+        "v": "bus-himeji",
+        "road": "山陽道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-himeji",
+        "v": "bus-okayama",
+        "road": "山陽道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-okayama",
+        "v": "bus-fukuyama",
+        "road": "山陽自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-fukuyama",
+        "v": "bus-saijo",
+        "road": "山陽自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-saijo",
+        "v": "bus-hiroshima",
+        "road": "山陽道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-hiroshima",
+        "v": "bus-iwakuni",
+        "road": "山陽道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-iwakuni",
+        "v": "bus-yamaguchi",
+        "road": "山陽道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-yamaguchi",
+        "v": "bus-kokura",
+        "road": "中国道・関門橋",
+        "bridgeTollYen": 440
+      },
+      {
+        "u": "bus-himeji",
+        "v": "bus-tottori",
+        "road": "中国・鳥取・松江道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-tottori",
+        "v": "bus-yonago",
+        "road": "中国・鳥取・松江道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-yonago",
+        "v": "bus-matsue",
+        "road": "中国・鳥取・松江道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-matsue",
+        "v": "bus-hiroshima",
+        "road": "中国・鳥取・松江道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-okayama",
+        "v": "bus-yonago",
+        "road": "岡山・米子道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-okayama",
+        "v": "road-sakaide-jct",
+        "road": "瀬戸中央道(瀬戸大橋)",
+        "bridgeTollYen": 2310
+      },
+      {
+        "u": "road-sakaide-jct",
+        "v": "road-kawanoe-jct",
+        "road": "高松自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-sakaide-jct",
+        "v": "bus-takamatsu",
+        "road": "高松自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-takamatsu",
+        "v": "bus-tokushima",
+        "road": "高松連絡",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-fukuyama",
+        "v": "bus-matsuyama",
+        "road": "しまなみ海道・今治小松道",
+        "bridgeTollYen": 2950
+      },
+      {
+        "u": "bus-kobe",
+        "v": "bus-tokushima",
+        "road": "神戸淡路鳴門道(明石海峡・大鳴門橋)",
+        "bridgeTollYen": 3110
+      },
+      {
+        "u": "bus-tokushima",
+        "v": "road-kawanoe-jct",
+        "road": "徳島自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-kawanoe-jct",
+        "v": "bus-kochi",
+        "road": "高知自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-kochi",
+        "v": "road-shimanto",
+        "road": "高知道・国道56号",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-shimanto",
+        "v": "road-uwajima",
+        "road": "四国高速網",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-uwajima",
+        "v": "bus-matsuyama",
+        "road": "松山自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-matsuyama",
+        "v": "road-kawanoe-jct",
+        "road": "松山自動車道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-kokura",
+        "v": "bus-fukuoka",
+        "road": "九州道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-fukuoka",
+        "v": "road-tosu-jct",
+        "road": "九州道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-tosu-jct",
+        "v": "bus-kumamoto",
+        "road": "九州道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-kumamoto",
+        "v": "bus-kagoshima",
+        "road": "九州道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-tosu-jct",
+        "v": "bus-saga",
+        "road": "長崎道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-saga",
+        "v": "bus-nagasaki",
+        "road": "長崎道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-kokura",
+        "v": "bus-oita",
+        "road": "大分・東九州道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-oita",
+        "v": "bus-miyazaki",
+        "road": "大分・東九州道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-miyazaki",
+        "v": "bus-kagoshima",
+        "road": "大分・東九州道",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "road-tosu-jct",
+        "v": "bus-oita",
+        "road": "九州横断(鳥栖-大分)",
+        "bridgeTollYen": 0
+      },
+      {
+        "u": "bus-kumamoto",
+        "v": "bus-miyazaki",
+        "road": "九州横断(熊本-宮崎)",
+        "bridgeTollYen": 0
+      }
+    ]
+  }
+}

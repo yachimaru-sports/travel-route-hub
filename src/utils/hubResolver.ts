@@ -1,6 +1,7 @@
 import stationsRaw from '../data/stations.json';
 import airportsRaw from '../data/airports.json';
 import busHubsRaw from '../data/busHubs.json';
+import { lookupLastMileRoad } from './osrmLookup';
 import {
   AirportNode,
   BusHubNode,
@@ -66,7 +67,14 @@ export function resolveNearestHubs(place: PlacePoint): SideHubResolution {
     })
     .sort((a, b) => a.score - b.score)
     .slice(0, 3)
-    .map(({ node, distanceKm, accessMinutes }) => ({ node, distanceKm, accessMinutes }));
+    .map(({ node, distanceKm, accessMinutes }) => {
+      const osrm = lookupLastMileRoad(place, 'stations', node.id);
+      return {
+        node,
+        distanceKm: osrm ? Math.round(osrm.km) : distanceKm,
+        accessMinutes: osrm ? Math.max(5, osrm.minutes) : accessMinutes,
+      };
+    });
 
   // 2. 主要空港候補（同じ島グループ内を優先。大規模幹線空港を優遇、同一都道府県を優先）
   const sameIslandAirports = airports.filter((a) => a.islandGroup === place.islandGroup);
@@ -85,7 +93,14 @@ export function resolveNearestHubs(place: PlacePoint): SideHubResolution {
     })
     .sort((a, b) => a.score - b.score)
     .slice(0, 3)
-    .map(({ node, distanceKm, accessMinutes }) => ({ node, distanceKm, accessMinutes }));
+    .map(({ node, distanceKm, accessMinutes }) => {
+      const osrm = lookupLastMileRoad(place, 'airports', node.code);
+      return {
+        node,
+        distanceKm: osrm ? Math.round(osrm.km) : distanceKm,
+        accessMinutes: osrm ? Math.max(8, osrm.minutes) : accessMinutes,
+      };
+    });
 
   // 3. 高速バス拠点候補（同一都道府県を優先）
   const sameIslandBuses = busHubs.filter((b) => b.islandGroup === place.islandGroup);
@@ -103,7 +118,14 @@ export function resolveNearestHubs(place: PlacePoint): SideHubResolution {
     })
     .sort((a, b) => a.score - b.score)
     .slice(0, 3)
-    .map(({ node, distanceKm, accessMinutes }) => ({ node, distanceKm, accessMinutes }));
+    .map(({ node, distanceKm, accessMinutes }) => {
+      const osrm = lookupLastMileRoad(place, 'busHubs', node.id);
+      return {
+        node,
+        distanceKm: osrm ? Math.round(osrm.km) : distanceKm,
+        accessMinutes: osrm ? Math.max(5, osrm.minutes) : accessMinutes,
+      };
+    });
 
   return {
     stations: stationCandidates,

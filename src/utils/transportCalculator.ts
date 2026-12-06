@@ -63,6 +63,7 @@ export function getQuickLeadDateOptions(
   ];
 }
 import { calcDistanceKm } from './hubResolver';
+import { lookupCityToPlaceRoad, lookupLastMileRoad } from './osrmLookup';
 import { findShortestRailRoute } from './railNetwork';
 import { findNearestRoadNode, findShortestRoadRoute } from './roadNetwork';
 import { FUEL_TYPE_META, VEHICLE_CLASS_META } from './carProfile';
@@ -614,19 +615,30 @@ export function calculateHubTransportEstimates(
   const season = getSeasonFactor(safeDepartDate);
   const fromRoadNode = findNearestRoadNode(fromPlace);
   const toRoadNode = findNearestRoadNode(toPlace);
+  const osrmDirect = lookupCityToPlaceRoad(fromPlace, toPlace);
   const roadPlan =
     fromRoadNode && toRoadNode
       ? findShortestRoadRoute(fromRoadNode.node.id, toRoadNode.node.id)
       : findShortestRoadRoute(hubs.fromBusHub.node.id, hubs.toBusHub.node.id);
   const directKm = Math.max(10, calcDistanceKm(fromPlace, toPlace));
+  const osrmFromAccess = fromRoadNode
+    ? lookupLastMileRoad(fromPlace, 'roadNodes', fromRoadNode.node.id)
+    : null;
+  const osrmToAccess = toRoadNode
+    ? lookupLastMileRoad(toPlace, 'roadNodes', toRoadNode.node.id)
+    : null;
   const localAccessKm =
     fromRoadNode && toRoadNode
-      ? Math.round((fromRoadNode.distanceKm + toRoadNode.distanceKm) * 1.18)
+      ? Math.round(
+          (osrmFromAccess ? osrmFromAccess.km : fromRoadNode.distanceKm * 1.18) +
+            (osrmToAccess ? osrmToAccess.km : toRoadNode.distanceKm * 1.18)
+        )
       : Math.round((hubs.fromBusHub.distanceKm + hubs.toBusHub.distanceKm) * 1.18);
-  const directRoadKm =
-    roadPlan && roadPlan.roadKm > 0
-      ? Math.max(15, Math.round(roadPlan.roadKm + localAccessKm))
-      : Math.max(15, Math.round(directKm * 1.24));
+  const directRoadKm = osrmDirect
+    ? Math.max(10, Math.round(osrmDirect.km))
+    : roadPlan && roadPlan.roadKm > 0
+    ? Math.max(15, Math.round(roadPlan.roadKm + localAccessKm))
+    : Math.max(15, Math.round(directKm * 1.24));
 
   const fromIsOkinawa =
     fromPlace.islandGroup === 'okinawa' ||
@@ -733,9 +745,12 @@ export function calculateHubTransportEstimates(
     const totalCarPrice = oneWayCarTotal * tripFactor;
     const perPersonCar = Math.round(totalCarPrice / people);
 
-    const driveMinutes = hasGraphRoad
+    const driveMinutes = osrmDirect
+      ? osrmDirect.minutes + Math.floor(directRoadKm / 180) * 15
+      : hasGraphRoad
       ? roadPlan!.driveMinutes +
-        Math.round((localAccessKm / 36) * 60) +
+        ((osrmFromAccess?.minutes ?? Math.round(((fromRoadNode?.distanceKm ?? 0) * 1.18) / 36 * 60)) +
+          (osrmToAccess?.minutes ?? Math.round(((toRoadNode?.distanceKm ?? 0) * 1.18) / 36 * 60))) +
         Math.floor(directRoadKm / 180) * 15
       : Math.round((highwayKm / 82) * 60 + ((directRoadKm - highwayKm) / 40) * 60) +
         Math.floor(directRoadKm / 180) * 15 +
