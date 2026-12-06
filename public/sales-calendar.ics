@@ -9,8 +9,53 @@ X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:sale-jrkyushu-kodomo-bouken-winter-2026-2027@travel-route-hub
+DTSTAMP:20261206T043518Z
+DTSTART:20261124T000000Z
+DTEND:20261124T003000Z
+SUMMARY:【セール開始】JR九州 こどもぼうけんきっぷ（2026-2027冬休み）（¥100〜）
+URL:https://www.jrkyushu.co.jp/
+LOCATION:https://www.jrkyushu.co.jp/
+DESCRIPTION:公式セールページ: https://www.jrkyushu.co.jp/\n対象期間: 2026年12月24日〜2027年1月11日\n最安目安: ¥100〜\n概要: 小学生以下1日100円！別途特急券購入で新幹線・特急も乗車可能\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】JR九州 こどもぼうけんきっぷ（2026-2027冬休み）（¥100〜）（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-solaseed-special-202612@travel-route-hub
+DTSTAMP:20261206T043518Z
+DTSTART:20261207T150000Z
+DTEND:20261207T153000Z
+SUMMARY:【セール開始】ソラシドエア ソラシドスペシャル（¥9\,900〜）
+URL:https://www.solaseedair.jp/fare/limited-special-saver/
+LOCATION:https://www.solaseedair.jp/fare/limited-special-saver/
+DESCRIPTION:公式セールページ: https://www.solaseedair.jp/fare/limited-special-saver/\n対象期間: 2027年1月6日〜2027年3月11日\n最安目安: ¥9\,900〜\n概要: 羽田〜那覇が片道9\,900円からなど全8路線対象タイムセール\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】ソラシドエア ソラシドスペシャル（¥9\,900〜）（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-jrkyushu-kumamotto-nakama-ext-2027@travel-route-hub
+DTSTAMP:20261206T043518Z
+DTSTART:20261126T000000Z
+DTEND:20261126T003000Z
+SUMMARY:【セール開始】JR九州 博多⇔くまもっと！仲間と冒険きっぷ（期間延長）（¥9\,990〜）
+URL:https://www.jrkyushu.co.jp/train/kumamoto-dc/
+LOCATION:https://www.jrkyushu.co.jp/train/kumamoto-dc/
+DESCRIPTION:公式セールページ: https://www.jrkyushu.co.jp/train/kumamoto-dc/\n対象期間: 〜2027-03-31（1/1〜1/5除く）\n最安目安: ¥9\,990〜\n概要: 博多〜熊本の九州新幹線往復＋熊本フリー区間がセット。2027年3月末まで設定延長\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【セール開始】JR九州 博多⇔くまもっと！仲間と冒険きっぷ（期間延長）（¥9\,990〜）（10分前）
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:sale-ana-kyushu-fukko-saga-2026-12@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261202T050000Z
 DTEND:20261202T053000Z
 SUMMARY:【セール開始】全日空 九州ふっこう応援割（佐賀県）再販売
@@ -25,7 +70,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-jr-tokai-hayatoku-yearend-newyear-2026-2027@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261105T000000Z
 DTEND:20261105T003000Z
 SUMMARY:【セール開始】JR東海・JR西日本・JR九州 EX早特☆期間限定セール！（¥7\,500〜）
@@ -40,7 +85,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-jr-tokai-child-35-off-yearend-newyear-2026-2027@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261119T000000Z
 DTEND:20261119T003000Z
 SUMMARY:【セール開始】JR東海ツアーズ 東海道新幹線 子連れ35%割引 年末年始クーポン（EX会員）（¥8\,500〜）
@@ -55,7 +100,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-jal-itami-obihiro-new-route-2026-12-campaign@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261024T150000Z
 DTEND:20261024T153000Z
 SUMMARY:【セール開始】日本航空 JAL 伊丹＝帯広線 新規就航記念キャンペーン
@@ -70,7 +115,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-solaseed-blackfriday-rentacar-2026@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261115T150000Z
 DTEND:20261115T153000Z
 SUMMARY:【セール開始】ソラシドエア BLACK FRIDAYレンタカーSALE
@@ -85,7 +130,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-fda-blackfriday-2026-extended@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261125T020000Z
 DTEND:20261125T023000Z
 SUMMARY:【セール開始】フジドリームエアラインズ BLACK FRIDAY 2026 11月のお得なプレミアムセール（¥6\,500〜）
@@ -100,7 +145,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-jal-furusato-hiroshima-2026-12@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261125T150000Z
 DTEND:20261125T153000Z
 SUMMARY:【セール開始】日本航空 JALふるさと応援割「冬の広島へ」
@@ -115,7 +160,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-rakuten-supersale-2026-winter@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261204T110000Z
 DTEND:20261204T113000Z
 SUMMARY:【セール開始】楽天トラベル 楽天トラベル スーパーSALE
@@ -130,7 +175,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-jal-itami-obihiro-new-route-2026-12@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261130T150000Z
 DTEND:20261130T153000Z
 SUMMARY:【セール開始】日本航空 JAL 伊丹＝帯広線 新規就航
@@ -145,7 +190,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-fda-blackfriday-2026@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261125T020000Z
 DTEND:20261125T023000Z
 SUMMARY:【セール開始】フジドリームエアラインズ (FDA) FDA ブラックフライデーセール（¥5\,800〜）
@@ -160,7 +205,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-jal-kumamoto-campaign-2027-01@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261202T020000Z
 DTEND:20261202T023000Z
 SUMMARY:【セール開始】JAL（日本航空） くまもとみんなで行くばい！キャンペーン
@@ -175,22 +220,22 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-jal-amami-5th-anniversary-timesale-2026-12@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261208T150000Z
 DTEND:20261208T153000Z
-SUMMARY:【セール開始】JAL（日本航空） 奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール
+SUMMARY:【セール開始】JAL（日本航空） 奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール（¥8\,800〜）
 URL:https://www.jal.co.jp/jp/ja/dom/campaign/amami-5th-anniversary/
 LOCATION:https://www.jal.co.jp/jp/ja/dom/campaign/amami-5th-anniversary/
-DESCRIPTION:公式セールページ: https://www.jal.co.jp/jp/ja/dom/campaign/amami-5th-anniversary/\n対象期間: 2027-01-05T00:00:00+09:00〜2027-03-27T23:59:59+09:00\n概要: 奄美群島の世界自然遺産登録5周年を記念したタイムセール。東京/羽田・大阪/伊丹・福岡・鹿児島と奄美大島を結ぶ直行便などが対象。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
+DESCRIPTION:公式セールページ: https://www.jal.co.jp/jp/ja/dom/campaign/amami-5th-anniversary/\n対象期間: 2027年1月5日〜2027年3月27日\n最安目安: ¥8\,800〜\n概要: 奄美群島の世界自然遺産登録5周年を記念したタイムセール。東京/羽田・大阪/伊丹・福岡・鹿児島と奄美大島を結ぶ直行便などが対象。\n詳細一覧: https://yachimaru-sports.github.io/travel-route-hub/?tab=sales
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:【セール開始】JAL（日本航空） 奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール（10分前）
+DESCRIPTION:【セール開始】JAL（日本航空） 奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール（¥8\,800〜）（10分前）
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-ana-kyun-2026-12@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261228T150000Z
 DTEND:20261228T153000Z
 SUMMARY:【セール開始】ANA（全日空） ANAにキュン！（12月29日 感謝デー）国内線セール（¥7\,000〜）
@@ -205,7 +250,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-skymark-campaign-2026@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261124T220000Z
 DTEND:20261124T223000Z
 SUMMARY:【セール開始】スカイマーク スカイマーク 冬の乗継・早割キャンペーン（たす得・いま得）（¥5\,500〜）
@@ -220,7 +265,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-starflyer-campaign-2026@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261125T150000Z
 DTEND:20261125T153000Z
 SUMMARY:【セール開始】スターフライヤー スターフライヤー STAR LIMITED / そら旅 早割セール（¥7\,800〜）
@@ -235,7 +280,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-solaseed-special-2026@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261201T010000Z
 DTEND:20261201T013000Z
 SUMMARY:【セール開始】ソラシドエア ソラシドスペシャル（九州・沖縄方面タイムセール）（¥6\,800〜）
@@ -250,7 +295,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-fda-waribiki-2026@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261125T000000Z
 DTEND:20261125T003000Z
 SUMMARY:【セール開始】フジドリームエアラインズ (FDA) FDA ひょいとe割・ドリーム割（地方都市直結路線）（¥7\,500〜）
@@ -265,7 +310,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sale-willer-early-bird-2026@travel-route-hub
-DTSTAMP:20261206T042901Z
+DTSTAMP:20261206T043518Z
 DTSTART:20261124T010000Z
 DTEND:20261124T013000Z
 SUMMARY:【セール開始】WILLER EXPRESS / 高速バス 高速バス 年末年始・冬旅 早割＆座席ランク割キャンペーン（¥2\,400〜）

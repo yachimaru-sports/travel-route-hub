@@ -466,10 +466,10 @@ export function App() {
                 onClick={() => setBetaNoticeOpen((prev) => !prev)}
                 aria-expanded={betaNoticeOpen}
                 title="クリックして参考情報の詳細を確認"
-                className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/60 bg-[#0A2547]/90 px-3 py-1.5 text-[11px] font-extrabold tracking-wide text-sky-100 shadow-[0_6px_20px_rgba(2,12,27,0.55)] backdrop-blur-md transition-all hover:border-sky-200 hover:bg-[#0F3260] active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-amber-200 bg-amber-400 px-3.5 py-1.5 text-xs font-black tracking-wide text-slate-950 shadow-[0_6px_22px_rgba(251,191,36,0.45)] transition-all hover:bg-amber-300 active:scale-95 cursor-pointer"
               >
-                <Info className="h-3.5 w-3.5 shrink-0 text-sky-300" />
-                <span>β版・参考目安</span>
+                <Info className="h-4 w-4 shrink-0 stroke-[2.5] text-slate-950" />
+                <span>β版・データ拡充中</span>
               </button>
 
               {betaNoticeOpen && (
