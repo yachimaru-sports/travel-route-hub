@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-07",
+    "timeJst": "04:14",
+    "type": "sale_added",
+    "title": "新着セール検知: おトクにのぞみでGO！！",
+    "detail": "日本旅行 / 最安¥8800〜",
+    "saleId": "nta-nozomi-go-winter-2026"
+  },
+  {
+    "date": "2026-12-07",
+    "timeJst": "04:14",
+    "type": "sale_added",
+    "title": "新着セール検知: 旅して応援！「九州であおう」乗り放題パス",
+    "detail": "JR九州 / 最安¥23000〜",
+    "saleId": "jrkyushu-kyushu-de-ao-pass-2026"
+  },
+  {
     "date": "2026-12-05",
     "timeJst": "20:48",
     "type": "sale_added",

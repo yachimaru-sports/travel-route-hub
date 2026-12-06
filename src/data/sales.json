@@ -1,5 +1,61 @@
 [
   {
+    "id": "jrkyushu-kyushu-de-ao-pass-2026",
+    "carrier": "jr_shinkansen",
+    "carrierName": "JR九州",
+    "category": "shinkansen",
+    "title": "旅して応援！「九州であおう」乗り放題パス",
+    "summary": "九州・西九州新幹線含むJR九州全線が3日間乗り放題。買物券付。",
+    "saleStart": "2026-09-26",
+    "saleEnd": "2026-12-21",
+    "travelPeriod": "2026-10-01～2026-12-24",
+    "minPriceYen": 23000,
+    "departureHubs": [
+      "九州全域"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "博多",
+        "to": "鹿児島中央",
+        "priceYen": 23000
+      }
+    ],
+    "officialUrl": "https://www.jrkyushu.co.jp/train/kyushu-de-ao/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-07T04:14:31+09:00"
+  },
+  {
+    "id": "nta-nozomi-go-winter-2026",
+    "carrier": "jr_shinkansen",
+    "carrierName": "日本旅行",
+    "category": "shinkansen",
+    "title": "おトクにのぞみでGO！！",
+    "summary": "山陽新幹線限定のぞみ普通車指定席が片道8,800円。お茶ギフト付。",
+    "saleStart": "2026-11-12",
+    "saleEnd": "2026-12-24",
+    "travelPeriod": "2026-11-12～2026-12-25",
+    "minPriceYen": 8800,
+    "departureHubs": [
+      "新大阪",
+      "博多"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "新大阪",
+        "to": "博多",
+        "priceYen": 8800
+      },
+      {
+        "from": "新神戸",
+        "to": "小倉",
+        "priceYen": 8800
+      }
+    ],
+    "officialUrl": "https://www.nta.co.jp/jrodekakenet/event/nozomi-osaka/",
+    "sourceType": "gemini",
+    "verifiedAt": "2026-12-07T04:14:31+09:00"
+  },
+  {
     "id": "jrkyushu-kodomo-bouken-winter-2026-2027",
     "carrier": "jr_shinkansen",
     "carrierName": "JR九州",
