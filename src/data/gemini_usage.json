@@ -4,15 +4,15 @@
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,
-  "totalRequests": 50,
+  "totalRequests": 53,
   "freeRequests": 0,
-  "paidRequests": 50,
-  "totalGroundedRequests": 50,
-  "totalInputTokens": 42039,
-  "totalOutputTokens": 5460,
+  "paidRequests": 53,
+  "totalGroundedRequests": 53,
+  "totalInputTokens": 44353,
+  "totalOutputTokens": 5463,
   "totalThinkingTokens": 2538,
-  "estimatedCostYen": 8.2322,
-  "estimatedWorstCaseYen": 119.0422,
+  "estimatedCostYen": 8.5087,
+  "estimatedWorstCaseYen": 125.9673,
   "dailyRequests": {
     "2026-12-02": {
       "requests": 7,
@@ -51,35 +51,35 @@
       "costYen": 2.5572
     },
     "2026-12-06": {
-      "requests": 11,
+      "requests": 14,
       "freeRequests": 0,
-      "paidRequests": 11,
-      "grounded": 11,
-      "inputTokens": 9751,
-      "outputTokens": 2318,
-      "costYen": 2.5337
+      "paidRequests": 14,
+      "grounded": 14,
+      "inputTokens": 12065,
+      "outputTokens": 2321,
+      "costYen": 2.8102
     }
   },
   "byPurpose": {
     "sales_major_airlines": {
-      "requests": 15,
+      "requests": 16,
       "freeRequests": 0,
-      "paidRequests": 15,
-      "grounded": 15,
-      "inputTokens": 15327,
-      "outputTokens": 1405,
+      "paidRequests": 16,
+      "grounded": 16,
+      "inputTokens": 16314,
+      "outputTokens": 1406,
       "thinkingTokens": 895,
-      "costYen": 2.6537
+      "costYen": 2.7715
     },
     "sales_lcc_airlines": {
-      "requests": 7,
+      "requests": 8,
       "freeRequests": 0,
-      "paidRequests": 7,
-      "grounded": 7,
-      "inputTokens": 3919,
-      "outputTokens": 12,
+      "paidRequests": 8,
+      "grounded": 8,
+      "inputTokens": 4346,
+      "outputTokens": 13,
       "thinkingTokens": 0,
-      "costYen": 0.4723
+      "costYen": 0.5236
     },
     "sales_regional_airlines": {
       "requests": 10,
@@ -92,14 +92,14 @@
       "costYen": 2.9328
     },
     "sales_shinkansen_rail": {
-      "requests": 8,
+      "requests": 9,
       "freeRequests": 0,
-      "paidRequests": 8,
-      "grounded": 8,
-      "inputTokens": 6474,
-      "outputTokens": 690,
+      "paidRequests": 9,
+      "grounded": 9,
+      "inputTokens": 7374,
+      "outputTokens": 691,
       "thinkingTokens": 0,
-      "costYen": 1.1781
+      "costYen": 1.2855
     },
     "sales_highway_bus": {
       "requests": 10,
@@ -112,5 +112,5 @@
       "costYen": 0.9953
     }
   },
-  "lastUpdatedAt": "2026-12-06T10:41:07+09:00"
+  "lastUpdatedAt": "2026-12-06T20:45:30+09:00"
 }
