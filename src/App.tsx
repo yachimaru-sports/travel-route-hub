@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Compass, Monitor, RefreshCw, Tag } from 'lucide-react';
+import { Compass, Info, Monitor, RefreshCw, Tag, X } from 'lucide-react';
 import salesRaw from './data/sales.json';
 import metaRaw from './data/meta.json';
 import { CarProfile, MetaInfo, PlacePoint, TravelSale, TripQuery } from './types';
@@ -30,6 +30,7 @@ import { Footer } from './components/Footer';
 import { LegalModal, ModalKind } from './components/LegalModal';
 import { MyCarModal } from './components/MyCarModal';
 import { HomePlaceModal } from './components/HomePlaceModal';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
 
 const sales = salesRaw as TravelSale[];
 const meta = metaRaw as MetaInfo;
@@ -45,6 +46,7 @@ export function App() {
   const [destinationHistory, setDestinationHistory] = useState<PlacePoint[]>(() =>
     loadDestinationHistory()
   );
+  const [betaNoticeOpen, setBetaNoticeOpen] = useState(false);
 
   // PC用画面 / スマホ用画面の切り替え管理（'auto': 画面幅自動 / 'pc': 強制PC版 / 'mobile': 強制スマホ版）
   const [displayMode, setDisplayMode] = useState<'auto' | 'pc' | 'mobile'>(() => {
@@ -451,6 +453,54 @@ export function App() {
           onManualRefresh={handleManualRefresh}
         />
 
+        {/* 右上フローティング：常時表示の「β版・参考目安」ピル（タップで詳細表示） */}
+        <div
+          className={`pointer-events-none sticky z-30 h-0 overflow-visible ${
+            isPcView ? 'top-[96px]' : 'top-[86px]'
+          }`}
+        >
+          <div className="mx-auto flex max-w-6xl justify-end px-3 sm:px-6">
+            <div className="pointer-events-auto relative flex flex-col items-end">
+              <button
+                type="button"
+                onClick={() => setBetaNoticeOpen((prev) => !prev)}
+                aria-expanded={betaNoticeOpen}
+                title="クリックして参考情報の詳細を確認"
+                className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/60 bg-[#0A2547]/90 px-3 py-1.5 text-[11px] font-extrabold tracking-wide text-sky-100 shadow-[0_6px_20px_rgba(2,12,27,0.55)] backdrop-blur-md transition-all hover:border-sky-200 hover:bg-[#0F3260] active:scale-95 cursor-pointer"
+              >
+                <Info className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+                <span>β版・参考目安</span>
+              </button>
+
+              {betaNoticeOpen && (
+                <div
+                  role="dialog"
+                  aria-label="参考情報に関するご注意"
+                  className="mt-2 w-[270px] rounded-xl border border-sky-300/40 bg-[#071B36]/95 p-3 text-left text-[11px] leading-relaxed text-slate-100 shadow-[0_12px_32px_rgba(2,10,24,0.7)] backdrop-blur-xl sm:w-[320px]"
+                >
+                  <div className="mb-1 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 font-extrabold text-sky-300">
+                      <Info className="h-3.5 w-3.5 shrink-0" />
+                      参考情報（β版・データ拡充中）
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setBetaNoticeOpen(false)}
+                      className="rounded p-0.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+                      aria-label="閉じる"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <p className="text-slate-200">
+                    ルートや料金には概算・未反映のデータが含まれる場合があります。最終的な時刻・金額は各予約サイト・公式サイトにてご確認ください。
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
         {query.eventName && (
           <EventContextBanner
             eventName={query.eventName}
@@ -512,6 +562,8 @@ export function App() {
           onOpenLegal={() => setModalKind('legal')}
           isMobileMode={!isPcView}
         />
+
+        <ScrollToTopButton isMobileMode={!isPcView} />
 
         {/* スマホ専用モード：画面下部固定ダークガラスボトムナビゲーション */}
         {!isPcView && (
