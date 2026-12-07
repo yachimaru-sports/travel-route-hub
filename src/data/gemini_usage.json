@@ -4,15 +4,15 @@
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,
-  "totalRequests": 61,
+  "totalRequests": 64,
   "freeRequests": 0,
-  "paidRequests": 61,
-  "totalGroundedRequests": 61,
-  "totalInputTokens": 50600,
-  "totalOutputTokens": 6270,
-  "totalThinkingTokens": 2913,
-  "estimatedCostYen": 9.7295,
-  "estimatedWorstCaseYen": 144.9177,
+  "paidRequests": 64,
+  "totalGroundedRequests": 64,
+  "totalInputTokens": 53146,
+  "totalOutputTokens": 6644,
+  "totalThinkingTokens": 3284,
+  "estimatedCostYen": 10.2538,
+  "estimatedWorstCaseYen": 152.0906,
   "dailyRequests": {
     "2026-12-02": {
       "requests": 7,
@@ -60,35 +60,35 @@
       "costYen": 2.8102
     },
     "2026-12-07": {
-      "requests": 8,
+      "requests": 11,
       "freeRequests": 0,
-      "paidRequests": 8,
-      "grounded": 8,
-      "inputTokens": 6247,
-      "outputTokens": 807,
-      "costYen": 1.2208
+      "paidRequests": 11,
+      "grounded": 11,
+      "inputTokens": 8793,
+      "outputTokens": 1181,
+      "costYen": 1.7451
     }
   },
   "byPurpose": {
     "sales_major_airlines": {
-      "requests": 18,
+      "requests": 19,
       "freeRequests": 0,
-      "paidRequests": 18,
-      "grounded": 18,
-      "inputTokens": 18361,
-      "outputTokens": 1783,
-      "thinkingTokens": 1270,
-      "costYen": 3.2384
+      "paidRequests": 19,
+      "grounded": 19,
+      "inputTokens": 19532,
+      "outputTokens": 2155,
+      "thinkingTokens": 1641,
+      "costYen": 3.5983
     },
     "sales_lcc_airlines": {
-      "requests": 10,
+      "requests": 11,
       "freeRequests": 0,
-      "paidRequests": 10,
-      "grounded": 10,
-      "inputTokens": 5224,
-      "outputTokens": 15,
+      "paidRequests": 11,
+      "grounded": 11,
+      "inputTokens": 5663,
+      "outputTokens": 16,
       "thinkingTokens": 0,
-      "costYen": 0.629
+      "costYen": 0.6817
     },
     "sales_regional_airlines": {
       "requests": 11,
@@ -101,14 +101,14 @@
       "costYen": 3.0445
     },
     "sales_shinkansen_rail": {
-      "requests": 11,
+      "requests": 12,
       "freeRequests": 0,
-      "paidRequests": 11,
-      "grounded": 11,
-      "inputTokens": 9190,
-      "outputTokens": 1117,
+      "paidRequests": 12,
+      "grounded": 12,
+      "inputTokens": 10126,
+      "outputTokens": 1118,
       "thinkingTokens": 0,
-      "costYen": 1.754
+      "costYen": 1.8657
     },
     "sales_highway_bus": {
       "requests": 11,
@@ -121,5 +121,5 @@
       "costYen": 1.0636
     }
   },
-  "lastUpdatedAt": "2026-12-07T04:15:04+09:00"
+  "lastUpdatedAt": "2026-12-07T10:52:44+09:00"
 }
