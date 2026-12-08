@@ -606,46 +606,6 @@
     "notes": "受託手荷物20kgまで無料・座席指定無料のためLCCより総額が安くなる場合あり"
   },
   {
-    "id": "starflyer-campaign-2026",
-    "carrier": "starflyer",
-    "carrierName": "スターフライヤー",
-    "category": "flight",
-    "title": "スターフライヤー STAR LIMITED / そら旅 早割セール",
-    "summary": "羽田⇔福岡・北九州・山口宇部・関西、中部⇔福岡などで足元広々シート＆タリーズコーヒー提供の特別割引。",
-    "saleStart": "2026-11-26T00:00:00+09:00",
-    "saleEnd": "2026-12-08T23:59:59+09:00",
-    "travelPeriod": "2027年1月〜3月搭乗分",
-    "minPriceYen": 7800,
-    "departureHubs": [
-      "東京",
-      "大阪",
-      "名古屋",
-      "福岡",
-      "山口・新山口"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "福岡",
-        "priceYen": 8800
-      },
-      {
-        "from": "東京",
-        "to": "山口・新山口",
-        "priceYen": 8500
-      },
-      {
-        "from": "名古屋",
-        "to": "福岡",
-        "priceYen": 7800
-      }
-    ],
-    "officialUrl": "https://www.starflyer.jp/campaign/",
-    "sourceType": "official",
-    "verifiedAt": "2026-11-29T05:10:00+09:00",
-    "notes": "全席革張り＆シートピッチが広く長距離移動の疲労が少ない"
-  },
-  {
     "id": "fda-waribiki-2026",
     "carrier": "fda",
     "carrierName": "フジドリームエアラインズ (FDA)",
