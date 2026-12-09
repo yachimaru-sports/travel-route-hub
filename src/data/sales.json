@@ -312,36 +312,6 @@
     "verifiedAt": "2026-12-01T21:51:45+09:00"
   },
   {
-    "id": "fda-blackfriday-2026-extended",
-    "carrier": "fda",
-    "carrierName": "フジドリームエアラインズ",
-    "category": "flight",
-    "title": "BLACK FRIDAY 2026 11月のお得なプレミアムセール",
-    "summary": "FDA会員限定の割引運賃「メンバーズプライス」や「ユース割」、航空券とホテルセットプランの「タイムセール」など、お得なプランが満載です。",
-    "saleStart": "2026-11-25T11:00:00+09:00",
-    "saleEnd": "2026-12-09T23:59:59+09:00",
-    "travelPeriod": "2026-12-14～2027-02-28 (年末年始除く)",
-    "minPriceYen": 6500,
-    "departureHubs": [
-      "全国"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "松本",
-        "to": "神戸",
-        "priceYen": 6500
-      },
-      {
-        "from": "小牧",
-        "to": "新潟",
-        "priceYen": 7500
-      }
-    ],
-    "officialUrl": "https://www.fujidream.co.jp/campaign/",
-    "sourceType": "gemini",
-    "verifiedAt": "2026-12-01T21:51:45+09:00"
-  },
-  {
     "id": "jetstar-winter-extra-flights-2026",
     "carrier": "jetstar",
     "carrierName": "Jetstar",
@@ -442,25 +412,6 @@
     "officialUrl": "https://www.jal.co.jp/",
     "sourceType": "gemini",
     "verifiedAt": "2026-12-01T21:51:45+09:00"
-  },
-  {
-    "id": "fda-blackfriday-2026",
-    "carrier": "fda",
-    "carrierName": "フジドリームエアラインズ (FDA)",
-    "category": "flight",
-    "title": "FDA ブラックフライデーセール",
-    "summary": "FDA会員限定割引運賃「メンバーズプライス」の販売に加え、飛行機＋ホテルの旅行商品タイムセールを実施。",
-    "saleStart": "2026-11-25T11:00:00+09:00",
-    "saleEnd": "2026-12-09T23:59:59+09:00",
-    "travelPeriod": "2026年12月1日(火)～2027年2月28日(日)搭乗分 ※年末年始、3連休を除く",
-    "minPriceYen": 5800,
-    "departureHubs": [
-      "全国"
-    ],
-    "featuredRoutes": [],
-    "officialUrl": "https://www.fujidream.co.jp/campaign/blackfriday2026/",
-    "sourceType": "gemini",
-    "verifiedAt": "2026-12-01T21:43:46+09:00"
   },
   {
     "id": "jal-kumamoto-campaign-2027-01",
