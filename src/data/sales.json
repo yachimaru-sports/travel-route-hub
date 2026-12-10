@@ -433,39 +433,6 @@
     "verifiedAt": "2026-12-01T21:51:00+09:00"
   },
   {
-    "id": "jal-amami-5th-anniversary-timesale-2026-12",
-    "carrier": "jal",
-    "carrierName": "JAL（日本航空）",
-    "category": "flight",
-    "title": "奄美群島 世界自然遺産登録5周年記念 特別プロモーション タイムセール",
-    "summary": "奄美群島の世界自然遺産登録5周年を記念したタイムセール。東京/羽田・大阪/伊丹・福岡・鹿児島と奄美大島を結ぶ直行便などが対象。",
-    "saleStart": "2026-12-09T00:00:00+09:00",
-    "saleEnd": "2026-12-10T23:59:59+09:00",
-    "travelPeriod": "2027年1月5日〜2027年3月27日",
-    "minPriceYen": 8800,
-    "departureHubs": [
-      "東京",
-      "大阪",
-      "福岡",
-      "鹿児島"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "奄美大島",
-        "priceYen": 17600
-      },
-      {
-        "from": "鹿児島",
-        "to": "奄美大島",
-        "priceYen": 8800
-      }
-    ],
-    "officialUrl": "https://www.jal.co.jp/jp/ja/dom/campaign/amami-5th-anniversary/",
-    "sourceType": "gemini",
-    "verifiedAt": "2026-12-04T13:08:31+09:00"
-  },
-  {
     "id": "ana-kyun-2026-12",
     "carrier": "ana",
     "carrierName": "ANA（全日空）",
