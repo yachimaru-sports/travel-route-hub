@@ -438,55 +438,6 @@
     "notes": "毎月29日開催の定期キャンペーン（0時スタート）"
   },
   {
-    "id": "skymark-campaign-2026",
-    "carrier": "skymark",
-    "carrierName": "スカイマーク",
-    "category": "flight",
-    "title": "スカイマーク 冬の乗継・早割キャンペーン（たす得・いま得）",
-    "summary": "羽田・神戸・茨城・福岡・新千歳・那覇を結ぶ路線で、直前でも安い「いま得」および20kg無料受託手荷物込みのお得運賃を展開。",
-    "saleStart": "2026-11-25T07:00:00+09:00",
-    "saleEnd": "2026-12-15T23:59:59+09:00",
-    "travelPeriod": "2026年12月〜2027年3月搭乗分",
-    "minPriceYen": 5500,
-    "departureHubs": [
-      "東京",
-      "神戸",
-      "水戸",
-      "名古屋",
-      "札幌",
-      "福岡",
-      "鹿児島",
-      "長崎",
-      "那覇"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "神戸",
-        "priceYen": 6500
-      },
-      {
-        "from": "神戸",
-        "to": "札幌",
-        "priceYen": 7200
-      },
-      {
-        "from": "水戸",
-        "to": "札幌",
-        "priceYen": 5500
-      },
-      {
-        "from": "東京",
-        "to": "福岡",
-        "priceYen": 8400
-      }
-    ],
-    "officialUrl": "https://www.skymark.co.jp/ja/campaign/",
-    "sourceType": "official",
-    "verifiedAt": "2026-11-29T05:10:00+09:00",
-    "notes": "受託手荷物20kgまで無料・座席指定無料のためLCCより総額が安くなる場合あり"
-  },
-  {
     "id": "fda-waribiki-2026",
     "carrier": "fda",
     "carrierName": "フジドリームエアラインズ (FDA)",
