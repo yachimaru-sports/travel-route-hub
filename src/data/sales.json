@@ -256,25 +256,6 @@
     "verifiedAt": "2026-12-01T21:52:27+09:00"
   },
   {
-    "id": "solaseed-blackfriday-rentacar-2026",
-    "carrier": "solaseed",
-    "carrierName": "ソラシドエア",
-    "category": "flight",
-    "title": "BLACK FRIDAYレンタカーSALE",
-    "summary": "ソラシドエア航空券の予約番号入力でレンタカーが最大55%OFF。九州エリア限定で乗り捨て料金半額キャンペーンも実施中！",
-    "saleStart": "2026-11-16T00:00:00+09:00",
-    "saleEnd": "2026-12-16T23:59:59+09:00",
-    "travelPeriod": "2026-11-17～2027-03-27",
-    "minPriceYen": null,
-    "departureHubs": [
-      "全国"
-    ],
-    "featuredRoutes": [],
-    "officialUrl": "https://www.solaseedair.jp/campaign/",
-    "sourceType": "gemini",
-    "verifiedAt": "2026-12-01T21:51:45+09:00"
-  },
-  {
     "id": "jetstar-winter-extra-flights-2026",
     "carrier": "jetstar",
     "carrierName": "Jetstar",
