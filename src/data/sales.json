@@ -419,50 +419,6 @@
     "notes": "毎月29日開催の定期キャンペーン（0時スタート）"
   },
   {
-    "id": "fda-waribiki-2026",
-    "carrier": "fda",
-    "carrierName": "フジドリームエアラインズ (FDA)",
-    "category": "flight",
-    "title": "FDA ひょいとe割・ドリーム割（地方都市直結路線）",
-    "summary": "名古屋（小牧）・静岡・松本・神戸・福岡・新潟・高知・出雲など、新幹線では乗り換えが多い地方間を直行便で結ぶセール。",
-    "saleStart": "2026-11-25T09:00:00+09:00",
-    "saleEnd": "2026-12-20T23:59:59+09:00",
-    "travelPeriod": "2026年12月〜2027年3月搭乗分",
-    "minPriceYen": 7500,
-    "departureHubs": [
-      "名古屋",
-      "静岡",
-      "長野",
-      "神戸",
-      "福岡",
-      "札幌",
-      "青森",
-      "新潟",
-      "高知",
-      "松江・出雲"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "長野",
-        "to": "福岡",
-        "priceYen": 11500
-      },
-      {
-        "from": "名古屋",
-        "to": "札幌",
-        "priceYen": 8500
-      },
-      {
-        "from": "静岡",
-        "to": "福岡",
-        "priceYen": 8800
-      }
-    ],
-    "officialUrl": "https://www.fujidream.co.jp/campaign/",
-    "sourceType": "official",
-    "verifiedAt": "2026-11-29T05:10:00+09:00"
-  },
-  {
     "id": "jr-ex-hayatoku-2026",
     "carrier": "jr_shinkansen",
     "carrierName": "JR東海・JR西日本（スマートEX）",
