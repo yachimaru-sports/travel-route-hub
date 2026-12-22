@@ -702,9 +702,14 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                   {cheapestEst ? MOBILE_MODE_META[cheapestEst.mode].short : '—'}
                 </span>
                 <span className="tabular-nums text-base font-black text-[#0F766E]">
-                  {cheapestEst ? formatYen(cheapestEst.totalPriceYen) : '—'}
+                  {cheapestEst ? formatYen(cheapestEst.oneWayPriceYen ?? cheapestEst.totalPriceYen) : '—'}
                 </span>
               </div>
+              {cheapestEst && query.roundTrip && (
+                <div className="text-right text-[10px] font-bold text-slate-600">
+                  片道（往復 {formatYen(cheapestEst.totalPriceYen)}）
+                </div>
+              )}
             </div>
 
             <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-2">
@@ -717,7 +722,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                   {fastestEst ? MOBILE_MODE_META[fastestEst.mode].short : '—'}
                 </span>
                 <span className="tabular-nums text-base font-black text-[#0369A1]">
-                  {fastestEst ? fastestEst.durationLabel : '—'}
+                  {fastestEst ? `片道 ${fastestEst.durationLabel}` : '—'}
                 </span>
               </div>
             </div>
@@ -789,14 +794,22 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                           <span
                             className={`tabular-nums text-sm font-black leading-tight ${meta.priceColor}`}
                           >
-                            {est.isActualPrice
-                              ? formatYen(est.totalPriceYen)
-                              : `${formatYen(est.totalPriceYen)}〜`}
+                            {(() => {
+                              const ow = est.oneWayPriceYen ?? est.totalPriceYen;
+                              return est.isActualPrice || est.mode === 'car'
+                                ? formatYen(ow)
+                                : `${formatYen(ow)}〜`;
+                            })()}
                           </span>
                           <span className="tabular-nums text-[10px] font-semibold text-slate-600">
-                            {est.durationLabel}
+                            片道 {est.durationLabel}
                           </span>
                         </div>
+                        {query.roundTrip && (
+                          <div className="text-[10px] font-bold text-slate-500">
+                            （往復 {formatYen(est.totalPriceYen)}）
+                          </div>
+                        )}
                         {est.bookingAdvice && (
                           <div className="flex items-center">
                             <span
@@ -864,7 +877,7 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
               <div>
                 <h2 className="text-sm font-extrabold text-white">{activeEstimate.label}</h2>
                 <p className="tabular-nums text-[11px] font-bold text-white/90">
-                  合計目安: {activeEstimate.durationLabel}
+                  片道目安: {activeEstimate.durationLabel}
                 </p>
               </div>
             </div>
@@ -910,8 +923,19 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                     {activeEstimate.headline}
                   </div>
                   <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
-                    {query.roundTrip ? '往復合計' : '片道'}{query.people > 1 ? `（${query.people}人分）` : '（1人）'}
+                    片道{query.people > 1 ? `（${query.people}人分）` : '（1人）'}
                   </span>
+                  {query.roundTrip && (
+                    <span className="tabular-nums text-xs font-extrabold text-slate-700">
+                      （往復 {formatYen(activeEstimate.totalPriceYen)}
+                      {activeEstimate.totalPriceMaxYen &&
+                      activeEstimate.totalPriceMaxYen !== activeEstimate.totalPriceYen &&
+                      !activeEstimate.isActualPrice
+                        ? `〜${formatYen(activeEstimate.totalPriceMaxYen)}`
+                        : ''}
+                      ）
+                    </span>
+                  )}
                   {activeEstimate.isActualPrice ? (
                     <span className="rounded-full border border-emerald-300 bg-emerald-100 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
                       実価格反映中

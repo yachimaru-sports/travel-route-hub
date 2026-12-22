@@ -23,9 +23,24 @@ if [ ! -f graphhopper-web-11.1.jar ]; then
   curl -L -sS -o graphhopper-web-11.1.jar https://github.com/graphhopper/graphhopper/releases/download/11.1/graphhopper-web-11.1.jar
 fi
 
-# 月次更新のため最新OSMを取得し、graph-cacheを再構築
+# 既存の japan-latest.osm.pbf を保持し、未取得または6日以上古い場合のみ安全に更新
 rm -rf graph-cache
-curl -L -sS -o japan-latest.osm.pbf https://download.geofabrik.de/asia/japan-latest.osm.pbf
+if [ -f japan-latest.osm.pbf ] && [ "$(stat -c%s japan-latest.osm.pbf 2>/dev/null || echo 0)" -gt 1500000000 ] && [ -n "$(find japan-latest.osm.pbf -mtime -6 2>/dev/null)" ]; then
+  echo "=== 既存の japan-latest.osm.pbf をそのまま利用します ==="
+else
+  echo "=== 最新 japan-latest.osm.pbf を取得中（完了まで既存ファイルを保持） ==="
+  curl -L -sS -o japan-latest.osm.pbf.tmp https://download.geofabrik.de/asia/japan-latest.osm.pbf
+  if [ -f japan-latest.osm.pbf.tmp ] && [ "$(stat -c%s japan-latest.osm.pbf.tmp 2>/dev/null || echo 0)" -gt 1500000000 ]; then
+    mv -f japan-latest.osm.pbf.tmp japan-latest.osm.pbf
+  else
+    rm -f japan-latest.osm.pbf.tmp
+    if [ ! -f japan-latest.osm.pbf ]; then
+      echo "❌ japan-latest.osm.pbf の取得に失敗しました"
+      exit 1
+    fi
+    echo "⚠️ 最新版の取得に失敗したため、既存の japan-latest.osm.pbf を継続利用します"
+  fi
+fi
 
 cat > config.yml << 'YAML'
 graphhopper:
@@ -55,7 +70,6 @@ GH_PID=$!
 cleanup() {
   kill "$GH_PID" 2>/dev/null || true
   pkill -f "graphhopper-web" 2>/dev/null || true
-  rm -f "$WORK/gh_data/japan-latest.osm.pbf"
   rm -rf "$WORK/gh_data/graph-cache"
 }
 trap cleanup EXIT

@@ -215,6 +215,27 @@ const DIRECT_FLIGHT_PAIRS: ReadonlyArray<readonly [string, string]> = [
   ['OKA', 'MMY'],
   ['OKA', 'ISG'],
   ['MMY', 'ISG'],
+
+  // 離島定期路線（屋久島・種子島・奄美・五島福江・対馬・隠岐・利尻）
+  ['ITM', 'KUM'],
+  ['FUK', 'KUM'],
+  ['KOJ', 'KUM'],
+  ['FUK', 'TNE'],
+  ['KOJ', 'TNE'],
+  ['HND', 'ASJ'],
+  ['NRT', 'ASJ'],
+  ['ITM', 'ASJ'],
+  ['KIX', 'ASJ'],
+  ['FUK', 'ASJ'],
+  ['KOJ', 'ASJ'],
+  ['OKA', 'ASJ'],
+  ['FUK', 'FUJ'],
+  ['NGS', 'FUJ'],
+  ['FUK', 'TSJ'],
+  ['NGS', 'TSJ'],
+  ['ITM', 'OKI'],
+  ['IZO', 'OKI'],
+  ['CTS', 'RIS'],
 ];
 
 const toPairKey = (a: string, b: string): string => {
@@ -457,6 +478,38 @@ export function findAlternativeDirectFlightPair(
     }
   }
   return null;
+}
+
+const CONNECTING_HUB_CODES = ['KOJ', 'FUK', 'ITM', 'HND', 'OKA', 'CTS', 'NGS', 'IZO'] as const;
+
+/**
+ * 直行便がない空港ペア（主に離島空港発着）に対して、国内主要ハブ空港を1回経由する
+ * 乗継空路（fromCode -> hub -> toCode）が見つかる場合に最適ハブを返す。
+ */
+export function findConnectingFlightHub(
+  fromAp: AirportNode,
+  toAp: AirportNode,
+  allAirports: AirportNode[]
+): AirportNode | null {
+  if (fromAp.code === toAp.code || hasDirectFlight(fromAp.code, toAp.code)) {
+    return null;
+  }
+  const apMap = new Map(allAirports.map((a) => [a.code, a]));
+  let bestHub: AirportNode | null = null;
+  let bestTotalKm = Infinity;
+
+  for (const hubCode of CONNECTING_HUB_CODES) {
+    if (hubCode === fromAp.code || hubCode === toAp.code) continue;
+    if (!hasDirectFlight(fromAp.code, hubCode) || !hasDirectFlight(hubCode, toAp.code)) continue;
+    const hub = apMap.get(hubCode);
+    if (!hub) continue;
+    const totalKm = calcAirDistanceKm(fromAp, hub) + calcAirDistanceKm(hub, toAp);
+    if (totalKm < bestTotalKm) {
+      bestTotalKm = totalKm;
+      bestHub = hub;
+    }
+  }
+  return bestHub;
 }
 
 /**

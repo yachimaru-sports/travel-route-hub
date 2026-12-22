@@ -125,6 +125,31 @@ const GENERIC_FACILITY_NAMES = new Set([
   '温泉',
 ]);
 
+function cleanPlaceNameForMaps(name: string): string {
+  return name
+    .replace(/[（(][^）)]*[）)]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isEventOrCoordinatePlace(place: PlacePoint): boolean {
+  return (
+    (place.id.startsWith('event:') || place.id.startsWith('url:')) &&
+    Number.isFinite(place.lat) &&
+    Number.isFinite(place.lng)
+  );
+}
+
+function formatPlaceForMaps(place: PlacePoint): string {
+  if (isEventOrCoordinatePlace(place)) {
+    return `${place.lat.toFixed(6)},${place.lng.toFixed(6)}`;
+  }
+  const cleanName = cleanPlaceNameForMaps(place.name) || place.name;
+  return place.prefecture && place.prefecture !== '日本'
+    ? `${place.prefecture} ${cleanName}`
+    : cleanName;
+}
+
 function formatFacilityQuery(rawName: string, toPlace: PlacePoint): string {
   const cleaned = rawName
     .replace(/[（(]閉館しました[）)]/g, '')
@@ -135,7 +160,11 @@ function formatFacilityQuery(rawName: string, toPlace: PlacePoint): string {
 
   const pref = toPlace.prefecture && toPlace.prefecture !== '日本' ? toPlace.prefecture : '';
   if (GENERIC_FACILITY_NAMES.has(cleaned.toLowerCase())) {
-    return `${pref ? `${pref} ` : ''}${toPlace.name} ${cleaned}`;
+    if (isEventOrCoordinatePlace(toPlace)) {
+      return `${cleaned} ${toPlace.lat.toFixed(5)},${toPlace.lng.toFixed(5)}`;
+    }
+    const cleanTarget = cleanPlaceNameForMaps(toPlace.name) || toPlace.name;
+    return `${pref ? `${pref} ` : ''}${cleanTarget} ${cleaned}`;
   }
 
   if (pref) {
@@ -168,14 +197,8 @@ export function buildGoogleMapsDrivingUrl(
   toPlace: PlacePoint,
   stops?: CarRouteStops
 ): string {
-  const origin =
-    fromPlace.prefecture && fromPlace.prefecture !== '日本'
-      ? `${fromPlace.prefecture} ${fromPlace.name}`
-      : fromPlace.name;
-  const venue =
-    toPlace.prefecture && toPlace.prefecture !== '日本'
-      ? `${toPlace.prefecture} ${toPlace.name}`
-      : toPlace.name;
+  const origin = formatPlaceForMaps(fromPlace);
+  const venue = formatPlaceForMaps(toPlace);
 
   const preVenueStops: string[] = [];
   if (stops?.restAreaName?.trim()) {
@@ -189,8 +212,11 @@ export function buildGoogleMapsDrivingUrl(
   const waypoints = hasOnsen ? [...preVenueStops, venue] : preVenueStops;
   const destination = hasOnsen ? formatFacilityQuery(stops!.onsenName!, toPlace) : venue;
 
+  // Google Maps URLs api=1 では waypoints の区切り文字 '|' をエンコードせず連結する
   const waypointsParam =
-    waypoints.length > 0 ? `&waypoints=${encodeURIComponent(waypoints.join('|'))}` : '';
+    waypoints.length > 0
+      ? `&waypoints=${waypoints.map((w) => encodeURIComponent(w)).join('|')}`
+      : '';
   return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}${waypointsParam}&travelmode=driving`;
 }
 

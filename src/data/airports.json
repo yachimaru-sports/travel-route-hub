@@ -46,6 +46,13 @@
   { "code": "OIT", "name": "大分空港", "shortName": "大分", "prefecture": "大分県", "lat": 33.4794, "lng": 131.7372, "islandGroup": "kyushu", "hubRank": 2 },
   { "code": "KMI", "name": "宮崎ブーゲンビリア空港", "shortName": "宮崎", "prefecture": "宮崎県", "lat": 31.8772, "lng": 131.4486, "islandGroup": "kyushu", "hubRank": 2 },
   { "code": "KOJ", "name": "鹿児島空港", "shortName": "鹿児島", "prefecture": "鹿児島県", "lat": 31.8034, "lng": 130.7194, "islandGroup": "kyushu", "hubRank": 1 },
+  { "code": "KUM", "name": "屋久島空港", "shortName": "屋久島", "prefecture": "鹿児島県", "lat": 30.3856, "lng": 130.6592, "islandGroup": "kyushu", "hubRank": 3 },
+  { "code": "TNE", "name": "種子島空港", "shortName": "種子島", "prefecture": "鹿児島県", "lat": 30.605, "lng": 130.9917, "islandGroup": "kyushu", "hubRank": 3 },
+  { "code": "ASJ", "name": "奄美空港", "shortName": "奄美", "prefecture": "鹿児島県", "lat": 28.4306, "lng": 129.7125, "islandGroup": "kyushu", "hubRank": 2 },
+  { "code": "FUJ", "name": "五島つばき空港", "shortName": "五島福江", "prefecture": "長崎県", "lat": 32.6663, "lng": 128.8328, "islandGroup": "kyushu", "hubRank": 3 },
+  { "code": "TSJ", "name": "対馬空港", "shortName": "対馬", "prefecture": "長崎県", "lat": 34.2849, "lng": 129.3306, "islandGroup": "kyushu", "hubRank": 3 },
+  { "code": "OKI", "name": "隠岐空港", "shortName": "隠岐", "prefecture": "島根県", "lat": 36.1783, "lng": 133.3247, "islandGroup": "honshu", "hubRank": 3 },
+  { "code": "RIS", "name": "利尻空港", "shortName": "利尻", "prefecture": "北海道", "lat": 45.242, "lng": 141.1864, "islandGroup": "hokkaido", "hubRank": 3 },
   { "code": "OKA", "name": "那覇空港", "shortName": "那覇", "prefecture": "沖縄県", "lat": 26.1958, "lng": 127.6459, "islandGroup": "okinawa", "hubRank": 1 },
   { "code": "MMY", "name": "宮古空港", "shortName": "宮古", "prefecture": "沖縄県", "lat": 24.7828, "lng": 125.295, "islandGroup": "okinawa", "hubRank": 2 },
   { "code": "ISG", "name": "新石垣空港", "shortName": "石垣", "prefecture": "沖縄県", "lat": 24.3964, "lng": 124.245, "islandGroup": "okinawa", "hubRank": 2 }

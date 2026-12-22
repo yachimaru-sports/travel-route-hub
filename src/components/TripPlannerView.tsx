@@ -1142,8 +1142,13 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                         cheapestEst ? MODE_META[cheapestEst.mode].priceColor : 'text-slate-700'
                       }`}
                     >
-                      {cheapestEst ? formatYen(cheapestEst.totalPriceYen) : '—'}
+                      {cheapestEst ? formatYen(cheapestEst.oneWayPriceYen ?? cheapestEst.totalPriceYen) : '—'}
                     </span>
+                    {cheapestEst && query.roundTrip && (
+                      <span className="block text-[11px] font-bold text-slate-600">
+                        片道（往復 {formatYen(cheapestEst.totalPriceYen)}）
+                      </span>
+                    )}
                   </div>
                   <div
                     className={`rounded-xl border p-2.5 sm:p-3 ${
@@ -1164,17 +1169,34 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                         fastestEst ? MODE_META[fastestEst.mode].priceColor : 'text-slate-700'
                       }`}
                     >
-                      {fastestEst ? fastestEst.durationLabel : '—'}
+                      {fastestEst ? `片道 ${fastestEst.durationLabel}` : '—'}
                     </span>
                   </div>
                 </div>
                 {cheapestEst && fastestEst && cheapestEst.mode !== fastestEst.mode && (
                   <p className="text-xs font-medium text-slate-700">
-                    {MODE_META[cheapestEst.mode].short}は{MODE_META[fastestEst.mode].short}より約
+                    {MODE_META[cheapestEst.mode].short}は{MODE_META[fastestEst.mode].short}より片道約
                     <strong className="tabular-nums font-extrabold text-slate-900">
-                      {formatYen(Math.max(0, fastestEst.totalPriceYen - cheapestEst.totalPriceYen))}
+                      {formatYen(
+                        Math.max(
+                          0,
+                          (fastestEst.oneWayPriceYen ?? fastestEst.totalPriceYen) -
+                            (cheapestEst.oneWayPriceYen ?? cheapestEst.totalPriceYen)
+                        )
+                      )}
                     </strong>
-                    安く、{MODE_META[fastestEst.mode].short}は約
+                    {query.roundTrip && (
+                      <>
+                        （往復約
+                        <strong className="tabular-nums font-extrabold text-slate-900">
+                          {formatYen(
+                            Math.max(0, fastestEst.totalPriceYen - cheapestEst.totalPriceYen)
+                          )}
+                        </strong>
+                        ）
+                      </>
+                    )}
+                    安く、{MODE_META[fastestEst.mode].short}は片道約
                     <strong className="tabular-nums font-extrabold text-slate-900">
                       {formatDuration(
                         Math.max(15, cheapestEst.durationMinutes - fastestEst.durationMinutes)
@@ -1274,10 +1296,24 @@ export const TripPlannerView: React.FC<TripPlannerViewProps> = ({
                           {!est.available
                             ? est.headline
                             : chartMetric === 'price'
-                            ? est.isActualPrice
-                              ? formatYen(est.totalPriceYen)
-                              : `${formatYen(est.totalPriceYen)}〜`
-                            : est.durationLabel}
+                            ? (() => {
+                                const ow = est.oneWayPriceYen ?? est.totalPriceYen;
+                                const main =
+                                  est.isActualPrice || est.mode === 'car'
+                                    ? formatYen(ow)
+                                    : `${formatYen(ow)}〜`;
+                                return query.roundTrip ? (
+                                  <span>
+                                    {main}
+                                    <span className="block text-[11px] font-bold text-slate-500">
+                                      （往復 {formatYen(est.totalPriceYen)}）
+                                    </span>
+                                  </span>
+                                ) : (
+                                  main
+                                );
+                              })()
+                            : `片道 ${est.durationLabel}`}
                         </div>
                       </div>
                     );
@@ -1633,7 +1669,7 @@ const TransportCard: React.FC<TransportCardProps> = ({
               </h3>
               <div className="flex items-center gap-1 text-xs font-bold text-white/95">
                 <Clock className="h-3 w-3 text-white/85" />
-                <span className="tabular-nums">合計目安: {estimate.durationLabel}</span>
+                <span className="tabular-nums">片道目安: {estimate.durationLabel}</span>
               </div>
             </div>
           </div>
@@ -1689,8 +1725,19 @@ const TransportCard: React.FC<TransportCardProps> = ({
                   {estimate.headline}
                 </div>
                 <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">
-                  {query.roundTrip ? '往復合計' : '片道'}{query.people > 1 ? `（${query.people}人分）` : '（1人）'}
+                  片道{query.people > 1 ? `（${query.people}人分）` : '（1人）'}
                 </span>
+                {query.roundTrip && (
+                  <span className="tabular-nums text-sm font-extrabold text-slate-700 sm:text-base">
+                    （往復 {formatYen(estimate.totalPriceYen)}
+                    {estimate.totalPriceMaxYen &&
+                    estimate.totalPriceMaxYen !== estimate.totalPriceYen &&
+                    !estimate.isActualPrice
+                      ? `〜${formatYen(estimate.totalPriceMaxYen)}`
+                      : ''}
+                    ）
+                  </span>
+                )}
                 {estimate.isActualPrice ? (
                   <span className="inline-flex items-center rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800">
                     実価格反映中

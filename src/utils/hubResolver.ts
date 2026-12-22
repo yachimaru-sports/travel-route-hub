@@ -2,6 +2,7 @@ import stationsRaw from '../data/stations.json';
 import airportsRaw from '../data/airports.json';
 import busHubsRaw from '../data/busHubs.json';
 import { lookupLastMileRoad } from './osrmLookup';
+import { detectRemoteIsland } from './islandHelper';
 import {
   AirportNode,
   BusHubNode,
@@ -50,12 +51,19 @@ function calcPrefecturePenalty(place: PlacePoint, nodePrefecture?: string): numb
  * 任意の場所（自宅・観光地・市町村）から最寄り主要駅・最寄り空港・最寄り高速バス拠点を上位3候補特定する
  */
 export function resolveNearestHubs(place: PlacePoint): SideHubResolution {
+  const remoteIsland = detectRemoteIsland(place);
+  // 離島（沖縄除く）で駅・バス拠点が島内にない場合、本土側拠点港の座標を基準に最寄り駅・バス拠点を選ぶ
+  const mainlandAnchor =
+    remoteIsland && remoteIsland.id !== 'okinawa'
+      ? { lat: remoteIsland.mainlandPortLat, lng: remoteIsland.mainlandPortLng }
+      : place;
+
   // 1. 主要駅候補（同じ島グループ内を優先。新幹線駅・ランク1駅を優遇、同一都道府県を優先）
   const sameIslandStations = stations.filter((s) => s.islandGroup === place.islandGroup);
   const stationPool = sameIslandStations.length > 0 ? sameIslandStations : stations;
   const stationCandidates: HubCandidate<RailStationNode>[] = stationPool
     .map((node) => {
-      const distanceKm = Math.round(calcDistanceKm(place, node));
+      const distanceKm = Math.round(calcDistanceKm(mainlandAnchor, node));
       const bonus = (node.isShinkansen ? 8 : 0) + (node.hubRank === 1 ? 6 : 0);
       const prefPenalty = calcPrefecturePenalty(place, node.prefecture);
       return {
@@ -68,37 +76,41 @@ export function resolveNearestHubs(place: PlacePoint): SideHubResolution {
     .sort((a, b) => a.score - b.score)
     .slice(0, 3)
     .map(({ node, distanceKm, accessMinutes }) => {
-      const osrm = lookupLastMileRoad(place, 'stations', node.id);
+      const osrm = !remoteIsland ? lookupLastMileRoad(place, 'stations', node.id) : null;
       return {
         node,
-        distanceKm: osrm ? Math.round(osrm.km) : distanceKm,
-        accessMinutes: osrm ? Math.max(5, osrm.minutes) : accessMinutes,
+        distanceKm: osrm && osrm.minutes < 180 ? Math.round(osrm.km) : distanceKm,
+        accessMinutes: osrm && osrm.minutes < 180 ? Math.max(5, osrm.minutes) : accessMinutes,
       };
     });
 
-  // 2. 主要空港候補（同じ島グループ内を優先。大規模幹線空港を優遇、同一都道府県を優先）
+  // 2. 主要空港候補（同じ島グループ内を優先。離島では島内空港を最優先）
   const sameIslandAirports = airports.filter((a) => a.islandGroup === place.islandGroup);
   const airportPool = sameIslandAirports.length > 0 ? sameIslandAirports : airports;
   const airportCandidates: HubCandidate<AirportNode>[] = airportPool
     .map((node) => {
       const distanceKm = Math.round(calcDistanceKm(place, node));
-      const penalty = node.hubRank === 3 ? 18 : node.hubRank === 2 ? 6 : 0;
+      // 離島で島内空港（概ね65km以内）がある場合は、本土大型空港のランク優遇で負けないよう距離優先にする
+      const isLocalIslandAirport = Boolean(remoteIsland && distanceKm <= 65);
+      const penalty = isLocalIslandAirport ? 0 : node.hubRank === 3 ? 18 : node.hubRank === 2 ? 6 : 0;
       const prefPenalty = calcPrefecturePenalty(place, node.prefecture);
+      const seaCrossPenalty = remoteIsland && !isLocalIslandAirport ? 500 : 0;
       return {
         node,
         distanceKm,
         accessMinutes: estimateAccessMinutes(distanceKm),
-        score: distanceKm + penalty + prefPenalty,
+        score: distanceKm + penalty + prefPenalty + seaCrossPenalty,
       };
     })
     .sort((a, b) => a.score - b.score)
     .slice(0, 3)
     .map(({ node, distanceKm, accessMinutes }) => {
       const osrm = lookupLastMileRoad(place, 'airports', node.code);
+      const validOsrm = osrm && (!remoteIsland || osrm.minutes < 180);
       return {
         node,
-        distanceKm: osrm ? Math.round(osrm.km) : distanceKm,
-        accessMinutes: osrm ? Math.max(8, osrm.minutes) : accessMinutes,
+        distanceKm: validOsrm ? Math.round(osrm.km) : distanceKm,
+        accessMinutes: validOsrm ? Math.max(8, osrm.minutes) : accessMinutes,
       };
     });
 
@@ -107,7 +119,7 @@ export function resolveNearestHubs(place: PlacePoint): SideHubResolution {
   const busPool = sameIslandBuses.length > 0 ? sameIslandBuses : busHubs;
   const busCandidates: HubCandidate<BusHubNode>[] = busPool
     .map((node) => {
-      const distanceKm = Math.round(calcDistanceKm(place, node));
+      const distanceKm = Math.round(calcDistanceKm(mainlandAnchor, node));
       const prefPenalty = calcPrefecturePenalty(place, node.prefecture);
       return {
         node,
@@ -119,11 +131,11 @@ export function resolveNearestHubs(place: PlacePoint): SideHubResolution {
     .sort((a, b) => a.score - b.score)
     .slice(0, 3)
     .map(({ node, distanceKm, accessMinutes }) => {
-      const osrm = lookupLastMileRoad(place, 'busHubs', node.id);
+      const osrm = !remoteIsland ? lookupLastMileRoad(place, 'busHubs', node.id) : null;
       return {
         node,
-        distanceKm: osrm ? Math.round(osrm.km) : distanceKm,
-        accessMinutes: osrm ? Math.max(5, osrm.minutes) : accessMinutes,
+        distanceKm: osrm && osrm.minutes < 180 ? Math.round(osrm.km) : distanceKm,
+        accessMinutes: osrm && osrm.minutes < 180 ? Math.max(5, osrm.minutes) : accessMinutes,
       };
     });
 

@@ -1,13 +1,16 @@
+import airportsRaw from '../data/airports.json';
 import {
   carrierOperatesRoute,
   findAlternativeDirectFlightPair,
   findAlternativeLccFlightPair,
+  findConnectingFlightHub,
   findFlightRouteBenchmark,
   getFlightCarrierTier,
   hasDirectFlight,
 } from '../data/flightRoutes';
 import { hasDirectHighwayBus } from '../data/busRoutes';
 import { findRailRouteBenchmark } from '../data/railRoutes';
+import { detectRemoteIsland } from './islandHelper';
 import {
   AirportNode,
   BookingAdvice,
@@ -672,6 +675,16 @@ export function calculateHubTransportEstimates(
   const involvesShikokuCross =
     (fromIsShikoku || toIsShikoku) && fromIsShikoku !== toIsShikoku;
 
+  const fromRemoteIsland = detectRemoteIsland(fromPlace);
+  const toRemoteIsland = detectRemoteIsland(toPlace);
+  const activeRemoteIsland = toRemoteIsland ?? fromRemoteIsland;
+  const isSameRemoteIsland = Boolean(
+    fromRemoteIsland && toRemoteIsland && fromRemoteIsland.id === toRemoteIsland.id
+  );
+  const involvesNonOkinawaIslandSeaCross = Boolean(
+    activeRemoteIsland && activeRemoteIsland.id !== 'okinawa' && !isSameRemoteIsland
+  );
+
   // 1. 自家用車（自宅 → 本来の目的地を直行）
   const vehicleMeta = VEHICLE_CLASS_META[query.carVehicleClass] || VEHICLE_CLASS_META.standard;
   const fuelMeta = FUEL_TYPE_META[query.carFuelType] || FUEL_TYPE_META.regular;
@@ -680,20 +693,21 @@ export function calculateHubTransportEstimates(
     : `自家用車：${vehicleMeta.label}（高速＋${fuelMeta.costLabel}）`;
 
   let carEstimate: TransportEstimate;
-  if (involvesOkinawa) {
+  if (involvesOkinawa || involvesNonOkinawaIslandSeaCross) {
+    const islandLabel = activeRemoteIsland?.label ?? '沖縄本島';
     carEstimate = {
       mode: 'car',
       label: carTitleLabel,
       available: false,
-      unavailableReason: '沖縄本島と本土間は車のみでは移動不可（空路＋現地レンタカー推奨）',
+      unavailableReason: `${islandLabel}と本土間は車のみでは移動不可（空路・高速船/フェリー＋現地レンタカー推奨）`,
       totalPriceYen: 0,
       perPersonPriceYen: 0,
       durationMinutes: 0,
       durationLabel: '—',
       headline: '陸路移動不可',
-      subline: '飛行機＋現地レンタカーをご利用ください',
+      subline: '飛行機またはフェリー＋現地レンタカーをご利用ください',
       routeSummary: `${fromPlace.name} → ${toPlace.name}`,
-      highlights: ['離島・沖縄発着のため車両航送なし計算'],
+      highlights: [`${islandLabel}発着の離島ルートのため車両航送なし計算`],
     };
   } else {
     const etcInfo = resolveEffectiveEtcDiscount(query.etcDiscount, safeDepartDate);
@@ -777,19 +791,29 @@ export function calculateHubTransportEstimates(
       label: carTitleLabel,
       available: true,
       totalPriceYen: totalCarPrice,
+      oneWayPriceYen: oneWayCarTotal,
+      oneWayPerPersonPriceYen: Math.round(oneWayCarTotal / people),
       perPersonPriceYen: perPersonCar,
       durationMinutes: driveMinutes,
       durationLabel: formatDuration(driveMinutes),
-      headline: `車1台 ${formatYen(totalCarPrice)}`,
+      headline: `車1台 ${formatYen(oneWayCarTotal)}`,
       subline:
         people > 1
-          ? `${people}人で割り勘なら 1人 ${formatYen(perPersonCar)}`
-          : `${query.roundTrip ? '往復' : '片道'}約${(directRoadKm * tripFactor).toLocaleString()}kmの直行目安`,
+          ? `${people}人割 1人片道 ${formatYen(Math.round(oneWayCarTotal / people))}${
+              query.roundTrip ? `（往復 ${formatYen(perPersonCar)}）` : ''
+            }`
+          : `片道約${directRoadKm.toLocaleString()}km${
+              query.roundTrip ? `（往復 ${formatYen(totalCarPrice)}）` : 'の直行目安'
+            }`,
       routeSummary: `${fromPlace.name} ⇄ ${toPlace.name}（ドアtoドア直行）`,
       lastMileNote: '乗換や空港・駅からの現地移動が不要です',
       highlights: [
-        `高速代目安 ${formatYen(highwayFeeOneWay * tripFactor)}（${vehicleMeta.label} ${vehicleMeta.tollBadge}）`,
-        `${fuelMeta.costLabel} ${formatYen(gasolineFeeOneWay * tripFactor)}（${fuelMeta.label} ${fuelEff}${fuelMeta.effUnit}・${fuelPrice}${fuelMeta.priceUnit}）`,
+        `高速代目安 片道 ${formatYen(highwayFeeOneWay)}${
+          query.roundTrip ? `（往復 ${formatYen(highwayFeeOneWay * tripFactor)}）` : ''
+        }・${vehicleMeta.label} ${vehicleMeta.tollBadge}`,
+        `${fuelMeta.costLabel} 片道 ${formatYen(gasolineFeeOneWay)}${
+          query.roundTrip ? `（往復 ${formatYen(gasolineFeeOneWay * tripFactor)}）` : ''
+        }（${fuelMeta.label} ${fuelEff}${fuelMeta.effUnit}・${fuelPrice}${fuelMeta.priceUnit}）`,
         etcInfo.label,
       ],
       carBreakdown: {
@@ -806,14 +830,19 @@ export function calculateHubTransportEstimates(
     };
   }
 
-  // 2. 飛行機（最寄り出発空港 ⇄ 最寄り到着空港 + ラストワンマイル）
+  // 2. 飛行機（最寄り出発空港 ⇄ 最寄り到着空港 + ラストワンマイル、離島は乗継も探索）
   const fromAp = hubs.fromAirport.node;
   const toAp = hubs.toAirport.node;
   const airKm = Math.max(10, calcDistanceKm(fromAp, toAp));
   const hasDirectAir = hasDirectFlight(fromAp.code, toAp.code);
+  const connectingHub = !hasDirectAir
+    ? findConnectingFlightHub(fromAp, toAp, airportsRaw as AirportNode[])
+    : null;
+  const isConnectingFlight = !hasDirectAir && Boolean(connectingHub);
   const flightAllowed =
-    hasDirectAir && (airKm >= 230 || involvesOkinawa || involvesHokkaidoCross);
-  const matchedSale = flightAllowed
+    (hasDirectAir || isConnectingFlight) &&
+    (airKm >= 230 || involvesOkinawa || involvesHokkaidoCross || involvesNonOkinawaIslandSeaCross);
+  const matchedSale = hasDirectAir && flightAllowed
     ? findMatchedFlightSale(fromPlace, toPlace, fromAp, toAp, sales, nowMs, safeDepartDate)
     : null;
 
@@ -867,19 +896,36 @@ export function calculateHubTransportEstimates(
       alternativeFlightPair: validAltPair,
     };
   } else {
-    const market = estimateMarketFlightRange(
-      airKm,
-      fromAp.code,
-      toAp.code,
-      safeDepartDate,
-      nowMs
-    );
-    const lccAlt = findAlternativeLccFlightPair(
-      hubs.fromCandidates.airports.map((c) => c.node),
-      hubs.toCandidates.airports.map((c) => c.node),
-      fromAp.code,
-      toAp.code
-    );
+    const market = isConnectingFlight && connectingHub
+      ? (() => {
+          const leg1Km = Math.max(10, calcDistanceKm(fromAp, connectingHub));
+          const leg2Km = Math.max(10, calcDistanceKm(connectingHub, toAp));
+          const m1 = estimateMarketFlightRange(leg1Km, fromAp.code, connectingHub.code, safeDepartDate, nowMs);
+          const m2 = estimateMarketFlightRange(leg2Km, connectingHub.code, toAp.code, safeDepartDate, nowMs);
+          return {
+            minOneWay: roundTo100((m1.minOneWay + m2.minOneWay) * 0.92),
+            maxOneWay: roundTo100((m1.maxOneWay + m2.maxOneWay) * 0.92),
+            regularOneWay: roundTo100((m1.regularOneWay + m2.regularOneWay) * 0.95),
+            tier: m1.tier === 'fsc_only' || m2.tier === 'fsc_only' ? ('fsc_only' as FlightCarrierTier) : m1.tier,
+            priceTierLabel: `${connectingHub.shortName}乗継相場`,
+            pricingBasisLabel: `${m1.pricingBasisLabel}（${connectingHub.code}乗継合算）`,
+          };
+        })()
+      : estimateMarketFlightRange(
+          airKm,
+          fromAp.code,
+          toAp.code,
+          safeDepartDate,
+          nowMs
+        );
+    const lccAlt = !isConnectingFlight
+      ? findAlternativeLccFlightPair(
+          hubs.fromCandidates.airports.map((c) => c.node),
+          hubs.toCandidates.airports.map((c) => c.node),
+          fromAp.code,
+          toAp.code
+        )
+      : null;
     const lccAlternativePair = lccAlt
       ? {
           fromCode: lccAlt.from.code,
@@ -889,8 +935,16 @@ export function calculateHubTransportEstimates(
         }
       : null;
 
-    const flightBench = findFlightRouteBenchmark(fromAp.code, toAp.code);
-    const airMinutes = (flightBench ? flightBench.flightMinutes : Math.round((airKm / 760) * 60 + 25)) + 60; // フライト+保安検査60分
+    const airMinutes = isConnectingFlight && connectingHub
+      ? (() => {
+          const b1 = findFlightRouteBenchmark(fromAp.code, connectingHub.code);
+          const b2 = findFlightRouteBenchmark(connectingHub.code, toAp.code);
+          const m1 = b1 ? b1.flightMinutes : Math.round((calcDistanceKm(fromAp, connectingHub) / 760) * 60 + 25);
+          const m2 = b2 ? b2.flightMinutes : Math.round((calcDistanceKm(connectingHub, toAp) / 760) * 60 + 25);
+          return m1 + m2 + 55 + 60; // 2区間フライト + 乗継55分 + 保安検査60分
+        })()
+      : (findFlightRouteBenchmark(fromAp.code, toAp.code)?.flightMinutes ??
+          Math.round((airKm / 760) * 60 + 25)) + 60;
     const totalMinutes =
       airMinutes + hubs.fromAirport.accessMinutes + hubs.toAirport.accessMinutes;
 
@@ -1020,12 +1074,17 @@ export function calculateHubTransportEstimates(
       };
     }
 
-    const modeTitle =
-      market.tier === 'fsc_only'
-        ? '飛行機（JAL・ANA）'
-        : market.tier === 'mid_tier'
-        ? '飛行機（大手・中堅）'
-        : '飛行機（LCC・大手）';
+    const modeTitle = isConnectingFlight && connectingHub
+      ? `飛行機（${connectingHub.shortName}乗継）`
+      : market.tier === 'fsc_only'
+      ? '飛行機（JAL・ANA）'
+      : market.tier === 'mid_tier'
+      ? '飛行機（大手・中堅）'
+      : '飛行機（LCC・大手）';
+
+    const oneWayFlightTotal = Math.round(totalMin / tripFactor);
+    const oneWayFlightMax = totalMax !== undefined ? Math.round(totalMax / tripFactor) : undefined;
+    const oneWayFlightPerPerson = Math.round(perPersonMin / tripFactor);
 
     flightEstimate = {
       mode: 'flight',
@@ -1033,21 +1092,33 @@ export function calculateHubTransportEstimates(
       available: true,
       totalPriceYen: totalMin,
       totalPriceMaxYen: totalMax,
+      oneWayPriceYen: oneWayFlightTotal,
+      oneWayPriceMaxYen: oneWayFlightMax,
+      oneWayPerPersonPriceYen: oneWayFlightPerPerson,
       perPersonPriceYen: perPersonMin,
       perPersonPriceMaxYen: hasActualPrice ? undefined : perPersonMax,
       durationMinutes: totalMinutes,
       durationLabel: formatDuration(totalMinutes),
       headline: hasActualPrice
-        ? formatYen(totalMin)
-        : `${formatYen(totalMin)}〜${formatYen(totalMax!)}`,
+        ? formatYen(oneWayFlightTotal)
+        : `${formatYen(oneWayFlightTotal)}〜${formatYen(oneWayFlightMax!)}`,
       subline: hasActualPrice
         ? people > 1
-          ? `Googleフライト等 実価格反映中（1人あたり ${formatYen(perPersonMin)}）`
-          : 'Googleフライト等で確認した実価格で比較中'
+          ? `実価格反映中 1人片道 ${formatYen(oneWayFlightPerPerson)}${
+              query.roundTrip ? `（往復 ${formatYen(totalMin)}）` : ''
+            }`
+          : `Googleフライト等 実価格${query.roundTrip ? `（往復 ${formatYen(totalMin)}）` : ''}`
         : people > 1
-        ? `${market.priceTierLabel} 1人 ${formatYen(perPersonMin)}〜（${fromAp.code} ⇄ ${toAp.code}）`
-        : `${market.priceTierLabel}（${fromAp.code} ⇄ ${toAp.code} の指定日相場目安）`,
-      routeSummary: `${fromAp.name} (${fromAp.code}) ⇄ ${toAp.name} (${toAp.code})`,
+        ? `${market.priceTierLabel} 1人片道 ${formatYen(oneWayFlightPerPerson)}〜${
+            query.roundTrip ? `（往復 ${formatYen(totalMin)}〜）` : ''
+          }`
+        : `${market.priceTierLabel}${
+            query.roundTrip ? `（往復 ${formatYen(totalMin)}〜${formatYen(totalMax!)}）` : `（${fromAp.code} ⇄ ${toAp.code}）`
+          }`,
+      routeSummary:
+        isConnectingFlight && connectingHub
+          ? `${fromAp.shortName}空港 (${fromAp.code}) → ${connectingHub.shortName} (${connectingHub.code}) 乗継 → ${toAp.shortName}空港 (${toAp.code})`
+          : `${fromAp.name} (${fromAp.code}) ⇄ ${toAp.name} (${toAp.code})`,
       lastMileNote: `出発側: ${fromPlace.name}→${fromAp.shortName}空港(約${hubs.fromAirport.accessMinutes}分) / 到着側: ${toAp.shortName}空港→${toPlace.name}(約${hubs.toAirport.accessMinutes}分)`,
       pricingBasisLabel: market.pricingBasisLabel,
       daysUntilDepart,
@@ -1058,9 +1129,11 @@ export function calculateHubTransportEstimates(
       lccAlternativePair,
       highlights: [
         hasActualPrice
-          ? `指定日相場目安 ${formatYen(market.minOneWay * tripFactor * people)}〜（実価格で上書き比較中）`
+          ? `指定日片道相場 ${formatYen(market.minOneWay * people)}〜（実価格で上書き比較中）`
           : `指定日相場目安 ${formatYen(market.minOneWay)}〜${formatYen(market.maxOneWay)}/片道`,
-        `空港間距離 約${Math.round(airKm)}km（フライト+検査 約${formatDuration(airMinutes)}）`,
+        isConnectingFlight && connectingHub
+          ? `${connectingHub.shortName}空港（${connectingHub.code}）乗継（乗継待ち約55分＋検査込み）`
+          : `空港間距離 約${Math.round(airKm)}km（フライト+検査 約${formatDuration(airMinutes)}）`,
       ],
       matchedSale,
       cautionNote:
@@ -1135,40 +1208,60 @@ export function calculateHubTransportEstimates(
       ? Math.max(800, roundTo100(regularOneWay * 0.92))
       : Math.max(800, Math.min(regularOneWay, railPlan!.minFreeSeatOneWayYen));
     const maxRailOneWay = regularOneWay + (season.type === 'peak' ? 200 : 0);
-    const perPersonMin = minRailOneWay * tripFactor;
-    const perPersonMax = maxRailOneWay * tripFactor;
+    const seaAddMin = involvesNonOkinawaIslandSeaCross && activeRemoteIsland ? activeRemoteIsland.seaMinutes + 25 : 0;
+    const seaAddFareOneWay = involvesNonOkinawaIslandSeaCross && activeRemoteIsland ? activeRemoteIsland.seaOneWayFareYen : 0;
+    const perPersonMin = (minRailOneWay + seaAddFareOneWay) * tripFactor;
+    const perPersonMax = (maxRailOneWay + seaAddFareOneWay) * tripFactor;
     const totalMin = perPersonMin * people;
     const totalMax = perPersonMax * people;
+    const oneWayMinTotal = (minRailOneWay + seaAddFareOneWay) * people;
+    const oneWayMaxTotal = (maxRailOneWay + seaAddFareOneWay) * people;
     const rideMinutes = benchmark
       ? benchmark.rideMinutes
       : railPlan!.rideMinutes;
     const totalMinutes =
-      rideMinutes + hubs.fromStation.accessMinutes + hubs.toStation.accessMinutes;
+      rideMinutes + hubs.fromStation.accessMinutes + hubs.toStation.accessMinutes + seaAddMin;
     const releaseDateStr = subtractMonthsJrRule(safeDepartDate, 1);
 
     shinkansenEstimate = {
       mode: 'shinkansen',
-      label: 'JR（特急・在来線）',
+      label: involvesNonOkinawaIslandSeaCross && activeRemoteIsland
+        ? `JR特急＋${activeRemoteIsland.vesselLabel}`
+        : 'JR（特急・在来線）',
       available: true,
       totalPriceYen: totalMin,
       totalPriceMaxYen: totalMax,
+      oneWayPriceYen: oneWayMinTotal,
+      oneWayPriceMaxYen: oneWayMaxTotal,
+      oneWayPerPersonPriceYen: minRailOneWay + seaAddFareOneWay,
       perPersonPriceYen: perPersonMin,
       perPersonPriceMaxYen: perPersonMax,
       durationMinutes: totalMinutes,
       durationLabel: formatDuration(totalMinutes),
       headline:
-        totalMin === totalMax ? formatYen(totalMin) : `${formatYen(totalMin)}〜${formatYen(totalMax)}`,
+        oneWayMinTotal === oneWayMaxTotal
+          ? formatYen(oneWayMinTotal)
+          : `${formatYen(oneWayMinTotal)}〜${formatYen(oneWayMaxTotal)}`,
       subline:
         people > 1
-          ? `JR特急・在来線目安 1人 ${formatYen(perPersonMin)}〜`
+          ? `JR特急目安 1人片道 ${formatYen(minRailOneWay + seaAddFareOneWay)}〜${
+              query.roundTrip ? `（往復 ${formatYen(totalMin)}〜）` : ''
+            }`
+          : query.roundTrip
+          ? `片道目安（往復 ${formatYen(totalMin)}〜${formatYen(totalMax)}）`
           : benchmark
           ? `${benchmark.routeLabel}（JR特急・在来線）`
           : `JR特急自由席・指定席目安（営業キロ ${railPlan!.totalKm}km）`,
       routeSummary:
-        railPlan!.transferStations.length > 0
+        involvesNonOkinawaIslandSeaCross && activeRemoteIsland
+          ? `${fromSt.name} → ${toSt.name} → ${activeRemoteIsland.mainlandPortName}（${activeRemoteIsland.vesselLabel}）→ ${activeRemoteIsland.label}`
+          : railPlan!.transferStations.length > 0
           ? `${fromSt.name} ⇄ ${toSt.name}（${railPlan!.transferStations[0]}乗換）`
           : `${fromSt.name} ⇄ ${toSt.name}`,
-      lastMileNote: `出発側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 到着側: ${toSt.name}→${toPlace.name}(約${hubs.toStation.accessMinutes}分)`,
+      lastMileNote:
+        involvesNonOkinawaIslandSeaCross && activeRemoteIsland
+          ? `本土側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 海路: ${activeRemoteIsland.mainlandPortName}→${activeRemoteIsland.label}(${activeRemoteIsland.vesselLabel} 約${formatDuration(activeRemoteIsland.seaMinutes)}・片道目安${formatYen(activeRemoteIsland.seaOneWayFareYen)})`
+          : `出発側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 到着側: ${toSt.name}→${toPlace.name}(約${hubs.toStation.accessMinutes}分)`,
       pricingBasisLabel: benchmark
         ? `基準運賃辞書(${benchmark.routeLabel}) / ${season.label}`
         : `JR路線グラフ(${railPlan!.totalKm}km) / ${season.label}`,
@@ -1296,40 +1389,64 @@ export function calculateHubTransportEstimates(
       };
     }
 
-    const perPersonMin = minRailOneWay * tripFactor;
-    const perPersonMax = maxRailOneWay * tripFactor;
+    const seaAddMin = involvesNonOkinawaIslandSeaCross && activeRemoteIsland ? activeRemoteIsland.seaMinutes + 25 : 0;
+    const seaAddFareOneWay = involvesNonOkinawaIslandSeaCross && activeRemoteIsland ? activeRemoteIsland.seaOneWayFareYen : 0;
+    const perPersonMin = (minRailOneWay + seaAddFareOneWay) * tripFactor;
+    const perPersonMax = (maxRailOneWay + seaAddFareOneWay) * tripFactor;
     const totalMin = perPersonMin * people;
     const totalMax = perPersonMax * people;
+    const oneWayMinTotal = (minRailOneWay + seaAddFareOneWay) * people;
+    const oneWayMaxTotal = (maxRailOneWay + seaAddFareOneWay) * people;
     const railRegularDisplay =
-      daysUntilDepart >= 14 && regularTotal - totalMin >= 1000 ? regularTotal : undefined;
+      daysUntilDepart >= 14 && (regularTotal + seaAddFareOneWay * tripFactor * people) - totalMin >= 1000
+        ? regularTotal + seaAddFareOneWay * tripFactor * people
+        : undefined;
     const benchmarkForTime = findRailRouteBenchmark(fromSt.id, toSt.id);
     const rideMinutes = benchmarkForTime
       ? benchmarkForTime.rideMinutes
       : railPlan!.rideMinutes;
     const totalMinutes =
-      rideMinutes + hubs.fromStation.accessMinutes + hubs.toStation.accessMinutes;
+      rideMinutes + hubs.fromStation.accessMinutes + hubs.toStation.accessMinutes + seaAddMin;
 
     shinkansenEstimate = {
       mode: 'shinkansen',
-      label: bothShinkansen ? '新幹線（JR＋新幹線指定席）' : 'JR（在来線・特急＋新幹線）',
+      label: involvesNonOkinawaIslandSeaCross && activeRemoteIsland
+        ? `${bothShinkansen ? '新幹線' : 'JR'}＋${activeRemoteIsland.vesselLabel}`
+        : bothShinkansen
+        ? '新幹線（JR＋新幹線指定席）'
+        : 'JR（在来線・特急＋新幹線）',
       available: true,
       totalPriceYen: totalMin,
       totalPriceMaxYen: totalMax,
+      oneWayPriceYen: oneWayMinTotal,
+      oneWayPriceMaxYen: oneWayMaxTotal,
+      oneWayPerPersonPriceYen: minRailOneWay + seaAddFareOneWay,
       perPersonPriceYen: perPersonMin,
       perPersonPriceMaxYen: perPersonMax,
       durationMinutes: totalMinutes,
       durationLabel: formatDuration(totalMinutes),
       headline:
-        totalMin === totalMax ? formatYen(totalMin) : `${formatYen(totalMin)}〜${formatYen(totalMax)}`,
+        oneWayMinTotal === oneWayMaxTotal
+          ? formatYen(oneWayMinTotal)
+          : `${formatYen(oneWayMinTotal)}〜${formatYen(oneWayMaxTotal)}`,
       subline:
         people > 1
-          ? `${railTierLabel} 1人あたり ${formatYen(perPersonMin)}〜`
+          ? `${railTierLabel} 1人片道 ${formatYen(minRailOneWay + seaAddFareOneWay)}〜${
+              query.roundTrip ? `（往復 ${formatYen(totalMin)}〜）` : ''
+            }`
+          : query.roundTrip
+          ? `${railTierLabel}（往復 ${formatYen(totalMin)}〜${formatYen(totalMax)}）`
           : `${railTierLabel}（${formatShortMd(releaseDateStr)} 10:00発売対象）`,
       routeSummary:
-        railPlan!.transferStations.length > 0
+        involvesNonOkinawaIslandSeaCross && activeRemoteIsland
+          ? `${fromSt.name} → ${toSt.name} → ${activeRemoteIsland.mainlandPortName}（${activeRemoteIsland.vesselLabel}）→ ${activeRemoteIsland.label}`
+          : railPlan!.transferStations.length > 0
           ? `${fromSt.name} ⇄ ${toSt.name}（${railPlan!.transferStations.slice(0, 2).join('・')}乗換）`
           : `${fromSt.name} ⇄ ${toSt.name}`,
-      lastMileNote: `出発側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 到着側: ${toSt.name}→${toPlace.name}(約${hubs.toStation.accessMinutes}分)`,
+      lastMileNote:
+        involvesNonOkinawaIslandSeaCross && activeRemoteIsland
+          ? `本土側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 海路: ${activeRemoteIsland.mainlandPortName}→${activeRemoteIsland.label}(${activeRemoteIsland.vesselLabel} 約${formatDuration(activeRemoteIsland.seaMinutes)}・片道目安${formatYen(activeRemoteIsland.seaOneWayFareYen)})`
+          : `出発側: ${fromPlace.name}→${fromSt.name}(約${hubs.fromStation.accessMinutes}分) / 到着側: ${toSt.name}→${toPlace.name}(約${hubs.toStation.accessMinutes}分)`,
       pricingBasisLabel: benchmarkForTime
         ? railBasisLabel
         : `${railBasisLabel} / 路線グラフ(${railPlan!.totalKm}km)`,
@@ -1497,36 +1614,60 @@ export function calculateHubTransportEstimates(
       };
     }
 
-    const perPersonMin = busMinOneWay * tripFactor;
-    const perPersonMax = busMaxOneWay * tripFactor;
+    const seaAddMin = involvesNonOkinawaIslandSeaCross && activeRemoteIsland ? activeRemoteIsland.seaMinutes + 25 : 0;
+    const seaAddFareOneWay = involvesNonOkinawaIslandSeaCross && activeRemoteIsland ? activeRemoteIsland.seaOneWayFareYen : 0;
+    const perPersonMin = (busMinOneWay + seaAddFareOneWay) * tripFactor;
+    const perPersonMax = (busMaxOneWay + seaAddFareOneWay) * tripFactor;
     const totalMin = perPersonMin * people;
     const totalMax = perPersonMax * people;
+    const oneWayMinTotal = (busMinOneWay + seaAddFareOneWay) * people;
+    const oneWayMaxTotal = (busMaxOneWay + seaAddFareOneWay) * people;
     const busRegularDisplay =
-      daysUntilDepart >= 21 && regularBusTotal - totalMin >= 1000 ? regularBusTotal : undefined;
+      daysUntilDepart >= 21 && (regularBusTotal + seaAddFareOneWay * tripFactor * people) - totalMin >= 1000
+        ? regularBusTotal + seaAddFareOneWay * tripFactor * people
+        : undefined;
     const busMinutes =
       (busRoadPlan && busRoadPlan.driveMinutes > 0
         ? Math.round(busRoadPlan.driveMinutes * 1.12) + 20
         : Math.round((busRoadKm / 65) * 60 + 20)) +
       hubs.fromBusHub.accessMinutes +
-      hubs.toBusHub.accessMinutes;
+      hubs.toBusHub.accessMinutes +
+      seaAddMin;
 
     busEstimate = {
       mode: 'bus',
-      label: busRoadKm >= 380 ? '高速バス（夜行・3列/4列）' : '高速バス（昼行便）',
+      label: involvesNonOkinawaIslandSeaCross && activeRemoteIsland
+        ? `高速バス＋${activeRemoteIsland.vesselLabel}`
+        : busRoadKm >= 380
+        ? '高速バス（夜行・3列/4列）'
+        : '高速バス（昼行便）',
       available: true,
       totalPriceYen: totalMin,
       totalPriceMaxYen: totalMax,
+      oneWayPriceYen: oneWayMinTotal,
+      oneWayPriceMaxYen: oneWayMaxTotal,
+      oneWayPerPersonPriceYen: busMinOneWay + seaAddFareOneWay,
       perPersonPriceYen: perPersonMin,
       perPersonPriceMaxYen: perPersonMax,
       durationMinutes: busMinutes,
       durationLabel: formatDuration(busMinutes),
-      headline: `${formatYen(totalMin)}〜${formatYen(totalMax)}`,
+      headline: `${formatYen(oneWayMinTotal)}〜${formatYen(oneWayMaxTotal)}`,
       subline:
         people > 1
-          ? `${busTierLabel} 1人 ${formatYen(perPersonMin)}〜`
+          ? `${busTierLabel} 1人片道 ${formatYen(busMinOneWay + seaAddFareOneWay)}〜${
+              query.roundTrip ? `（往復 ${formatYen(totalMin)}〜）` : ''
+            }`
+          : query.roundTrip
+          ? `${busTierLabel}（往復 ${formatYen(totalMin)}〜${formatYen(totalMax)}）`
           : `${busTierLabel}（ターミナル間目安）`,
-      routeSummary: `${fromBus.name} ⇄ ${toBus.name}`,
-      lastMileNote: `出発側: ${fromPlace.name}→${fromBus.city}(約${hubs.fromBusHub.accessMinutes}分) / 到着側: ${toBus.city}→${toPlace.name}(約${hubs.toBusHub.accessMinutes}分)`,
+      routeSummary:
+        involvesNonOkinawaIslandSeaCross && activeRemoteIsland
+          ? `${fromBus.name} → ${toBus.name} → ${activeRemoteIsland.mainlandPortName}（${activeRemoteIsland.vesselLabel}）→ ${activeRemoteIsland.label}`
+          : `${fromBus.name} ⇄ ${toBus.name}`,
+      lastMileNote:
+        involvesNonOkinawaIslandSeaCross && activeRemoteIsland
+          ? `本土側: ${fromPlace.name}→${fromBus.city}(約${hubs.fromBusHub.accessMinutes}分) / 海路: ${activeRemoteIsland.mainlandPortName}→${activeRemoteIsland.label}(${activeRemoteIsland.vesselLabel} 約${formatDuration(activeRemoteIsland.seaMinutes)}・片道目安${formatYen(activeRemoteIsland.seaOneWayFareYen)})`
+          : `出発側: ${fromPlace.name}→${fromBus.city}(約${hubs.fromBusHub.accessMinutes}分) / 到着側: ${toBus.city}→${toPlace.name}(約${hubs.toBusHub.accessMinutes}分)`,
       pricingBasisLabel: busBasisLabel,
       daysUntilDepart,
       priceTierLabel: busTierLabel,

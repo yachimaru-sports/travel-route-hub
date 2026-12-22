@@ -239,6 +239,9 @@ export interface TransportEstimate {
   unavailableReason?: string;
   totalPriceYen: number;
   totalPriceMaxYen?: number;
+  oneWayPriceYen?: number;
+  oneWayPriceMaxYen?: number;
+  oneWayPerPersonPriceYen?: number;
   perPersonPriceYen: number;
   perPersonPriceMaxYen?: number;
   durationMinutes: number;
