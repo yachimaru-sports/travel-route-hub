@@ -54,15 +54,14 @@ import {
 import { buildBushikakuBusUrl, getEnabledAffiliateLinks } from '../utils/affiliateLinks';
 import {
   buildGoogleFlightsUrl,
-  buildGoogleMapsDrivingUrl,
   buildRakutenBusAffiliateUrl,
   buildRakutenPackAffiliateUrl,
   buildYahooTransitBusUrl,
   buildYahooTransitRailUrl,
-  DRIVEPLAZA_URL,
 } from '../utils/deepSearchLinks';
 import { buildShareUrl } from '../utils/urlSync';
 import { CalendarAddButton } from './CalendarAddButton';
+import { CarRouteSupportPanel } from './CarRouteSupportPanel';
 import { HeroBackdrop } from './HeroBackdrop';
 import { PlaceAutocompleteInput } from './PlaceAutocompleteInput';
 
@@ -1481,54 +1480,12 @@ export const MobileTravelView: React.FC<MobileTravelViewProps> = ({
                 )}
 
                 {activeEstimate.mode === 'car' && (
-                  <>
-                    {venueFacilities && (
-                      <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-[11px] leading-relaxed text-amber-950">
-                        <span className="font-extrabold">現地サポート：</span>
-                        {venueFacilities.ics.length > 0 && (
-                          <span>
-                            IC={venueFacilities.ics[0].name}({venueFacilities.ics[0].km}km)
-                          </span>
-                        )}
-                        {venueFacilities.restAreas.length > 0 && (
-                          <span>
-                            {' '}／ 道の駅={venueFacilities.restAreas[0].name}({venueFacilities.restAreas[0].km}km)
-                          </span>
-                        )}
-                        {venueFacilities.onsens.length > 0 && (
-                          <span>
-                            {' '}／ 温泉={venueFacilities.onsens[0].name}({venueFacilities.onsens[0].km}km)
-                          </span>
-                        )}
-                        {venueFacilities.conveniences && venueFacilities.conveniences.length > 0 ? (
-                          <span>
-                            {' '}／ コンビニ={venueFacilities.conveniences[0].name}({venueFacilities.conveniences[0].km}km)
-                            {venueFacilities.conveniences[0].km >= 3 ? ' ※事前調達推奨' : ''}
-                          </span>
-                        ) : (
-                          <span> ／ ※周辺コンビニなし(事前調達推奨)</span>
-                        )}
-                      </div>
-                    )}
-                    <a
-                      href={buildGoogleMapsDrivingUrl(fromPlace, toPlace)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#D97706] px-4 py-2.5 text-sm font-bold text-white shadow-sm"
-                    >
-                      <span>Googleマップでルート表示（条件入力済）</span>
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
-                    <a
-                      href={DRIVEPLAZA_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
-                    >
-                      <span>ドラぷら高速料金検索</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                    </a>
-                  </>
+                  <CarRouteSupportPanel
+                    fromPlace={fromPlace}
+                    toPlace={toPlace}
+                    venueFacilities={venueFacilities}
+                    compact
+                  />
                 )}
               </div>
             )}

@@ -101,19 +101,97 @@ export function buildYahooTransitBusUrl(
   return `https://transit.yahoo.co.jp/search/result?${params.toString()}`;
 }
 
+export interface CarRouteStops {
+  restAreaName?: string | null;
+  convenienceName?: string | null;
+  onsenName?: string | null;
+}
+
+const GENERIC_FACILITY_NAMES = new Set([
+  'セブン-イレブン',
+  'セブンイレブン',
+  'ローソン',
+  'ファミリーマート',
+  'ミニストップ',
+  'デイリーヤマザキ',
+  'セイコーマート',
+  'ポプラ',
+  'newdays',
+  'ニューデイズ',
+  'fresco',
+  'ampm',
+  '休憩所',
+  '足湯',
+  '温泉',
+]);
+
+function formatFacilityQuery(rawName: string, toPlace: PlacePoint): string {
+  const cleaned = rawName
+    .replace(/[（(]閉館しました[）)]/g, '')
+    .replace(/[（(]閉館[）)]/g, '')
+    .replace(/[;；]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const pref = toPlace.prefecture && toPlace.prefecture !== '日本' ? toPlace.prefecture : '';
+  if (GENERIC_FACILITY_NAMES.has(cleaned.toLowerCase())) {
+    return `${pref ? `${pref} ` : ''}${toPlace.name} ${cleaned}`;
+  }
+
+  if (pref) {
+    const shortPref = pref.replace(/[都道府県]$/, '');
+    if (!cleaned.includes(pref) && (!shortPref || !cleaned.includes(shortPref))) {
+      return `${pref} ${cleaned}`;
+    }
+  }
+  return cleaned;
+}
+
 /**
- * 自家用車：Googleマップ ルート検索（自宅 → 本来の目的地を直行）
+ * 施設単体のGoogleマップ検索URL
  */
-export function buildGoogleMapsDrivingUrl(fromPlace: PlacePoint, toPlace: PlacePoint): string {
+export function buildGoogleMapsPlaceSearchUrl(
+  facilityName: string,
+  toPlace: PlacePoint
+): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    formatFacilityQuery(facilityName, toPlace)
+  )}`;
+}
+
+/**
+ * 自家用車：Googleマップ ルート検索
+ * stops指定時は「出発地 → 道の駅・SA → コンビニ → 現地 → 温泉」の順で経由地・目的地を構成
+ */
+export function buildGoogleMapsDrivingUrl(
+  fromPlace: PlacePoint,
+  toPlace: PlacePoint,
+  stops?: CarRouteStops
+): string {
   const origin =
     fromPlace.prefecture && fromPlace.prefecture !== '日本'
       ? `${fromPlace.prefecture} ${fromPlace.name}`
       : fromPlace.name;
-  const destination =
+  const venue =
     toPlace.prefecture && toPlace.prefecture !== '日本'
       ? `${toPlace.prefecture} ${toPlace.name}`
       : toPlace.name;
-  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+
+  const preVenueStops: string[] = [];
+  if (stops?.restAreaName?.trim()) {
+    preVenueStops.push(formatFacilityQuery(stops.restAreaName, toPlace));
+  }
+  if (stops?.convenienceName?.trim()) {
+    preVenueStops.push(formatFacilityQuery(stops.convenienceName, toPlace));
+  }
+
+  const hasOnsen = Boolean(stops?.onsenName?.trim());
+  const waypoints = hasOnsen ? [...preVenueStops, venue] : preVenueStops;
+  const destination = hasOnsen ? formatFacilityQuery(stops!.onsenName!, toPlace) : venue;
+
+  const waypointsParam =
+    waypoints.length > 0 ? `&waypoints=${encodeURIComponent(waypoints.join('|'))}` : '';
+  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}${waypointsParam}&travelmode=driving`;
 }
 
 /** ドラぷら（NEXCO 高速料金・ルート検索） */
