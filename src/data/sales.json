@@ -55,30 +55,6 @@
     "verifiedAt": "2026-12-05T01:56:25+09:00"
   },
   {
-    "id": "ana-kyushu-fukko-saga-2026-12",
-    "carrier": "ana",
-    "carrierName": "全日空",
-    "category": "flight",
-    "title": "九州ふっこう応援割（佐賀県）再販売",
-    "summary": "航空券＋宿泊ダイナミックパッケージが最大50%割引。12/2 14時再開",
-    "saleStart": "2026-12-02T14:00:00+09:00",
-    "saleEnd": "2026-12-25T23:59:59+09:00",
-    "travelPeriod": "2026-12-02～2026-12-26",
-    "minPriceYen": null,
-    "departureHubs": [
-      "羽田"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "佐賀"
-      }
-    ],
-    "officialUrl": "https://www.ana.co.jp/ja/jp/domestic/theme/kyushu-support/",
-    "sourceType": "gemini",
-    "verifiedAt": "2026-12-02T14:44:06+09:00"
-  },
-  {
     "id": "jr-tokai-child-35-off-yearend-newyear-2026-2027",
     "carrier": "jr_shinkansen",
     "carrierName": "JR東海ツアーズ",
@@ -424,51 +400,5 @@
     "sourceType": "regular_rule",
     "verifiedAt": "2026-11-29T05:10:00+09:00",
     "notes": "1ヶ月前発売日のさらに7日前14:00から事前申込が可能"
-  },
-  {
-    "id": "willer-early-bird-2026",
-    "carrier": "bus",
-    "carrierName": "WILLER EXPRESS / 高速バス",
-    "category": "bus",
-    "title": "高速バス 年末年始・冬旅 早割＆座席ランク割キャンペーン",
-    "summary": "2〜3ヶ月前から予約開始となる夜行・昼行高速バスの早割企画。リラックス・リボーン等人気シートは発売直後に埋まりやすい。",
-    "saleStart": "2026-11-24T10:00:00+09:00",
-    "saleEnd": "2026-12-25T23:59:59+09:00",
-    "travelPeriod": "2026年12月〜2027年2月乗車分",
-    "minPriceYen": 2400,
-    "departureHubs": [
-      "全国",
-      "東京",
-      "大阪",
-      "名古屋",
-      "仙台",
-      "広島",
-      "福岡"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "大阪",
-        "priceYen": 3200
-      },
-      {
-        "from": "東京",
-        "to": "名古屋",
-        "priceYen": 2400
-      },
-      {
-        "from": "大阪",
-        "to": "広島",
-        "priceYen": 2900
-      },
-      {
-        "from": "東京",
-        "to": "仙台",
-        "priceYen": 2800
-      }
-    ],
-    "officialUrl": "https://travel.willer.co.jp/",
-    "sourceType": "official",
-    "verifiedAt": "2026-11-29T05:10:00+09:00"
   }
 ]
