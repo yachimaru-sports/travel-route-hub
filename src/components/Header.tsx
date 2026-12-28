@@ -24,6 +24,15 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleDisplayMode,
   onManualRefresh,
 }) => {
+  const isEmbedded = (() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.self !== window.top;
+    } catch {
+      return true;
+    }
+  })();
+
   const navItems: {
     id: AppTab;
     label: string;
@@ -91,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <Monitor className="h-3 w-3 shrink-0 text-amber-400" />
                 <span>PC版</span>
               </button>
-              <AccessCounter variant="compact" />
+              {!isEmbedded && <AccessCounter variant="compact" />}
               <button
                 type="button"
                 onClick={onOpenHelp}
@@ -189,7 +198,7 @@ export const Header: React.FC<HeaderProps> = ({
               <Smartphone className="h-3.5 w-3.5 text-teal-400" />
               <span>スマホ版</span>
             </button>
-            <AccessCounter variant="compact" />
+            {!isEmbedded && <AccessCounter variant="compact" />}
             <button
               type="button"
               onClick={onOpenHelp}
@@ -244,7 +253,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* カウンター & スマホ切替 & ヘルプ */}
         <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap lg:flex xl:gap-2">
-          <AccessCounter variant="compact" />
+          {!isEmbedded && <AccessCounter variant="compact" />}
 
           <button
             type="button"
