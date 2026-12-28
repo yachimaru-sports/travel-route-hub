@@ -16,7 +16,7 @@ STATIONS_PATH = os.path.join(BASE_DIR, "src", "data", "stations.json")
 CITIES_PATH = os.path.join(BASE_DIR, "src", "data", "cities.json")
 SPOTS_PATH = os.path.join(BASE_DIR, "src", "data", "popularSpots.json")
 OUTDOOR_EVENTS_PATH = os.path.normpath(
-    os.path.join(BASE_DIR, "..", "ブログサイト", "src", "data", "events.json")
+    os.path.join(BASE_DIR, "..", "src", "data", "events.json")
 )
 
 

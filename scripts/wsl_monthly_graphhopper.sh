@@ -92,8 +92,8 @@ echo "=== [WSL2] 4. 全ルート実道路計算 ==="
 import json, math, os, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-TARGETS = "/mnt/d/AI-System/Travel/scripts/osrm_targets.json"
-OUT = "/mnt/d/AI-System/Travel/osrm_precomputed.json"
+TARGETS = "/mnt/d/AI-System/ブログサイト/Travel/scripts/osrm_targets.json"
+OUT = "/mnt/d/AI-System/ブログサイト/Travel/osrm_precomputed.json"
 
 with open(TARGETS, encoding="utf-8") as f:
     data = json.load(f)

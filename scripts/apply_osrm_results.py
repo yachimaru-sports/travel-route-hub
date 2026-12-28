@@ -5,7 +5,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(r"d:\AI-System\Travel")
+ROOT = Path(__file__).resolve().parent.parent
 STATIONS_PATH = ROOT / "src" / "data" / "stations.json"
 RAIL_GRAPH_PATH = ROOT / "src" / "data" / "railGraph.json"
 ROAD_GRAPH_PATH = ROOT / "src" / "data" / "roadGraph.json"

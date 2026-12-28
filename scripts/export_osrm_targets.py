@@ -2,8 +2,8 @@ import json
 import math
 from pathlib import Path
 
-TRAVEL_ROOT = Path(r"d:\AI-System\Travel")
-OUTDOOR_EVENTS_PATH = Path(r"D:\AI-System\ブログサイト\src\data\events.json")
+TRAVEL_ROOT = Path(__file__).resolve().parent.parent
+OUTDOOR_EVENTS_PATH = TRAVEL_ROOT.parent / "src" / "data" / "events.json"
 OUT_PATH = TRAVEL_ROOT / "scripts" / "osrm_targets.json"
 
 def load_json(p: Path):

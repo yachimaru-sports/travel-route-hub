@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
-$TravelRoot = "d:\AI-System\Travel"
+$TravelRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $TravelRoot
 
 $LogDir = Join-Path $TravelRoot "logs"
@@ -24,7 +24,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "export_osrm_targets.py に失敗しました" }
 
     Write-Host "`n[2/5] WSL2 (Ubuntu-22.04) で日本全土OSM実道路計算を実行中 (約10〜15分)..." -ForegroundColor Yellow
-    wsl -d Ubuntu-22.04 -- bash -c "tr -d '\r' < /mnt/d/AI-System/Travel/scripts/wsl_monthly_graphhopper.sh | bash"
+    wsl -d Ubuntu-22.04 -- bash -c "tr -d '\r' < /mnt/d/AI-System/ブログサイト/Travel/scripts/wsl_monthly_graphhopper.sh | bash"
     if ($LASTEXITCODE -ne 0) { throw "WSL2 GraphHopper計算に失敗しました" }
 
     Write-Host "`n[3/5] 計算結果を roadGraph.json と osrmPrecomputed.json へ取り込み中..." -ForegroundColor Yellow

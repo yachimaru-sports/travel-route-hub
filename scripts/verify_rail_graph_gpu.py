@@ -5,7 +5,7 @@ import heapq
 from pathlib import Path
 import torch
 
-ROOT = Path(r"d:\AI-System\Travel")
+ROOT = Path(__file__).resolve().parent.parent
 STATIONS_PATH = ROOT / "src" / "data" / "stations.json"
 GRAPH_PATH = ROOT / "src" / "data" / "railGraph.json"
 

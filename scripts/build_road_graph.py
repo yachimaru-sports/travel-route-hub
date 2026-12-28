@@ -3,7 +3,7 @@ import math
 from pathlib import Path
 from collections import defaultdict, deque
 
-ROOT = Path(r"d:\AI-System\Travel")
+ROOT = Path(__file__).resolve().parent.parent
 BUS_PATH = ROOT / "src" / "data" / "busHubs.json"
 OUT_PATH = ROOT / "src" / "data" / "roadGraph.json"
 
