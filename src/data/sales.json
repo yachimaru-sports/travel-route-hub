@@ -55,38 +55,6 @@
     "verifiedAt": "2026-12-05T01:56:25+09:00"
   },
   {
-    "id": "jr-tokai-child-35-off-yearend-newyear-2026-2027",
-    "carrier": "jr_shinkansen",
-    "carrierName": "JR東海ツアーズ",
-    "category": "shinkansen",
-    "title": "東海道新幹線 子連れ35%割引 年末年始クーポン（EX会員）",
-    "summary": "EX会員限定、子連れで東海道新幹線片道プランが35%割引になるクーポン。年末は東京方面、年始は大阪方面が対象。",
-    "saleStart": "2026-11-19",
-    "saleEnd": "2026-12-28",
-    "travelPeriod": "2026年12月25日～12月31日（上り）、2027年1月2日～1月4日（下り）",
-    "minPriceYen": 8500,
-    "departureHubs": [
-      "東京",
-      "新大阪",
-      "名古屋"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "新大阪",
-        "to": "東京",
-        "priceYen": 24540
-      },
-      {
-        "from": "名古屋",
-        "to": "東京",
-        "priceYen": 18900
-      }
-    ],
-    "officialUrl": "https://www.jrtours.co.jp/",
-    "sourceType": "gemini",
-    "verifiedAt": "2026-12-01T21:52:27+09:00"
-  },
-  {
     "id": "jr-east-50-off-dec2026",
     "carrier": "jr_shinkansen",
     "carrierName": "JR東日本・JR北海道",
@@ -199,25 +167,6 @@
     "officialUrl": "https://www.jal.co.jp/jp/ja/dom/campaign/furusato_hiroshima/",
     "sourceType": "gemini",
     "verifiedAt": "2026-12-01T21:51:45+09:00"
-  },
-  {
-    "id": "rakuten-supersale-2026-winter",
-    "carrier": "bus",
-    "carrierName": "楽天トラベル",
-    "category": "bus",
-    "title": "楽天トラベル スーパーSALE",
-    "summary": "高速バス最大1,000円割引クーポン配布",
-    "saleStart": "2026-12-04T20:00:00+09:00",
-    "saleEnd": "2026-12-28T09:59:59+09:00",
-    "travelPeriod": "2026-12-01T00:00:00+09:00〜2027-05-31T23:59:59+09:00",
-    "minPriceYen": null,
-    "departureHubs": [
-      "全国"
-    ],
-    "featuredRoutes": [],
-    "officialUrl": "https://travel.rakuten.co.jp/bus/coupon/",
-    "sourceType": "gemini",
-    "verifiedAt": "2026-12-01T21:52:27+09:00"
   },
   {
     "id": "jal-itami-obihiro-new-route-2026-12",
