@@ -1,10 +1,10 @@
 {
-  "lastSyncedAt": "2026-12-29T19:48:25+09:00",
-  "lastSyncedJst": "2026-12-29 19:48 JST",
+  "lastSyncedAt": "2026-12-30T01:29:48+09:00",
+  "lastSyncedJst": "2026-12-30 01:29 JST",
   "lastFullSyncedAt": "2026-12-22T05:11:41+09:00",
   "salesCount": 11,
-  "liveSalesCount": 11,
-  "upcomingSalesCount": 0,
+  "liveSalesCount": 10,
+  "upcomingSalesCount": 1,
   "citiesCount": 49,
   "version": "1.0.0"
 }

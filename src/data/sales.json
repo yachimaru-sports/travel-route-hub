@@ -1,5 +1,47 @@
 [
   {
+    "id": "ana-kyun-2027-01",
+    "carrier": "ana",
+    "carrierName": "ANA（全日空）",
+    "category": "flight",
+    "title": "ANAにキュン！（1月29日 感謝デー）国内線セール",
+    "summary": "毎月29日0:00〜23:59限定の1日タイムセール。ANA SUPER VALUEセール運賃に加え、宿泊セット（ANAトラベラーズ）クーポンも同時配布。",
+    "saleStart": "2027-01-29T00:00:00+09:00",
+    "saleEnd": "2027-01-29T23:59:59+09:00",
+    "travelPeriod": "翌々月以降の搭乗分（対象便限定）",
+    "minPriceYen": 7000,
+    "departureHubs": [
+      "全国",
+      "東京",
+      "大阪",
+      "札幌",
+      "福岡",
+      "那覇",
+      "広島"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "東京",
+        "to": "札幌",
+        "priceYen": 7700
+      },
+      {
+        "from": "東京",
+        "to": "福岡",
+        "priceYen": 8500
+      },
+      {
+        "from": "東京",
+        "to": "那覇",
+        "priceYen": 9500
+      }
+    ],
+    "officialUrl": "https://www.ana.co.jp/ja/jp/mycampaign/",
+    "sourceType": "regular_rule",
+    "verifiedAt": "2026-12-30T01:29:48+09:00",
+    "notes": "毎月29日開催の定期キャンペーン（0時スタート）"
+  },
+  {
     "id": "jrkyushu-kodomo-bouken-winter-2026-2027",
     "carrier": "jr_shinkansen",
     "carrierName": "JR九州",
@@ -210,48 +252,6 @@
     "officialUrl": "https://www.jal.co.jp/jp/ja/dom/campaign/kumamoto-minna-de-ikubai/",
     "sourceType": "gemini",
     "verifiedAt": "2026-12-01T21:51:00+09:00"
-  },
-  {
-    "id": "ana-kyun-2026-12",
-    "carrier": "ana",
-    "carrierName": "ANA（全日空）",
-    "category": "flight",
-    "title": "ANAにキュン！（12月29日 感謝デー）国内線セール",
-    "summary": "毎月29日0:00〜23:59限定の1日タイムセール。ANA SUPER VALUEセール運賃に加え、宿泊セット（ANAトラベラーズ）クーポンも同時配布。",
-    "saleStart": "2026-12-29T00:00:00+09:00",
-    "saleEnd": "2026-12-29T23:59:59+09:00",
-    "travelPeriod": "翌々月以降の搭乗分（対象便限定）",
-    "minPriceYen": 7000,
-    "departureHubs": [
-      "全国",
-      "東京",
-      "大阪",
-      "札幌",
-      "福岡",
-      "那覇",
-      "広島"
-    ],
-    "featuredRoutes": [
-      {
-        "from": "東京",
-        "to": "札幌",
-        "priceYen": 7700
-      },
-      {
-        "from": "東京",
-        "to": "福岡",
-        "priceYen": 8500
-      },
-      {
-        "from": "東京",
-        "to": "那覇",
-        "priceYen": 9500
-      }
-    ],
-    "officialUrl": "https://www.ana.co.jp/ja/jp/mycampaign/",
-    "sourceType": "regular_rule",
-    "verifiedAt": "2026-12-01T21:43:46+09:00",
-    "notes": "毎月29日開催の定期キャンペーン（0時スタート）"
   },
   {
     "id": "jr-ex-hayatoku-2026",
