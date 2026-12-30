@@ -4,12 +4,12 @@
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,
-  "totalRequests": 81,
-  "freeRequests": 4,
+  "totalRequests": 82,
+  "freeRequests": 5,
   "paidRequests": 77,
   "totalGroundedRequests": 77,
-  "totalInputTokens": 68909,
-  "totalOutputTokens": 10462,
+  "totalInputTokens": 70155,
+  "totalOutputTokens": 11232,
   "totalThinkingTokens": 3898,
   "estimatedCostYen": 11.8927,
   "estimatedWorstCaseYen": 182.5401,
@@ -103,6 +103,15 @@
       "inputTokens": 1590,
       "outputTokens": 754,
       "costYen": 0
+    },
+    "2026-12-30": {
+      "requests": 1,
+      "freeRequests": 1,
+      "paidRequests": 0,
+      "grounded": 0,
+      "inputTokens": 1246,
+      "outputTokens": 770,
+      "costYen": 0
     }
   },
   "byPurpose": {
@@ -157,15 +166,15 @@
       "costYen": 1.3402
     },
     "seo_guide": {
-      "requests": 4,
-      "freeRequests": 4,
+      "requests": 5,
+      "freeRequests": 5,
       "paidRequests": 0,
       "grounded": 0,
-      "inputTokens": 6288,
-      "outputTokens": 2952,
+      "inputTokens": 7534,
+      "outputTokens": 3722,
       "thinkingTokens": 0,
       "costYen": 0
     }
   },
-  "lastUpdatedAt": "2026-12-23T09:27:53+09:00"
+  "lastUpdatedAt": "2026-12-30T10:19:49+09:00"
 }
