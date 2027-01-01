@@ -1,5 +1,13 @@
 [
   {
+    "date": "2027-01-02",
+    "timeJst": "01:36",
+    "type": "sale_added",
+    "title": "新着セール検知: 【WESTER会員限定】新幹線に乗ってみよう！きっぷ",
+    "detail": "JR西日本 / 最安¥7000〜",
+    "saleId": "jrwest-wester-youth-2027"
+  },
+  {
     "date": "2027-01-01",
     "timeJst": "19:55",
     "type": "sale_added",

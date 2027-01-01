@@ -4,15 +4,15 @@
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,
-  "totalRequests": 3,
+  "totalRequests": 5,
   "freeRequests": 0,
-  "paidRequests": 3,
-  "totalGroundedRequests": 3,
-  "totalInputTokens": 2121,
-  "totalOutputTokens": 452,
+  "paidRequests": 5,
+  "totalGroundedRequests": 5,
+  "totalInputTokens": 3408,
+  "totalOutputTokens": 722,
   "totalThinkingTokens": 0,
-  "estimatedCostYen": 1.0403,
-  "estimatedWorstCaseYen": 7.6889,
+  "estimatedCostYen": 1.6665,
+  "estimatedWorstCaseYen": 12.7475,
   "dailyRequests": {
     "2027-01-01": {
       "requests": 3,
@@ -22,6 +22,15 @@
       "inputTokens": 2121,
       "outputTokens": 452,
       "costYen": 1.0403
+    },
+    "2027-01-02": {
+      "requests": 2,
+      "freeRequests": 0,
+      "paidRequests": 2,
+      "grounded": 2,
+      "inputTokens": 1287,
+      "outputTokens": 270,
+      "costYen": 0.6262
     }
   },
   "byPurpose": {
@@ -36,25 +45,25 @@
       "costYen": 0.4094
     },
     "sales_regional_airlines": {
-      "requests": 1,
+      "requests": 2,
       "freeRequests": 0,
-      "paidRequests": 1,
-      "grounded": 1,
-      "inputTokens": 441,
-      "outputTokens": 1,
+      "paidRequests": 2,
+      "grounded": 2,
+      "inputTokens": 882,
+      "outputTokens": 2,
       "thinkingTokens": 0,
-      "costYen": 0.1059
+      "costYen": 0.2118
     },
     "sales_shinkansen_rail": {
-      "requests": 1,
+      "requests": 2,
       "freeRequests": 0,
-      "paidRequests": 1,
-      "grounded": 1,
-      "inputTokens": 786,
-      "outputTokens": 285,
+      "paidRequests": 2,
+      "grounded": 2,
+      "inputTokens": 1632,
+      "outputTokens": 554,
       "thinkingTokens": 0,
-      "costYen": 0.525
+      "costYen": 1.0453
     }
   },
-  "lastUpdatedAt": "2027-01-01T19:56:15+09:00"
+  "lastUpdatedAt": "2027-01-02T01:37:12+09:00"
 }

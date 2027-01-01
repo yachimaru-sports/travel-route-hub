@@ -1,5 +1,37 @@
 [
   {
+    "id": "jrwest-wester-youth-2027",
+    "carrier": "jr_shinkansen",
+    "carrierName": "JR西日本",
+    "category": "shinkansen",
+    "title": "【WESTER会員限定】新幹線に乗ってみよう！きっぷ",
+    "summary": "12〜25歳限定！山陽新幹線「のぞみ」指定席が最大約30％OFF、グリーン車は約40％OFF。",
+    "saleStart": "2026-11-01",
+    "saleEnd": "2027-02-28",
+    "travelPeriod": "2026年12月1日～2027年2月28日（12/25～1/8除く）",
+    "minPriceYen": 7000,
+    "departureHubs": [
+      "新大阪",
+      "広島",
+      "博多"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "広島",
+        "to": "博多",
+        "priceYen": 7000
+      },
+      {
+        "from": "新大阪",
+        "to": "博多",
+        "priceYen": 11000
+      }
+    ],
+    "officialUrl": "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=126000167",
+    "sourceType": "gemini",
+    "verifiedAt": "2027-01-02T01:36:45+09:00"
+  },
+  {
     "id": "jr-east-kyunpass-2027",
     "carrier": "jr_shinkansen",
     "carrierName": "JR東日本",
