@@ -1,5 +1,70 @@
 [
   {
+    "id": "jr-east-kyunpass-2027",
+    "carrier": "jr_shinkansen",
+    "carrierName": "JR東日本",
+    "category": "shinkansen",
+    "title": "旅せよ平日！JR東日本たびキュン♥早割パス（キュン♥パス）",
+    "summary": "新幹線・特急等乗り放題パス。新設セレクト9,500円など3種",
+    "saleStart": "2027-01-08",
+    "saleEnd": "2027-02-25",
+    "travelPeriod": "2027-02-08～2027-03-11の平日限定（一部除外日あり）",
+    "minPriceYen": 9500,
+    "departureHubs": [
+      "東京",
+      "上野",
+      "大宮",
+      "仙台",
+      "新潟",
+      "盛岡",
+      "青森"
+    ],
+    "featuredRoutes": [
+      {
+        "from": "東京",
+        "to": "仙台",
+        "priceYen": 9500
+      },
+      {
+        "from": "東京",
+        "to": "山形",
+        "priceYen": 9500
+      },
+      {
+        "from": "東京",
+        "to": "新青森",
+        "priceYen": 12000
+      },
+      {
+        "from": "東京",
+        "to": "秋田",
+        "priceYen": 12000
+      }
+    ],
+    "officialUrl": "https://www.jreast.co.jp/heijitsutabi/kyunpass/",
+    "sourceType": "gemini",
+    "verifiedAt": "2027-01-01T19:55:59+09:00"
+  },
+  {
+    "id": "jal-new-year-2027",
+    "carrier": "jal",
+    "carrierName": "日本航空",
+    "category": "flight",
+    "title": "JALunLun 新春セール2027",
+    "summary": "国内線航空券や特典航空券、宿泊パック等のタイムセールを予告",
+    "saleStart": "2027-01-04T17:00:00+09:00",
+    "saleEnd": "2027-01-20T23:59:59+09:00",
+    "travelPeriod": "公式サイトをご確認ください",
+    "minPriceYen": null,
+    "departureHubs": [
+      "全国"
+    ],
+    "featuredRoutes": [],
+    "officialUrl": "https://www.jal.co.jp/jp/ja/campaign/new-year/",
+    "sourceType": "gemini",
+    "verifiedAt": "2027-01-01T19:55:59+09:00"
+  },
+  {
     "id": "ana-kyun-2027-01",
     "carrier": "ana",
     "carrierName": "ANA（全日空）",

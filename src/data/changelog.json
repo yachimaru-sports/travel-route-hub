@@ -1,5 +1,21 @@
 [
   {
+    "date": "2027-01-01",
+    "timeJst": "19:55",
+    "type": "sale_added",
+    "title": "新着セール検知: JALunLun 新春セール2027",
+    "detail": "日本航空 / 最安¥—〜",
+    "saleId": "jal-new-year-2027"
+  },
+  {
+    "date": "2027-01-01",
+    "timeJst": "19:55",
+    "type": "sale_added",
+    "title": "新着セール検知: 旅せよ平日！JR東日本たびキュン♥早割パス（キュン♥パス）",
+    "detail": "JR東日本 / 最安¥9500〜",
+    "saleId": "jr-east-kyunpass-2027"
+  },
+  {
     "date": "2026-12-30",
     "timeJst": "01:29",
     "type": "sale_added",
